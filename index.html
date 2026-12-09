@@ -95,6 +95,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 32px;color:var(--muted);fon
 .labscope .big{font-family:var(--greek);font-weight:500;font-size:2.4rem;line-height:1.15;text-align:center;margin:6px 0 4px;overflow-wrap:anywhere}
 .labscope .big.eng{font-family:var(--body);font-size:1.5rem}
 .labscope .lemma{text-align:center;color:var(--muted);font-size:.92rem}
+.labscope .translit{text-align:center;color:var(--muted);font-size:1rem;font-style:italic;letter-spacing:.01em;margin:2px 0 4px}
 .labscope .prompt{text-align:center;font-size:1.15rem;margin:4px 0}
 .labscope .tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .labscope .fb{min-height:1.6em;text-align:center;margin-top:12px;font-size:1rem}
@@ -1304,6 +1305,38 @@ function declNote(d,k){
 
 /* ---------- Flashcards ---------- */
 let fl={deck:[],i:0,flip:false,dir:load("dir","g2e"),again:[],round:1};
+/* Greek → English letters, so a helper who can't read Greek can read the card aloud.
+   Rough breathing → h, η ē, ω ō, θ th, φ ph, χ ch, ψ ps, ξ x, υ y (u in diphthongs), γ before γκξχ → n; the stressed vowel keeps its accent. */
+function translit(str){
+  const M={α:"a",β:"b",γ:"g",δ:"d",ε:"e",ζ:"z",η:"ē",θ:"th",ι:"i",κ:"k",λ:"l",μ:"m",ν:"n",ξ:"x",ο:"o",π:"p",ρ:"r",σ:"s",ς:"s",τ:"t",υ:"y",φ:"ph",χ:"ch",ψ:"ps",ω:"ō"};
+  const toks=[];
+  for(const ch of str.normalize("NFD")){
+    if(/[̀-ͯ]/.test(ch)){if(toks.length)toks[toks.length-1].mk+=ch;continue}
+    toks.push({c:ch,mk:""});
+  }
+  const V="αεηιουω",out=[];
+  toks.forEach((t,i)=>{
+    const lo=t.c.toLowerCase(),up=t.c!==lo,base=M[lo];
+    if(base===undefined){out.push({s:t.c});return}
+    const prev=toks[i-1],nx=toks[i+1],plo=prev&&prev.c.toLowerCase();
+    let s=base;
+    if(lo==="γ"&&nx&&"γκξχ".includes(nx.c.toLowerCase()))s="n";
+    if(lo==="υ"&&prev&&"αεηο".includes(plo)&&!t.mk.includes("̈"))s=s.replace("y","u");
+    if(t.mk.includes("̄"))s=s.replace(/[aiy]/,m=>m+"̄");
+    if(/[́͂]/.test(t.mk))s=s.replace(/[aeiouyēō]/,m=>m+"́");
+    if(t.mk.includes("ͅ"))s+="i";
+    const rough=t.mk.includes("̔");
+    if(rough&&lo==="ρ")s="rh";
+    else if(rough){
+      // breathing on the 2nd letter of a diphthong belongs to the whole diphthong
+      if(prev&&V.includes(plo)&&"ιυ".includes(lo)&&out.length){const o=out[out.length-1];o.s=(o.up?"H":"h")+(o.up?o.s.toLowerCase():o.s);o.up=false}
+      else s=(up?"H":"h")+s;
+      if(up)s=s[0]+s.slice(1);
+    } else if(up)s=s[0].toUpperCase()+s.slice(1);
+    out.push({s,up:up&&!rough});
+  });
+  return out.map(o=>o.s).join("").normalize("NFC");
+}
 function flash(){
   const D=deck(); if(!D.length){$("#view").innerHTML=emptyMsg();return}
   if(!fl.deck.length||fl.i>=fl.deck.length){
@@ -1313,8 +1346,9 @@ function flash(){
   const v=fl.deck[fl.i];
   const dir=fl.dir==="mix"?(v.id%2?"g2e":"e2g"):fl.dir;
   const {main,cf}=splitCf(v.m);
-  const front=dir==="g2e"?`<div class="big">${gHTML(v.g)}</div>`:`<div class="big eng">${esc(main)}</div>`;
-  const back=dir==="g2e"?`<div class="meaning">${esc(main)}</div>${cf?`<div class="cf">cf. ${esc(cf)}</div>`:""}`:`<div class="big" style="font-size:2rem">${gHTML(v.g)}</div>`;
+  const tl=`<div class="translit" title="How it sounds, in English letters">${esc(translit(gPlain(v.g)))}</div>`;
+  const front=dir==="g2e"?`<div class="big">${gHTML(v.g)}</div>${tl}`:`<div class="big eng">${esc(main)}</div>`;
+  const back=dir==="g2e"?`<div class="meaning">${esc(main)}</div>${cf?`<div class="cf">cf. ${esc(cf)}</div>`:""}`:`<div class="big" style="font-size:2rem">${gHTML(v.g)}</div>${tl}`;
   $("#view").innerHTML=`<div class="bar"><div class="chiprow">${[["g2e","Greek → English"],["e2g","English → Greek"],["mix","Mixed"]].map(([k,l])=>`<button class="chip" data-dir="${k}" aria-pressed="${fl.dir===k}">${l}</button>`).join("")}</div>
      <div class="note">Card ${fl.i+1} of ${fl.deck.length}${fl.round>1?` · review round ${fl.round}`:""}</div></div>
    <div class="prog"><i style="width:${fl.i/fl.deck.length*100}%"></i></div>
