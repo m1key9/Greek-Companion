@@ -429,7 +429,7 @@ header.top{background:rgba(17,16,20,.82);backdrop-filter:saturate(1.2) blur(14px
   @keyframes fadein2{from{opacity:0}to{opacity:1}}
 }
 /* celebration sparkle + streak toast */
-.bgm-ctl{display:flex;align-items:center;gap:8px}.bgm-next{background:none;border:1px solid var(--rule);color:var(--muted);border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:.8rem}.bgm-next:hover{color:var(--ink);border-color:var(--accent-dim)}.bgm-now{display:block;font-style:normal;color:var(--accent);margin-top:2px}
+.bgm-ctl{display:flex;align-items:center;gap:8px}.bgm-next{background:none;border:1px solid var(--rule);color:var(--muted);border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:.8rem}.bgm-next:hover{color:var(--ink);border-color:var(--accent-dim)}.bgm-now{display:block;font-style:normal;color:var(--accent);margin-top:2px}.bgm-src{display:block;color:var(--muted);font-size:.72rem}.bgm-src a{color:var(--muted)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 .confetti i{position:fixed;width:7px;height:11px;margin:-5px 0 0 -3px;border-radius:2px;animation:conf 1.25s cubic-bezier(.15,.6,.35,1) forwards}
 @keyframes conf{0%{transform:translate(0,0) rotate(0);opacity:1}55%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:1}100%{transform:translate(calc(var(--dx)*1.25),calc(var(--dy) + 260px)) rotate(calc(var(--r)*2));opacity:0}}
@@ -1122,7 +1122,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
 
   <section class="set-group">
    <div class="set-row"><div><b>Sound effects</b><span>Dings, flips, swooshes and little chimes</span></div><button class="switch" id="sfx" aria-pressed="true"><i></i></button></div>
-   <div class="set-row"><div><b>Background music</b><span>8-bit chiptune versions of Chopin, playing quietly on a loop. <em id="bgm-now" class="bgm-now"></em></span></div><div class="bgm-ctl"><button class="bgm-next" id="bgm-next" aria-label="Next track" title="Next track">⏭</button><button class="switch" id="bgm" aria-pressed="false"><i></i></button></div></div>
+   <div class="set-row"><div><b>Background music</b><span>Full 8-bit chiptune performances of Chopin and Liszt, note for note, playing quietly on a loop. <em id="bgm-now" class="bgm-now"></em></span></div><div class="bgm-ctl"><button class="bgm-next" id="bgm-next" aria-label="Next track" title="Next track">⏭</button><button class="switch" id="bgm" aria-pressed="false"><i></i></button></div></div>
    <div class="set-row"><div><b>Typing clicks</b><span>A soft click for every key you type</span></div><button class="switch" id="keysfx" aria-pressed="true"><i></i></button></div>
    <div class="set-row"><div><b>Sisyphus</b><span>He shoves a boulder along the tab bar when you switch between Reference, Dictionary and Daily</span></div><button class="switch" id="sisysw" aria-pressed="true"><i></i></button></div>
    <div class="set-row"><div><b>Alexander scenes</b><span>Little animated scenes from Alexander’s campaigns that pop up while you answer. You can also tap ✕ on any scene to turn them off.</span></div><button class="switch" id="camp" aria-pressed="true"><i></i></button></div>
@@ -1140,12 +1140,13 @@ header.top h1{display:flex;align-items:center;gap:10px}
     <div><b>Daily</b><span>A path of short levels for 10–15 minutes of review a day. One level keeps your streak alive; words you miss come back more often.</span></div>
    </div>
    <p class="small">Vocabulary, definitions and principal parts follow Groton’s lesson lists. Progress is saved in this browser on this device, so your phone and computer keep separate streaks.</p>
+   <p class="small">Background music is played note for note from free scores typeset by the <a href="https://www.mutopiaproject.org/" target="_blank" rel="noopener">Mutopia Project</a>. Most are public domain; Chopin’s Nocturne Op. 9 No. 2 is by Renato Biolcati Rinaldi (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>) and Liszt’s Consolation No. 3 by Ryan Prince (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>); the note data in <code>music.js</code> stays under those licences.</p>
   </section>
 
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
-    <li><time>Dec 10, 2026</time><span>Background music: 8-bit chiptune Chopin (Nocturne Op. 9 No. 2, Prelude in E minor, the Funeral March), off by default, with an on/off switch and a next-track button in Settings.</span></li>
+    <li><time>Dec 10, 2026</time><span>Background music: full, note-for-note 8-bit performances of Chopin (Nocturne Op. 9 No. 2, Preludes in E minor, A major and the ‘Raindrop’, the ‘Minute’ Waltz, the Fantaisie-Impromptu) and Liszt’s Consolation No. 3, from the Mutopia Project’s free scores. Off by default; on/off and next-track in Settings.</span></li>
     <li><time>Dec 10, 2026</time><span>Answer choices and match tiles now show the whole meaning, never cut off. New Quick review in Review: the 113 core words across every lesson. Confetti for right answers, a buzz, red flash and shake for wrong ones (switch in Settings). Alexander scenes can be turned off with the ✕ on any scene or in Settings.</span></li>
     <li><time>Dec 10, 2026</time><span>Review is now customizable: drill any lessons and kinds of words, your shaky words, the missed pile or your own set. A set keeps going until every word in it is mastered, then a final check has you write each word from memory; misses go back into the drill. A switch makes every word climb all three levels. Also re-checked all 237 words, their principal parts and every declension table.</span></li>
     <li><time>Nov 27, 2026</time><span>Principal parts: every verb from Lessons 3–19 now shows its 4th principal part (perfect active), in italics, e.g. <span class="gk">λαμβάνω … εἴληφα</span>. A dash marks verbs with no perfect in common use. Fixed the aorist of <span class="gk">χαίρω</span> (no active aorist; the old <span class="gk">ἐχαίρησα</span> was wrong). Typing a perfect in the search or keyboard now finds its verb.</span></li>
@@ -3110,67 +3111,63 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.tes
 
 {const h=document.querySelector("header.top");const set=()=>document.documentElement.style.setProperty("--hh",h.offsetHeight+"px");set();addEventListener("resize",set);}
 
-/* ================= Background music: 8-bit Chopin ================= */
+/* ================= Background music: full 8-bit Chopin & Liszt ================= */
 {
-const NI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-const midi=n=>{const m=n.match(/^([A-G])(#|b)?(-?\d)$/);return 12*(+m[3]+1)+NI[m[1]]+(m[2]==="#"?1:m[2]==="b"?-1:0)};
+// note data (music.js) comes from the Mutopia Project's public-domain / CC scores, loaded only when music is on
+let ctx=null,out=null,on=load("bgm",false),tr=load("bgmtrack",0),timer=null,cur=null,loading=null,waves={};
 const hz=m=>440*Math.pow(2,(m-69)/12);
-const seq=str=>str.trim().split(/\s+/).map(t=>{const [n,d]=t.split(":");return [n==="R"?null:n.split("+").map(midi),+d]});
-// Nocturne in E-flat, Op. 9 No. 2 (12/8; unit = eighth note)
-const NOC_M=`Bb4:1 G5:2 F5:1 G5:3 F5:2 Eb5:1 Bb4:3 G5:2 C5:1 C6:3 G5:2 Bb5:1 Ab5:3 G5:2 F5:1 G5:3 D5:2 Eb5:1 C5:3 Bb4:2 Bb5:1 Ab5:1 G5:1 F5:1 G5:2 Eb5:1 F5:2 Bb4:1
- G5:2 F5:1 G5:3 F5:2 Eb5:1 Bb4:3 G5:2 C5:1 C6:3 G5:2 Bb5:1 Ab5:3 G5:2 F5:1 G5:3 D5:2 Eb5:1 C5:3 Bb4:2 Bb5:1 Ab5:1 G5:1 F5:1 Eb5:6`;
-const NC={Eb:["Eb2","G3","Bb3"],Ab:["Ab2","Eb3","C4"],Cm:["C3","G3","Eb4"],Bb7:["Bb1","F3","Ab3"]};
-const nocB=["Eb","Eb","Cm","Ab","Eb","Bb7","Bb7","Bb7","Eb","Eb","Cm","Ab","Eb","Bb7","Bb7","Eb"].map(c=>{const [r,a,b]=NC[c];return `${r}:1 ${a}:1 ${b}:1 ${r.replace(/\d/,d=>+d+1)}:1 ${a}:1 ${b}:1`}).join(" ");
-// Prelude in E minor, Op. 28 No. 4 (unit = eighth note)
-const PRE_M=`B4:1 B4:8 B4:6 C5:1 B4:1 B4:8 B4:6 C5:1 B4:1 B4:4 C5:2 B4:2 A4:6 B4:1 A4:1 A4:6 B4:1 A4:1 A4:4 G#4:2 F#4:2 G4:6 A4:1 G4:1 G4:4 F#4:2 E4:2 F#4:4 D#4:4 E4:8`;
-const PC=["G3+B3+E4","G3+A#3+E4","F#3+A3+E4","F#3+A3+D#4","F3+A3+D#4","F3+A3+D4","E3+A3+D4","E3+G#3+D4","E3+G3+C#4","E3+G3+C4","F#3+A3+D#4","E3+G3+B3"];
-const preB="R:1 "+PC.map((c,i)=>(i===10?"B2:1 ":"E2:1 ")+Array(7).fill(c+":1").join(" ")).join(" ");
-// Funeral March, Sonata No. 2 (unit = sixteenth note)
-const FUN_M=`Bb4:4 Bb4:3 Bb4:1 Bb4:8 Db5:3 C5:1 C5:3 Bb4:1 Bb4:3 A4:1 Bb4:4 Bb4:4 Bb4:3 Bb4:1 Bb4:8 Db5:3 C5:1 C5:3 Bb4:1 Bb4:3 A4:1 Bb4:4
- Db5:4 Db5:3 Db5:1 Db5:8 F5:3 Eb5:1 Eb5:3 Db5:1 Db5:3 C5:1 Db5:4 Bb4:4 Bb4:3 Bb4:1 Bb4:8 Db5:3 C5:1 C5:3 Bb4:1 Bb4:3 A4:1 Bb4:4`;
-const funB=Array(8).fill("Bb1+F2:4 Gb2+Db3:4 Bb1+F2:4 Gb2+Db3:4").join(" ");
-const TRACKS=[
- {name:"Chopin · Nocturne in E♭, Op. 9 No. 2",u:.27,lead:seq(NOC_M),bass:seq("R:1 "+nocB),lw:.25},
- {name:"Chopin · Prelude in E minor, Op. 28 No. 4",u:.36,lead:seq(PRE_M),bass:seq(preB),lw:.5},
- {name:"Chopin · Funeral March, Sonata No. 2",u:.2,lead:seq(FUN_M),bass:seq(funB),lw:.125},
-];
-let ctx=null,out=null,on=load("bgm",false),tr=load("bgmtrack",0)%TRACKS.length,timer=null,V=null,waves={};
+const list=()=>window.MUSIC||[];
+function getMusic(){if(window.MUSIC)return Promise.resolve();if(loading)return loading;
+  loading=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="music.js";sc.onload=()=>{list().forEach(p=>{if(typeof p.n==="string")p.n=p.n.split(",").map(Number)});res()};sc.onerror=()=>{loading=null;rej()};document.head.appendChild(sc)});return loading}
 function wave(duty){if(waves[duty])return waves[duty];const n=32,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++)im[k]=2*Math.sin(Math.PI*k*duty)/(Math.PI*k);return waves[duty]=ctx.createPeriodicWave(re,im)}
 function ensure(){
   if(ctx)return ctx;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
-  ctx=new AC();out=ctx.createGain();out.gain.value=.0001;const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3200;out.connect(lp);lp.connect(ctx.destination);return ctx}
-function note(ms,t,dur,type,vol,duty){
-  for(const m of ms){const o=ctx.createOscillator(),g=ctx.createGain();
-    if(type==="sq")o.setPeriodicWave(wave(duty));else o.type="triangle";
-    o.frequency.value=hz(m);
-    const end=t+Math.max(.05,dur*.9),v=vol/Math.sqrt(ms.length);
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.setValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(v*.55,Math.max(t+.04,end-.04));g.gain.exponentialRampToValueAtTime(.0001,end);
-    o.connect(g);g.connect(out);o.start(t);o.stop(end+.02)}
+  ctx=new AC();makeOut();return ctx}
+function makeOut(){out=ctx.createGain();out.gain.value=.0001;
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3400;
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;
+  out.connect(lp);lp.connect(comp);comp.connect(ctx.destination)}
+function note(m,t,dur,hand){
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  if(hand===0)o.setPeriodicWave(wave(.25));else o.type="triangle";
+  o.frequency.value=hz(m);
+  const v=hand===0?.075:.12,len=Math.min(Math.max(.06,dur),4),end=t+len;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);
+  g.gain.exponentialRampToValueAtTime(v*.5,t+Math.min(.25,len*.6));
+  g.gain.setValueAtTime(v*.5,Math.max(t+Math.min(.25,len*.6),end-.06));g.gain.exponentialRampToValueAtTime(.0001,end);
+  o.connect(g);g.connect(out);o.start(t);o.stop(end+.03);
 }
-function startTrack(t0){const T=TRACKS[tr];V={T,lead:{i:0,t:t0},bass:{i:0,t:t0}};paintNow()}
+function startPiece(t0){const L=list();if(!L.length)return;tr=((tr%L.length)+L.length)%L.length;cur={p:L[tr],i:0,t0,last:t0,clock:0};paintNow()}
 function tick(){
-  if(!ctx||!V)return;const until=ctx.currentTime+.5,T=V.T;
-  for(const [k,type,vol] of [["lead","sq",.11],["bass","tri",.16]]){const v=V[k],L=T[k];
-    while(v.i<L.length&&v.t<until){const [ms,d]=L[v.i],dur=d*T.u;if(ms)note(ms,v.t,dur,type,vol,T.lw);v.t+=dur;v.i++}}
-  if(V.lead.i>=T.lead.length&&V.bass.i>=T.bass.length&&ctx.currentTime>Math.max(V.lead.t,V.bass.t)-.3){
-    const rep=V.rep||0,t0=Math.max(V.lead.t,V.bass.t)+(rep?1.2:.15);if(!rep){startTrack(t0);V.rep=1}else{tr=(tr+1)%TRACKS.length;store("bgmtrack",tr);startTrack(t0)}}
+  if(!ctx||!cur)return;const until=ctx.currentTime+.6,a=cur.p.n;
+  while(cur.i<a.length){const at=cur.t0+(cur.clock+a[cur.i])/100;if(at>until)break;
+    cur.clock+=a[cur.i];const d=a[cur.i+1]/100;note(a[cur.i+2],at,d,a[cur.i+3]);cur.last=Math.max(cur.last,at+Math.min(d,4));cur.i+=4}
+  if(cur.i>=a.length&&ctx.currentTime>cur.last){tr=(tr+1)%list().length;store("bgmtrack",tr);startPiece(ctx.currentTime+2)}
 }
-function play(){if(!ensure())return;if(ctx.state==="suspended")ctx.resume();
-  out.gain.cancelScheduledValues(ctx.currentTime);out.gain.setValueAtTime(Math.max(out.gain.value,.0001),ctx.currentTime);out.gain.exponentialRampToValueAtTime(.35,ctx.currentTime+1.2);
-  if(!V)startTrack(ctx.currentTime+.15);if(!timer)timer=setInterval(tick,90);tick()}
+async function play(){if(!ensure())return;if(ctx.state==="suspended")ctx.resume();
+  try{await getMusic()}catch(e){paintNow("Couldn’t load the music. Check your connection.");return}
+  if(!on)return;
+  out.gain.cancelScheduledValues(ctx.currentTime);out.gain.setValueAtTime(Math.max(out.gain.value,.0001),ctx.currentTime);out.gain.exponentialRampToValueAtTime(.4,ctx.currentTime+1.2);
+  if(!cur)startPiece(ctx.currentTime+.2);if(!timer)timer=setInterval(tick,100);tick()}
 function stop(){if(!ctx)return;out.gain.cancelScheduledValues(ctx.currentTime);out.gain.setValueAtTime(Math.max(out.gain.value,.0001),ctx.currentTime);out.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.5);
-  setTimeout(()=>{if(!on){clearInterval(timer);timer=null;V=null;ctx&&ctx.suspend()}},600)}
-function next(){tr=(tr+1)%TRACKS.length;store("bgmtrack",tr);if(on&&ctx){V=null;out.gain.setValueAtTime(.0001,ctx.currentTime);play()}else paintNow()}
-function paintNow(){const n=document.getElementById("bgm-now");if(n)n.textContent=on?"♪ "+TRACKS[tr].name:"Next up: "+TRACKS[tr].name}
+  setTimeout(()=>{if(!on){clearInterval(timer);timer=null;cur=null;ctx&&ctx.suspend()}},600)}
+// cutting a piece off: fade out the notes already scheduled, then start on a fresh output
+function cutNow(){if(!ctx)return;const old=out;old.gain.cancelScheduledValues(ctx.currentTime);old.gain.setValueAtTime(old.gain.value,ctx.currentTime);old.gain.linearRampToValueAtTime(0,ctx.currentTime+.15);setTimeout(()=>old.disconnect(),5000);makeOut()}
+async function next(){const L=list();tr=(tr+1)%(L.length||7);store("bgmtrack",tr);
+  if(on&&ctx){cutNow();cur=null;play()}else paintNow()}
+function paintNow(msg){const n=document.getElementById("bgm-now");if(!n)return;
+  if(msg){n.textContent=msg;return}
+  const L=list(),p=L.length?L[((tr%L.length)+L.length)%L.length]:null;
+  n.innerHTML=p?(on?"♪ ":"Next up: ")+esc(p.name)+`<small class="bgm-src">${esc(p.src)}${p.url?` · <a href="${p.url}" target="_blank" rel="noopener">source</a>`:""}</small>`:(on?"Loading…":"Full pieces: Chopin nocturne, preludes, waltz, Fantaisie-Impromptu; Liszt Consolation No. 3")}
 const sw=document.getElementById("bgm"),nx=document.getElementById("bgm-next");
 const paint=()=>{if(sw){sw.setAttribute("aria-pressed",on);sw.setAttribute("aria-label",on?"Turn background music off":"Turn background music on")}paintNow()};
-if(sw)sw.onclick=()=>{on=!on;store("bgm",on);paint();on?play():stop()};
-if(nx)nx.onclick=next;
+if(sw)sw.onclick=()=>{on=!on;store("bgm",on);paint();on?play().then(()=>paintNow()):stop()};
+if(nx)nx.onclick=()=>{if(!window.MUSIC)getMusic().then(()=>{next()}).catch(()=>{});else next()};
 paint();
 // browsers only allow sound after a tap, so a saved "on" starts with the first one
 if(on){const go=()=>{document.removeEventListener("pointerdown",go,true);document.removeEventListener("keydown",go,true);if(on)play()};document.addEventListener("pointerdown",go,true);document.addEventListener("keydown",go,true)}
 document.addEventListener("visibilitychange",()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
-window.BGM={get on(){return on},get track(){return TRACKS[tr].name},next,TRACKS};
+window.BGM={get on(){return on},get piece(){const L=list();return L.length?L[tr%L.length].name:null},next,get cur(){return cur}};
 }
 
 /* ================= Pop-out paradigms: floating, draggable tables ================= */
