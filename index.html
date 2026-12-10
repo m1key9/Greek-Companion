@@ -124,7 +124,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 32px;color:var(--muted);fon
 .labscope .prog i{display:block;height:100%;background:var(--clay)}
 .labscope .kbdhint{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px}
 .labscope .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:14px}
-.labscope .opt{font-size:1rem;padding:12px;border-radius:8px;border:1px solid var(--rule);background:var(--panel2);color:var(--ink);cursor:pointer;text-align:left}
+.labscope .opt{font-size:1rem;padding:12px;white-space:normal;overflow-wrap:anywhere;height:auto;line-height:1.3;border-radius:8px;border:1px solid var(--rule);background:var(--panel2);color:var(--ink);cursor:pointer;text-align:left}
 .labscope .opt.gk{font-size:1.35rem;text-align:center}
 .labscope .opt.ok{background:var(--goodbg);border-color:var(--good)}
 .labscope .opt.no{background:var(--badbg);border-color:var(--bad)}
@@ -138,14 +138,14 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 32px;color:var(--muted);fon
 .labscope .legend code{font-family:var(--greek);background:var(--panel2);padding:0 4px;border-radius:3px}
 .labscope .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media (max-width:640px){.labscope .mgrid{grid-template-columns:repeat(3,1fr)}}
-.labscope .tile{min-height:92px;border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:9px;padding:8px;cursor:pointer;font-size:.92rem;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;transition:opacity .25s,transform .25s}
+.labscope .tile{min-height:92px;height:auto;overflow-wrap:anywhere;border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:9px;padding:8px;cursor:pointer;font-size:.92rem;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;transition:opacity .25s,transform .25s}
 .labscope .tile.gk{font-size:1.3rem}
 .labscope .tile[aria-pressed="true"]{border-color:var(--bronze);box-shadow:0 0 0 2px var(--bronze) inset}
 .labscope .tile.wrong{background:var(--badbg);border-color:var(--bad)}
 .labscope .tile.gone{opacity:0;transform:scale(.9);pointer-events:none}
 .labscope .statline{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;margin-bottom:10px}
 .labscope .memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.labscope .mcard{min-height:96px;border-radius:9px;border:1px solid var(--rule);cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:.9rem;line-height:1.25}
+.labscope .mcard{min-height:96px;height:auto;overflow-wrap:anywhere;border-radius:9px;border:1px solid var(--rule);cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:.9rem;line-height:1.25}
 .labscope .mcard.down{background:repeating-linear-gradient(45deg,#1c1924,#1c1924 8px,#2a2438 8px,#2a2438 16px);border-color:var(--accent-dim);color:transparent}
 .labscope .mcard.up{background:var(--panel2);color:var(--ink)}
 .labscope .mcard.gk{font-size:1.25rem}
@@ -429,6 +429,15 @@ header.top{background:rgba(17,16,20,.82);backdrop-filter:saturate(1.2) blur(14px
   @keyframes fadein2{from{opacity:0}to{opacity:1}}
 }
 /* celebration sparkle + streak toast */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:fixed;width:7px;height:11px;margin:-5px 0 0 -3px;border-radius:2px;animation:conf 1.25s cubic-bezier(.15,.6,.35,1) forwards}
+@keyframes conf{0%{transform:translate(0,0) rotate(0);opacity:1}55%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:1}100%{transform:translate(calc(var(--dx)*1.25),calc(var(--dy) + 260px)) rotate(calc(var(--r)*2));opacity:0}}
+.wrongflash{position:fixed;inset:0;pointer-events:none;z-index:69;box-shadow:inset 0 0 90px 10px rgba(240,138,122,.55);animation:wflash .6s ease-out forwards}
+@keyframes wflash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.wrongjolt{animation:wjolt .5s cubic-bezier(.36,.07,.19,.97)!important;outline:2px solid var(--bad);outline-offset:-1px}
+@keyframes wjolt{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.camp .chide{pointer-events:auto;margin-left:4px;background:none;border:0;color:var(--muted);font:600 .9rem var(--f);cursor:pointer;padding:0 2px;line-height:1}
+.camp .chide:hover{color:var(--ink)}
 .burst{position:fixed;width:0;height:0;pointer-events:none;z-index:60}
 .burst i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(185,163,255,.8);animation:spark .9s cubic-bezier(.2,.7,.2,1) forwards}
 .burst i:nth-child(3n){background:#e8dcff;width:4px;height:4px}
@@ -1114,7 +1123,8 @@ header.top h1{display:flex;align-items:center;gap:10px}
    <div class="set-row"><div><b>Sound effects</b><span>Dings, flips, swooshes and little chimes</span></div><button class="switch" id="sfx" aria-pressed="true"><i></i></button></div>
    <div class="set-row"><div><b>Typing clicks</b><span>A soft click for every key you type</span></div><button class="switch" id="keysfx" aria-pressed="true"><i></i></button></div>
    <div class="set-row"><div><b>Sisyphus</b><span>He shoves a boulder along the tab bar when you switch between Reference, Dictionary and Daily</span></div><button class="switch" id="sisysw" aria-pressed="true"><i></i></button></div>
-   <div class="set-row"><div><b>Campaign scenes</b><span>Little scenes from Alexander’s campaigns when you answer</span></div><button class="switch" id="camp" aria-pressed="true"><i></i></button></div>
+   <div class="set-row"><div><b>Alexander scenes</b><span>Little animated scenes from Alexander’s campaigns that pop up while you answer. You can also tap ✕ on any scene to turn them off.</span></div><button class="switch" id="camp" aria-pressed="true"><i></i></button></div>
+   <div class="set-row"><div><b>Answer effects</b><span>Confetti when you get one right, a red flash and shake when you miss</span></div><button class="switch" id="ansfx" aria-pressed="true"><i></i></button></div>
    <div class="set-row stack"><div><b>Daily goal</b><span>Levels per day · one keeps your streak</span></div><div class="set-goal" id="set-goal"></div></div>
    <div class="set-row stack"><div><b>Reset progress</b><span>Clears your Daily path, streak and XP on this device</span></div><button class="set-btn danger" id="set-reset">Reset</button></div>
   </section>
@@ -1133,6 +1143,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 10, 2026</time><span>Answer choices and match tiles now show the whole meaning, never cut off. New Quick review in Review: the 113 core words across every lesson. Confetti for right answers, a buzz, red flash and shake for wrong ones (switch in Settings). Alexander scenes can be turned off with the ✕ on any scene or in Settings.</span></li>
     <li><time>Dec 10, 2026</time><span>Review is now customizable: drill any lessons and kinds of words, your shaky words, the missed pile or your own set. A set keeps going until every word in it is mastered, then a final check has you write each word from memory; misses go back into the drill. A switch makes every word climb all three levels. Also re-checked all 237 words, their principal parts and every declension table.</span></li>
     <li><time>Nov 27, 2026</time><span>Principal parts: every verb from Lessons 3–19 now shows its 4th principal part (perfect active), in italics, e.g. <span class="gk">λαμβάνω … εἴληφα</span>. A dash marks verbs with no perfect in common use. Fixed the aorist of <span class="gk">χαίρω</span> (no active aorist; the old <span class="gk">ἐχαίρησα</span> was wrong). Typing a perfect in the search or keyboard now finds its verb.</span></li>
     <li><time>Nov 27, 2026</time><span>New Dictionary tab: Review. One long, adaptive run through every word. Words you know graduate out of your drill set; the ones you miss come back sooner and more often, until the set is only what you really need. It remembers everything, has no reset, and mastered words return for check-ins after a few days.</span></li>
@@ -1180,8 +1191,11 @@ function bare(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ς/g,
 function gHTML(g){return esc(g).replace(/\*(.+?)\*/g,"<i>$1</i>")}
 function gPlain(g){return g.replace(/\*/g,"")}
 function splitCf(m){const cf=(m.match(/\[cf\. ([^\]]+)\]/)||[])[1];return {main:m.replace(/\s*\[cf\.[^\]]*\]/,"").trim(),cf}}
+function full(m){
+  return splitCf(m).main.replace(/^\((?:adv\.|adverb|conj\.|conjunction|postpositive [^)]*|enclitic [^)]*|interjection[^)]*|correlatives?|correlative conjunctions|dem\. adj\.\/pron\.|personal pronoun|reflexive pronoun|relative pronoun|irreg\. adj\.|poss\. adj\.|indeclinable adverb|subordinating conjunction)\)\s*/i,"");
+}
 function short(m){
-  let s=splitCf(m).main.replace(/^\((?:adv\.|adverb|conj\.|conjunction|postpositive [^)]*|enclitic [^)]*|interjection[^)]*|correlatives?|correlative conjunctions|dem\. adj\.\/pron\.|personal pronoun|reflexive pronoun|relative pronoun|irreg\. adj\.|poss\. adj\.|indeclinable adverb|subordinating conjunction)\)\s*/i,"");
+  let s=full(m);
   if(s.length>52 && s.includes(";")) s=s.split(";")[0];
   if(s.length>60){const c=s.lastIndexOf(",",56);s=(c>20?s.slice(0,c):s.slice(0,56))+"…"}
   return s;
@@ -1409,13 +1423,13 @@ function quiz(){
      <div class="note">Distractors are the same kind of word. Misses go to the missed pile.</div></div>
    <div class="card"><div class="lemma">Lesson ${v.les}</div>
      ${dir==="g2e"?`<div class="big">${gHTML(v.g)}</div>`:`<div class="big eng">${esc(splitCf(v.m).main)}</div>`}
-     <div class="opts">${qz.opts.map((o,i)=>`<button class="opt ${dir==="e2g"?"gk":""}" data-i="${i}"><span style="color:var(--muted);font-size:.8rem">${i+1}</span> ${dir==="g2e"?esc(short(o.m)):esc(o.h)}</button>`).join("")}</div>
+     <div class="opts">${qz.opts.map((o,i)=>`<button class="opt ${dir==="e2g"?"gk":""}" data-i="${i}"><span style="color:var(--muted);font-size:.8rem">${i+1}</span> ${dir==="g2e"?esc(full(o.m)):esc(o.h)}</button>`).join("")}</div>
      <div class="fb" id="fb"></div><div class="center"><button class="btn" id="nx">Skip</button></div></div>
    <div class="kbdhint">Keys: 1–4 to answer · Enter for next</div>`;
   document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{qz.dir=b.dataset.dir;qz.cur=null;quiz()});
   const next=()=>{qz.cur=null;quiz()};$("#nx").onclick=next;
   const answer=i=>{if(qz.done)return;qz.done=true;const o=qz.opts[i],good=o===v;tally(good);good?markRight(v):markMissed(v);
-    document.querySelectorAll(".opt").forEach(b=>{const x=qz.opts[+b.dataset.i];if(x===v)b.classList.add("ok");else if(x===o)b.classList.add("no");if(dir==="g2e")b.lastChild.textContent=" "+splitCf(x.m).main;b.style.whiteSpace="normal"});
+    document.querySelectorAll(".opt").forEach(b=>{const x=qz.opts[+b.dataset.i];if(x===v)b.classList.add("ok");else if(x===o)b.classList.add("no");if(dir==="g2e")b.lastChild.textContent=" "+full(x.m);b.style.whiteSpace="normal"});
     $("#fb").className="fb "+(good?"ok":"no");$("#fb").innerHTML=`<span class="gk">${gHTML(v.g)}</span>: ${esc(splitCf(v.m).main)}`+(studyExtra(v)?`<div class="tablewrap study-in">${studyExtra(v)}</div>`:"");
     $("#nx").textContent="Next";$("#nx").className="btn primary"};
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
@@ -1471,7 +1485,11 @@ const rvDue=(r,now=Date.now())=>r&&r.s>=MASTER&&now>=r.due;
 let rvScope=load("rvscope",null);
 if(!rvScope||!Array.isArray(rvScope.les))rvScope={src:"lessons",les:[...LESSONS],pos:Object.keys(POS),skip:true};
 const rvScopeSave=()=>store("rvscope",rvScope);
+const CORE={3:"γράφω ἐθέλω μή οὐ καί",4:"πέμπω χώρα εἰς ἐκ ἐν",5:"ἀκούω κελεύω θάλαττα ἐπεί",6:"ἔχω μέλλω οἰκία ἔτι ἀλλά",7:"χαίρω ἄνθρωπος θεός ὁδός ἀπό",8:"εὑρίσκω λείπω βίος ἔργον ἀγαθός ἄξιος καλός",9:"δεσπότης ἐλεύθερος κακός δοῦλος",10:"λέγω πράττω φεύγω θάνατος φίλος δέ μέν οὖν",11:"πείθω τρόπος μικρός ὑπό",12:"εἰμί λόγος πόλεμος ἀρχή εἰρήνη διά γε",13:"οὗτος ἐκεῖνος ὅδε σοφός νῦν γάρ",14:"φέρω ἐγώ σύ ἡμεῖς αὐτός ἐπί",15:"βάλλω τιμάω φιλέω δηλόω δῆλος",16:"ποιέω ὄνομα χάρις ἤ",17:"δαίμων ἀληθής εὖ κακῶς πρός",18:"ἀγγέλλω ἐρωτάω μόνος ὀλίγος πολύς περί",19:"λαμβάνω μένω ἑαυτοῦ αἴτιος μετά",20:"ζητέω γῆ Ἕλλην κατά ὑπέρ",21:"ἀποθνῄσκω ἀποκτείνω φοβέω τίς τις",22:"ἄγω νόμος ψυχή ἄλλος παρά τε οὐδέ",23:"ὁράω ἡμέρα χρόνος ὅς πᾶς"};
+const coreHead=v=>v.h.split(/[,\s(]/)[0];
+const CORESET=new Set(V.filter(v=>(CORE[v.les]||"").split(" ").includes(coreHead(v))).map(v=>v.id));
 function rvWords(){
+  if(rvScope.src==="core")return V.filter(v=>CORESET.has(v.id));
   if(rvScope.src==="missed")return V.filter(v=>missed.has(v.id));
   if(rvScope.src==="picks")return V.filter(v=>picks.has(v.id));
   if(rvScope.src==="shaky")return V.filter(v=>{const r=rvRec(v);return r&&r.m>0&&!rvMastered(r)});
@@ -1479,7 +1497,7 @@ function rvWords(){
 }
 const rvScopeKey=()=>rvScope.src==="lessons"?"L"+[...rvScope.les].sort((a,b)=>a-b).join(",")+"|"+[...rvScope.pos].sort().join(","):rvScope.src;
 function rvScopeName(){
-  if(rvScope.src==="missed")return "Missed pile";if(rvScope.src==="picks")return "My set";if(rvScope.src==="shaky")return "Shaky words";
+  if(rvScope.src==="missed")return "Missed pile";if(rvScope.src==="picks")return "My set";if(rvScope.src==="shaky")return "Shaky words";if(rvScope.src==="core")return "Quick review · core words of every lesson";
   const L=[...rvScope.les].sort((a,b)=>a-b);let ls;
   if(L.length===LESSONS.length)ls="All lessons";else if(!L.length)ls="No lessons";
   else{const runs=[];L.forEach(l=>{const r=runs[runs.length-1];if(r&&LESSONS.indexOf(l)===LESSONS.indexOf(r[1])+1)r[1]=l;else runs.push([l,l])});ls="Lesson"+(L.length>1?"s ":" ")+runs.map(([a,b])=>a===b?a:a+"–"+b).join(", ")}
@@ -1551,7 +1569,7 @@ function rvSpark(){
   return `<svg class="rv-spark" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-label="Drill set size over time"><path d="${path}L${W} ${Hh}L0 ${Hh}Z" fill="rgba(185,163,255,.14)"/><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
 }
 function rvSetup(){
-  const srcs=[["lessons","Lessons & kinds"],["shaky","Shaky words"],["missed",`Missed pile (${missed.size})`],["picks",`My set (${picks.size})`]];
+  const srcs=[["lessons","Lessons & kinds"],["core",`Quick review (${CORESET.size})`],["shaky","Shaky words"],["missed",`Missed pile (${missed.size})`],["picks",`My set (${picks.size})`]];
   const n=rvWords().length,ls=rvScope.src==="lessons";
   return `<details class="rv-setup"${rv.setupOpen?" open":""}><summary><span class="rv-scope"><b>Drilling:</b> ${esc(rvScopeName())} <small>${n} word${n===1?"":"s"}</small></span><span class="rv-chg">Change</span></summary>
    <div class="rv-opts">
@@ -1560,7 +1578,7 @@ function rvSetup(){
       <button class="btn small" data-rvla="all">All</button><button class="btn small" data-rvla="none">None</button><button class="btn small" data-rvla="last">Latest 3</button></div>
     <div class="chiprow" ${ls?"":'style="opacity:.45"'}><span class="lbl">KINDS</span>${Object.entries(POS).map(([k,l])=>`<button class="chip" data-rvp="${k}" aria-pressed="${rvScope.pos.includes(k)}">${l}</button>`).join("")}</div>
     <label class="rv-tog"><input type="checkbox" id="rv-skip" ${rvScope.skip?"checked":""}> Let words I already know skip ahead <small>(off = every word climbs all three levels)</small></label>
-    <p class="note">Your progress on each word is shared by every set, so mastering a word here counts everywhere.</p>
+    ${rvScope.src==="core"?`<p class="note"><b>Quick review</b> covers every lesson but only its most important, most common words (${CORESET.size} of ${V.length}): the core verbs, nouns, pronouns, prepositions and little words you meet constantly in Attic prose.</p>`:""}<p class="note">Your progress on each word is shared by every set, so mastering a word here counts everywhere.</p>
    </div></details>`;
 }
 function rvWireSetup(){
@@ -1607,7 +1625,7 @@ function reviewTab(){
   if(k==="new"||k==="g2e"||k==="e2g"){
     const g2e=k!=="e2g";
     body=`${g2e?`<div class="big">${gHTML(v.g)}</div>`:`<div class="big eng">${esc(main)}</div>`}
-      <div class="opts">${rv.opts.map((o,i)=>`<button class="opt ${g2e?"":"gk"}" data-i="${i}"><span style="color:var(--muted);font-size:.8rem">${i+1}</span> ${g2e?esc(short(o.m)):esc(o.h)}</button>`).join("")}</div>
+      <div class="opts">${rv.opts.map((o,i)=>`<button class="opt ${g2e?"":"gk"}" data-i="${i}"><span style="color:var(--muted);font-size:.8rem">${i+1}</span> ${g2e?esc(full(o.m)):esc(o.h)}</button>`).join("")}</div>
       <div class="fb" id="fb"></div><div class="center"><button class="btn" id="rv-nx">I don’t know</button></div>`;
   } else if(k==="type"||k==="final"){
     const hintFor=v.pos==="verb"?"the 1st principal part":v.pos==="noun"?"the nominative singular":v.pos==="adj"?"the masculine nominative singular":"the dictionary form";
@@ -1630,7 +1648,7 @@ function reviewTab(){
   const next=()=>{if(!rv.final&&rv.sess.n>=20){rv.summary=true;RV.rounds++;rvSave()}rvNext();reviewTab()};
   if(rv.opts){
     const answer=i=>{if(rv.done)return;const o=rv.opts[i],good=o===v;
-      document.querySelectorAll(".rv-card .opt").forEach(b=>{const x=rv.opts[+b.dataset.i];if(x===v)b.classList.add("ok");else if(x===o)b.classList.add("no");if(k!=="e2g")b.lastChild.textContent=" "+splitCf(x.m).main;b.style.whiteSpace="normal";b.disabled=true});
+      document.querySelectorAll(".rv-card .opt").forEach(b=>{const x=rv.opts[+b.dataset.i];if(x===v)b.classList.add("ok");else if(x===o)b.classList.add("no");if(k!=="e2g")b.lastChild.textContent=" "+full(x.m);b.style.whiteSpace="normal";b.disabled=true});
       reveal(good);$("#rv-nx").textContent="Next";$("#rv-nx").className="btn primary"};
     document.querySelectorAll(".rv-card .opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
     $("#rv-nx").onclick=()=>{if(!rv.done){document.querySelectorAll(".rv-card .opt").forEach(b=>{if(rv.opts[+b.dataset.i]===v)b.classList.add("ok");b.disabled=true});reveal(false);$("#rv-nx").textContent="Next";$("#rv-nx").className="btn primary"}else next()};
@@ -1680,7 +1698,7 @@ let mt={pairs:[],tiles:[],sel:null,done:new Set(),start:0,pen:0,finished:false};
 function newMatch(){
   const D=deck();const seenH=new Set(),seenM=new Set(),pairs=[];
   for(const v of shuffle(D)){const s=short(v.m);if(seenH.has(v.h)||seenM.has(s))continue;seenH.add(v.h);seenM.add(s);pairs.push(v);if(pairs.length===6)break}
-  mt.pairs=pairs;mt.tiles=shuffle(pairs.flatMap(v=>[{id:v.id,side:"g",t:v.h},{id:v.id,side:"e",t:short(v.m)}]));
+  mt.pairs=pairs;mt.tiles=shuffle(pairs.flatMap(v=>[{id:v.id,side:"g",t:v.h},{id:v.id,side:"e",t:full(v.m)}]));
   mt.sel=null;mt.done=new Set();mt.start=0;mt.pen=0;mt.finished=false;
 }
 function matchBest(){return load("matchbest",null)}
@@ -1714,7 +1732,7 @@ let mm={cards:[],up:[],done:new Set(),moves:0,lock:false};
 function newMemory(){
   const D=deck();const seen=new Set(),pairs=[];
   for(const v of shuffle(D)){if(seen.has(v.h)||seen.has(short(v.m)))continue;seen.add(v.h);seen.add(short(v.m));pairs.push(v);if(pairs.length===8)break}
-  mm.cards=shuffle(pairs.flatMap(v=>[{id:v.id,side:"g",t:v.h},{id:v.id,side:"e",t:short(v.m)}]));mm.up=[];mm.done=new Set();mm.moves=0;mm.lock=false;
+  mm.cards=shuffle(pairs.flatMap(v=>[{id:v.id,side:"g",t:v.h},{id:v.id,side:"e",t:full(v.m)}]));mm.up=[];mm.done=new Set();mm.moves=0;mm.lock=false;
 }
 function memory(){
   if(!deck().length){$("#view").innerHTML=emptyMsg();return}
@@ -2133,7 +2151,7 @@ const SFX=(()=>{
     select(){tone(540,0,.06,"sine",.2);tone(810,.0,.05,"sine",.06)},
     flip(){noise(0,.11,1400,.32);tone(620,.01,.06,"sine",.05)},
     good(){bell(880,0,.28,.55);bell(1318.5,.075,.42,.5)},
-    bad(){tone(207.7,0,.2,"triangle",.42,164.8);tone(155.6,.05,.22,"sine",.25)},
+    bad(){tone(196,0,.16,"sawtooth",.16,174.6);tone(146.8,.17,.34,"sawtooth",.18,98);tone(98,.17,.36,"sine",.32,73.4)},
     soft(){tone(330,0,.12,"sine",.16,294)},
     streak(){[1568,1976,2349,3136].forEach((f,i)=>bell(f,.05+i*.06,.3,.18))},
     gallop(){for(let i=0;i<12;i++){const t=i*.16+(i%2?.05:0);noise(t,.045,420,.3);tone(110,t,.06,"sine",.18)}},
@@ -2167,6 +2185,37 @@ function toast(text){
   requestAnimationFrame(()=>t.classList.add("show"));setTimeout(()=>{t.classList.remove("show");setTimeout(()=>t.remove(),400)},1500);
 }
 
+/* ---------- answer effects: confetti / wrong flash ---------- */
+let lastTap=null,lastTapT=0,ansfx=load("ansfx",true);
+document.addEventListener("pointerdown",e=>{lastTap=e.target;lastTapT=Date.now()},true);
+function fxOrigin(){
+  const ok=document.querySelector(".opt.ok,.q-opt.ok,.chip.ok");
+  if(lastTap&&Date.now()-lastTapT<1500&&lastTap.isConnected&&lastTap.offsetParent)return lastTap;
+  if(ok)return ok;
+  const a=document.activeElement;if(a&&a!==document.body&&a.offsetParent)return a;
+  return document.querySelector("#dl-ov:not([hidden]) .dl-ovin")||document.querySelector("#view .card");
+}
+const CONF=["#b9a3ff","#7fcf98","#f2cf73","#f08a7a","#8fd3ff","#fbfaff"];
+function confetti(el,n=26){
+  if(!ansfx||SFX.reduce||!el)return;
+  const r=el.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+Math.min(r.height/2,120);
+  const host=document.createElement("div");host.className="confetti";document.body.appendChild(host);
+  for(let i=0;i<n;i++){const s=document.createElement("i");const a=-Math.PI/2+(Math.random()-.5)*2.2,v=140+Math.random()*170;
+    s.style.left=x0+"px";s.style.top=y0+"px";s.style.background=CONF[i%CONF.length];
+    s.style.setProperty("--dx",Math.cos(a)*v+"px");s.style.setProperty("--dy",Math.sin(a)*v+"px");
+    s.style.setProperty("--r",(Math.random()*720-360)+"deg");s.style.animationDelay=Math.random()*.06+"s";
+    if(i%3===0){s.style.width="6px";s.style.height="6px";s.style.borderRadius="50%"}
+    host.appendChild(s)}
+  setTimeout(()=>host.remove(),1400);
+}
+function wrongFx(){
+  if(!ansfx||SFX.reduce)return;
+  const c=document.querySelector("#dl-ov:not([hidden]) .dl-ovin")||(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".card"))||document.querySelector("#view .card");
+  if(c){c.classList.remove("wrongjolt");void c.offsetWidth;c.classList.add("wrongjolt");setTimeout(()=>c.classList.remove("wrongjolt"),600)}
+  const f=document.createElement("div");f.className="wrongflash";document.body.appendChild(f);setTimeout(()=>f.remove(),650);
+}
+window.AnsFX={good(big){setTimeout(()=>confetti(fxOrigin(),big?60:26),0)},bad(){setTimeout(wrongFx,0)},get on(){return ansfx},set(v){ansfx=v;store("ansfx",v)}};
+
 /* ---------- scoring sounds ---------- */
 const _tally=tally;
 tally=function(g){
@@ -2174,7 +2223,8 @@ tally=function(g){
   if(g){
     if(sc.str>0&&sc.str%5===0){SFX.good();setTimeout(()=>SFX.streak(),120);toast(sc.str+" in a row");anim(document.querySelector(".scoreline"),"glow")}
     else SFX.good();
-  } else SFX.bad();
+    AnsFX.good(sc.str>0&&sc.str%5===0);
+  } else {SFX.bad();AnsFX.bad()}
   anim(document.getElementById(g?"sc-ok":"sc-all"),"bump");
   window.Campaign&&Campaign.event(g,{streak:sc.str});
 };
@@ -2680,8 +2730,8 @@ function check(q){
 }
 function grade(q,ok){
   const firstTry=!L.retried.has(q);
-  if(ok){S.good();L.combo++;L.best=Math.max(L.best,L.combo);if(firstTry)L.first++;if(L.combo>0&&L.combo%5===0)setTimeout(()=>S.streak(),130)}
-  else{S.bad();L.combo=0;if(firstTry){L.retried.add(q);const c=Object.assign({},q);L.retried.add(c);L.qs.push(c);L.tot++}}
+  if(ok){S.good();window.AnsFX&&AnsFX.good();L.combo++;L.best=Math.max(L.best,L.combo);if(firstTry)L.first++;if(L.combo>0&&L.combo%5===0)setTimeout(()=>S.streak(),130)}
+  else{S.bad();window.AnsFX&&AnsFX.bad();L.combo=0;if(firstTry){L.retried.add(q);const c=Object.assign({},q);L.retried.add(c);L.qs.push(c);L.tot++}}
   if(q.v){D.str[q.v.id]=ok?Math.min(5,(D.str[q.v.id]||0)+1):0;if(!ok)markMissed(q.v)}
 }
 function renderMatch(q){
@@ -2692,10 +2742,10 @@ function renderMatch(q){
     ov().querySelectorAll(".mt").forEach(b=>b.onclick=()=>{
       const id=+b.dataset.id;if(b.dataset.s==="L")selL=id;else selR=id;S.select();
       if(selL!==null&&selR!==null){
-        if(selL===selR){done.add(selL);S.good();L.combo++;D.str[selL]=Math.min(5,(D.str[selL]||0)+1);selL=selR=null;draw();
+        if(selL===selR){done.add(selL);S.good();window.AnsFX&&AnsFX.good();L.combo++;D.str[selL]=Math.min(5,(D.str[selL]||0)+1);selL=selR=null;draw();
           ov().querySelectorAll(`.mt[data-id="${[...done].pop()}"]`).forEach(x=>FX.anim(x,"pairpop"));
           if(done.size===ws.length){if(!miss)L.first++;setTimeout(()=>{L.i++;next()},550)}return}
-        miss++;S.bad();L.combo=0;markMissed(V[selL]);const a=ov().querySelector(`.mt[data-s="L"][data-id="${selL}"]`),c=ov().querySelector(`.mt[data-s="R"][data-id="${selR}"]`);[a,c].forEach(x=>x&&x.classList.add("bad"));selL=selR=null;setTimeout(draw,420);return}
+        miss++;S.bad();window.AnsFX&&AnsFX.bad();L.combo=0;markMissed(V[selL]);const a=ov().querySelector(`.mt[data-s="L"][data-id="${selL}"]`),c=ov().querySelector(`.mt[data-s="R"][data-id="${selR}"]`);[a,c].forEach(x=>x&&x.classList.add("bad"));selL=selR=null;setTimeout(draw,420);return}
       draw();
     });
   };
@@ -2726,7 +2776,7 @@ function spQ(){
     const i=+b.dataset.i,ok=q.kind==="tf"?((i===1)===q.ok):q.options[i].ok;
     ov().querySelectorAll(".q-opt").forEach(x=>{x.disabled=true;expandOpt(q,x,1);const j=+x.dataset.i;if(q.kind==="tf"?((j===1)===q.ok):q.options[j].ok)x.classList.add("right")});
     if(!ok)b.classList.add("wrong");
-    if(ok){SP.score++;S.good();L.combo++}else{SP.wrong++;S.bad();L.combo=0;markMissed(v);if(!SP.missed.some(x=>x.id===v.id))SP.missed.push(v)}
+    if(ok){SP.score++;S.good();window.AnsFX&&AnsFX.good();L.combo++}else{SP.wrong++;S.bad();window.AnsFX&&AnsFX.bad();L.combo=0;markMissed(v);if(!SP.missed.some(x=>x.id===v.id))SP.missed.push(v)}
     D.str[v.id]=ok?Math.min(5,(D.str[v.id]||0)+1):0;
     const reveal=!ok||(q.kind==="tf"&&!q.ok);
     if(reveal){SP.paused=true;const r=document.createElement("div");r.className="sp-reveal "+(ok?"ok":"no");r.innerHTML=`${ok?"Right, it’s false.":"Answer:"} ${q.answer}${studyRef(v)}<div class="sp-paused">Timer paused</div>`;ov().querySelector(".dl-body").appendChild(r);
@@ -2978,8 +3028,9 @@ function play(sc){
   busy=true;
   const el=document.createElement("div");el.className="camp "+sl.cls;
   if(sl.css) el.style.cssText=sl.css;
-  el.innerHTML=`<div class="stage">${sc.html}</div><div class="ccap"><b>${sc.t}</b><span class="${/[α-ω]/.test(sc.src)?"gk":""}">${sc.src}</span></div>`;
+  el.innerHTML=`<div class="stage">${sc.html}</div><div class="ccap"><b>${sc.t}</b><span class="${/[α-ω]/.test(sc.src)?"gk":""}">${sc.src}</span><button class="chide" title="Turn off Alexander scenes" aria-label="Turn off Alexander scenes">✕</button></div>`;
   el.style.setProperty("--dur",sc.dur+"ms");
+  el.querySelector(".chide").onclick=()=>{window.Campaign.set(false);window.Campaign.stop();const s=document.getElementById("camp");s&&s.setAttribute("aria-pressed",false);window.UIFX&&UIFX.toast("Alexander scenes off · turn back on in Settings")};
   sl.host.appendChild(el);
   if(S[sc.snd]) setTimeout(()=>S[sc.snd](),sc.snd==="alala"?500:120);
   setTimeout(()=>el.classList.add("out"),sc.dur-350);
@@ -3174,6 +3225,7 @@ ld("pins",[]).forEach(p=>{if(p&&P[p.k])openPin(p.k,p,true)});
 const S=window.SFX||{};
 const sfx=(n,d=0)=>setTimeout(()=>{try{S[n]&&S[n]()}catch(e){}},d);
 let on=(()=>{try{const x=localStorage.getItem("vocab-lab-sisy");return x?JSON.parse(x):true}catch(e){return true}})();
+{const ax=document.getElementById("ansfx");if(ax){const pa=()=>ax.setAttribute("aria-pressed",AnsFX.on);pa();ax.onclick=()=>{AnsFX.on=!AnsFX.on;pa();if(AnsFX.on)AnsFX.good(true)}}}
 const sw=document.getElementById("sisysw");
 const paint=()=>{sw.setAttribute("aria-pressed",on);sw.setAttribute("aria-label",on?"Turn the Sisyphus scene off":"Turn the Sisyphus scene on")};
 sw.onclick=()=>{on=!on;try{localStorage.setItem("vocab-lab-sisy",JSON.stringify(on))}catch(e){}paint()};paint();
