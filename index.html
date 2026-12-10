@@ -75,15 +75,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .ed-tw th{font-size:.75rem;font-weight:500;color:var(--muted);text-align:left;padding:6px 10px 6px 0;white-space:nowrap;vertical-align:middle}
 .ed-tw td{padding:5px 8px 5px 0;border-top:1px solid var(--rule);vertical-align:middle}
 .ed-tw tr.div td{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:12px}
+.ed-form{background:var(--panel2);border:1px solid var(--rule);border-left:3px solid var(--accent-dim);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:.86rem}
+.ed-fl{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:6px}
+.ed-fline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0;color:var(--muted)}
+.ed-fline>b{color:var(--ink);font-weight:600;margin-right:2px}
+.ed-fp{background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;color:var(--ink)}
+.ed-fp small{color:var(--muted)}
+.ed-plus{color:var(--accent);font-weight:700}
+.ed-ft{color:var(--ink)}
+.ed-fex{margin-top:6px;color:var(--good);font-size:1rem}
+.ed-tw table.ed-sp{width:auto}
+.ed-tw table.ed-sp thead th{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding-bottom:6px}
+.ed-tw table.ed-sp th[scope=row]{width:3.2em}
+.ed-tw table.ed-sp td{padding-right:22px}
+.ed-tw tr.ed-inf th,.ed-tw tr.ed-inf td{border-top:1px dashed var(--rule)}
+@media (max-width:640px){.ed-tw table.ed-sp td{padding-right:8px}.ed-tw table.ed-sp .ed-stem{font-size:.92rem}.ed-tw table.ed-sp .ed-in{width:4.6em!important}}
 .ed-tw .hn{font-size:1rem}
 .ed-tw table.ed-s{width:auto}.ed-tw table.ed-s th{width:4.5em}
-.ed-cell{display:inline-flex;align-items:center;flex-wrap:wrap;gap:1px;vertical-align:middle}
+.ed-cell{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:1px;vertical-align:middle;white-space:nowrap}
 .ed-stem{font-size:1.15rem;color:var(--muted)}
 .ed-in{min-width:3.2em;background:var(--panel2);border:1px solid var(--rule);border-radius:7px;color:var(--ink);font-size:1.1rem;padding:5px 8px;outline:none;transition:border-color .15s,background .2s}
 .ed-in:focus{border-color:var(--accent)}
 .ed-in.ok{border-color:var(--good);background:var(--goodbg)}
 .ed-in.no{border-color:var(--bad);background:var(--badbg)}
-.ed-ans{display:block;font-size:.88rem;color:var(--good);margin-top:2px}
+.ed-ans{display:block;font-size:.88rem;color:var(--good);margin-top:2px;white-space:normal}
 .ed-ans s{color:var(--bad);margin-right:6px;text-decoration-thickness:1px}
 .ed-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
 .ed-btn{border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:10px;padding:9px 18px;font:600 .9rem var(--f);cursor:pointer}
@@ -1233,6 +1248,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 10, 2026</time><span>Drill tables: verb endings now sit singular on the left, plural on the right (1st, 2nd, 3rd down the side). Every drill table shows how its forms are built, e.g. augment + verb stem + σα + ending, with a worked example. Tables with no marked endings are drilled as whole forms in endings mode.</span></li>
     <li><time>Dec 10, 2026</time><span>Drill tables (Reference): fill in blank tables, one random table after another until you stop. Pick verb endings one tense at a time (present to pluperfect, 1st and 2nd aorist middle, imperatives, contract verbs) or any Reference paradigm: article, εἰμί, nouns, adjectives, pronouns, demonstratives, full verb tables. A switch drills just the endings. Accents don’t count; tables you miss come back more often.</span></li>
     <li><time>Dec 10, 2026</time><span>Reference search: a search bar above Forms and Syntax finds any table, note, syntax rule or preposition. Type a Greek form with or without accents (<span class="gk">τινος</span>), Latin letters (<i>tinos</i>) or English (<i>aorist</i>, <i>dative of time</i>); pick a result to jump there with the matching forms lit up. Press / to start searching.</span></li>
     <li><time>Dec 10, 2026</time><span>Review runs: start a run (the whole comprehensive list or any set), drill, then finish it. Every word that took you more than one try is compiled into a separate Hard words review, toughest first; each needs 3 right in a row to clear, ending with writing it. Unfinished hard words carry over into the next run’s list. Fixed: the Answer effects switch now really turns confetti off.</span></li>
@@ -3359,21 +3375,99 @@ function splitGk(gk){
     else walk(c)}};
   walk(gk);return alts.map(a=>({pre:a.pre.trim().replace(/^-/,""),b:a.b,post:a.post.trim()}));
 }
+// how each table is built: "a + b + c" lines (· separates lines), then an example
+const FE={
+ pa:["present stem + thematic vowel (ο/ε) + primary active ending","παιδεύ + ο + μεν → παιδεύομεν"],
+ ia:["augment + present stem + thematic vowel + secondary active ending","ἐ + παίδευ + ο + ν → ἐπαίδευον"],
+ fa:["present stem + σ (tense sign) + present active endings","παιδεύ + σ + ω → παιδεύσω"],
+ a1:["augment + verb stem + σα (tense sign) + secondary active ending","ἐ + παιδεύ + σα + μεν → ἐπαιδεύσαμεν"],
+ a2:["augment + 2nd aorist stem (no σ) + imperfect endings · infinitive: unaugmented stem + -εῖν","ἐ + λιπ + ο + ν → ἔλιπον"],
+ pm:["present stem + thematic vowel + primary middle/passive ending (-μαι, -σαι, -ται…)","παιδεύ + ε + ται → παιδεύεται"],
+ im:["augment + present stem + thematic vowel + secondary middle/passive ending (-μην, -σο, -το…)","ἐ + παιδευ + ό + μην → ἐπαιδευόμην"],
+ fm:["present stem + σ (tense sign) + present middle/passive endings","παιδεύ + σ + ο + μαι → παιδεύσομαι"],
+ m1:["augment + verb stem + σα (tense sign) + secondary middle ending (2 sg. -σω)","ἐ + παιδευ + σά + μην → ἐπαιδευσάμην"],
+ m2:["augment + 2nd aorist stem (no σ) + imperfect middle endings · infinitive: unaugmented stem + -έσθαι","ἐ + λιπ + ό + μην → ἐλιπόμην"],
+ pf:["reduplication + verb stem + κ (tense sign) + α-type ending","πε + παίδευ + κ + α → πεπαίδευκα"],
+ pp:["augment + reduplication + verb stem + κ (tense sign) + η/ει-type ending","ἐ + πε + παιδεύ + κ + η → ἐπεπαιδεύκη"],
+ pfm:["reduplication + verb stem + primary middle ending (no κ, no thematic vowel)","πε + παίδευ + ται → πεπαίδευται"],
+ ppm:["augment + reduplication + verb stem + secondary middle ending (no κ, no thematic vowel)","ἐ + πε + παίδευ + το → ἐπεπαίδευτο"],
+ ipa:["present stem + imperative ending (no augment)","παίδευ + ε → παίδευε"],
+ ipm:["present stem + middle/passive imperative ending (no augment)","παιδεύ + ου → παιδεύου"],
+ i1a:["verb stem + σ + imperative ending (no augment)","παίδευ + σον → παίδευσον"],
+ i1m:["verb stem + σ + middle imperative ending (no augment)","παίδευ + σαι → παίδευσαι"],
+ i2a:["2nd aorist stem + present active imperative endings (no augment)","λίπ + ε → λίπε"],
+ i2m:["2nd aorist stem + present middle imperative endings (no augment; 2 sg. -οῦ)","λιπ + οῦ → λιποῦ"],
+ ca:["contract stem in α + present active ending, then contract · α + ο/ω/ου → ω · α + ε/η → ᾱ · an ι goes subscript","τιμα + ο + μεν → τιμῶμεν"],
+ ce:["contract stem in ε + present active ending, then contract · ε + ε → ει · ε + ο → ου · ε drops before a long vowel or diphthong","ποιε + ο + μεν → ποιοῦμεν"],
+ co:["contract stem in ο + present active ending, then contract · ο + ε/ο/ου → ου · ο + η/ω → ω · ο + ι-diphthong → οι","δηλο + ο + μεν → δηλοῦμεν"],
+ cia:["augment + contract stem in α + imperfect active ending, then contract","ἐ + τιμα + ο + ν → ἐτίμων"],
+ cie:["augment + contract stem in ε + imperfect active ending, then contract","ἐ + ποιε + ο + ν → ἐποίουν"],
+ cio:["augment + contract stem in ο + imperfect active ending, then contract","ἐ + δηλο + ο + ν → ἐδήλουν"],
+ cma:["contract stem in α + present middle/passive ending, then contract","τιμα + ο + μαι → τιμῶμαι"],
+ cme:["contract stem in ε + present middle/passive ending, then contract","ποιε + ο + μαι → ποιοῦμαι"],
+ cmo:["contract stem in ο + present middle/passive ending, then contract","δηλο + ο + μαι → δηλοῦμαι"],
+ cima:["augment + contract stem in α + imperfect middle/passive ending, then contract","ἐ + τιμα + ό + μην → ἐτιμώμην"],
+ cime:["augment + contract stem in ε + imperfect middle/passive ending, then contract","ἐ + ποιε + ό + μην → ἐποιούμην"],
+ cimo:["augment + contract stem in ο + imperfect middle/passive ending, then contract","ἐ + δηλο + ό + μην → ἐδηλούμην"],
+};
+// reference tables, matched by the start of their title
+const FR=[
+ ["Definite article","no stem to find: memorize · τ- in every form except the nominatives ὁ, ἡ, οἱ, αἱ · endings like a 2-1-2 adjective (neuter -ό)",""],
+ ["εἰμί","irregular · present: enclitic except εἶ · imperfect: ἦ- + endings · future: ἐσ- + future middle endings (3 sg. ἔσται)",""],
+ ["First declension · feminine","noun stem + 1st-declension ending (ᾱ, η or short α type) · stem = genitive singular minus -ας/-ης","χώρ + ας → χώρας"],
+ ["First declension · masculine","noun stem + -ης/-ας in the nominative · genitive singular -ου (borrowed from the 2nd declension) · the rest like the feminine","δεσπότ + ου → δεσπότου"],
+ ["Second declension","noun stem + -ος (m./f.) or -ον (n.) endings · stem = genitive singular minus -ου · neuter nom. = acc., plural -α","λόγ + ου → λόγου"],
+ ["Third declension · consonant","noun stem + 3rd-declension ending · stem = genitive singular minus -ος · the nominative and the dative plural (-σι) change the last consonant","φύλακ + ος → φύλακος · φύλακ + σι → φύλαξι"],
+ ["Third declension · σ","stem in -εσ- / -οσ- + 3rd-declension ending · σ drops between vowels and the vowels contract","τειχεσ + ος → τείχεος → τείχους"],
+ ["ἀγαθός","adjective stem + 2nd-declension endings (m., n.) + 1st-declension η endings (f.)","ἀγαθ + ή → ἀγαθή"],
+ ["ἄξιος","adjective stem + 2-1-2 endings · feminine long ᾱ after ε, ι, ρ","ἀξί + ᾱ → ἀξίᾱ"],
+ ["ἀθάνατος","adjective stem + 2nd-declension endings only · the masculine forms serve for the feminine","ἀθανάτ + ου"],
+ ["ἀληθής","stem ἀληθεσ- + 3rd-declension endings · σ drops and the vowels contract","ἀληθεσ + ος → ἀληθοῦς"],
+ ["εὐδαίμων","stem εὐδαιμον- + 3rd-declension endings · m./f. share forms · dative plural drops the ν","εὐδαίμον + ος → εὐδαίμονος"],
+ ["πολύς","two stems · πολ- in the m./n. nominative and accusative singular · πολλ- + 2-1-2 endings everywhere else","πολλ + οῦ → πολλοῦ"],
+ ["Personal · 1st","memorize · 1st sg. ἐμ-/μ-, 2nd sg. σ-, plural ἡμ-/ὑμ- + -εῖς, -ῶν, -ῖν, -ᾶς · unaccented μου, μοι, με, σου… are enclitic",""],
+ ["Personal · 3rd","αὐτ- + 2-1-2 endings · neuter nom./acc. sg. -ό (no ν)","αὐτ + ῆς → αὐτῆς"],
+ ["Reflexive","personal stem + αὐτ- with its endings · no nominative","ἐμ + αυτοῦ → ἐμαυτοῦ · ἑ + αυτοῦ → ἑαυτοῦ"],
+ ["Relative","rough breathing + article-type endings, always accented · neuter ὅ","ὅ + ς · ἥ · ὅ"],
+ ["Interrogative","stem τιν- + 3rd-declension endings · τίς: acute always on τί- · τις: enclitic, accent (if any) on the ending","τίν + ος → τίνος · τιν + ός → τινός"],
+ ["οὗτος","article-type endings · τ- where the article has τ · ου in the stem when the ending has ο/ω, αυ when it has α/η","τ + αύτ + ης → ταύτης"],
+ ["ὅδε","article + -δε","τοῦ + δε → τοῦδε"],
+ ["ἐκεῖνος","ἐκειν- + 2-1-2 endings · neuter -ο (no ν)","ἐκειν + ο → ἐκεῖνο"],
+ ["ἄλλος","ἀλλ- + 2-1-2 endings · neuter -ο (no ν)","ἀλλ + ο → ἄλλο"],
+ ["πᾶς","παντ- + 3rd-declension endings (m., n.) · πασ- + 1st-declension short-α endings (f.)","παντ + ός → παντός · πᾶσ + α → πᾶσα"],
+ ["Verb endings","stem + ending · past indicatives add the augment in front · σ / σα = tense sign",""],
+ ["Active indicative","present: stem + ending · imperfect: augment + stem + ending · future: stem + σ + ending · 1st aorist: augment + stem + σα + ending · 2nd aorist: augment + aorist stem + ending","ἐ + παιδεύ + σα + μεν → ἐπαιδεύσαμεν"],
+ ["Middle / passive indicative","present: stem + M/P ending · imperfect: augment + stem + M/P ending · future middle: stem + σ + M/P ending · 1st aorist middle: augment + stem + σα + middle ending · 2nd aorist middle: augment + aorist stem + middle ending","ἐ + παιδευ + σά + μην → ἐπαιδευσάμην"],
+ ["Imperatives","no augment · (present, 1st aorist or 2nd aorist) stem + imperative ending","παίδευ + σον → παίδευσον"],
+ ["Perfect system endings","perfect: reduplication + stem + κ + ending · pluperfect: augment + reduplication + stem + κ + ending · M/P: no κ","πε + παίδευ + κ + α → πεπαίδευκα"],
+ ["Perfect & pluperfect","perfect: reduplication + stem + κ + ending · pluperfect: augment + reduplication + stem + κ + ending · perfect M/P: reduplication + stem + ending · pluperfect M/P: augment + reduplication + stem + ending","ἐ + πε + παιδεύ + κ + η → ἐπεπαιδεύκη"],
+ ["Contract verbs","contract stem (-α, -ε, -ο) + regular endings, contracted in the present and imperfect only","ποιε + ει → ποιεῖ · τιμα + ο + μεν → τιμῶμεν"],
+ ["Liquid verbs","future: stem + ε + contract endings (no σ) · aorist: augment + lengthened stem + α-type endings (no σ)","μεν + ε + ω → μενῶ · ἐ + μειν + α → ἔμεινα"],
+];
+function formOf(S){if(S.sec==="end")return FE[S.e[0]];const f=FR.find(([k])=>S.name.startsWith(k));return f?[f[1],f[2]]:null}
+function formHTML(S){const f=formOf(S);if(!f)return "";
+  const chip=t=>t.split(" + ").map(x=>{const m=x.match(/^([^(]*)(\(.*\))?$/)||[x,x,""];return `<span class="ed-fp">${esc3(m[1].trim())}${m[2]?` <small>${esc3(m[2])}</small>`:""}</span>`}).join(`<span class="ed-plus">+</span>`);
+  return `<div class="ed-form"><span class="ed-fl">How it’s formed</span>${f[0].split(" · ").map(l=>{const c=l.indexOf(": ");return `<div class="ed-fline">${c>0&&c<28?`<b>${esc3(l.slice(0,c))}</b> `+chip(l.slice(c+2)):l.includes(" + ")?chip(l):`<span class="ed-ft">${esc3(l)}</span>`}</div>`}).join("")}${f[1]?`<div class="ed-fex gk">${esc3(f[1])}</div>`:""}</div>`}
 function makeTable(id){
   const S=get(id||pickNext());if(!S){cur=null;return}
   lastId=S.id;const ans=[];let html="";
-  if(S.sec==="end"){const x=S.e,persons=x[6]||P6,rows=x[4].map((e,i)=>[persons[i],e]);if(x[5]&&cfg.inf)rows.push(["Infin.",x[5]]);
-    html=`<table class="ed-s"><tbody>${rows.map(([l,e])=>{const i=ans.push(e)-1;return `<tr><th scope="row">${l}</th><td><span class="ed-cell">${cfg.stem?`<span class="ed-stem gk">${x[3]}-</span>`:`<span class="ed-stem gk">-</span>`}${inp(i,Math.max(4,altLen(e)))}</span></td></tr>`}).join("")}</tbody></table>`;
+  if(S.sec==="end"){const x=S.e,en=x[4];en.forEach(e=>ans.push(e));
+    const imp=en.length===4,pers=imp?["2nd","3rd"]:["1st","2nd","3rd"],half=imp?2:3;
+    const cell=i=>`<td><span class="ed-cell">${cfg.stem?`<span class="ed-stem gk">${x[3]}-</span>`:`<span class="ed-stem gk">-</span>`}${inp(i,Math.max(4,altLen(en[i])))}</span></td>`;
+    let infRow="";if(x[5]&&cfg.inf){const i=ans.push(x[5])-1;infRow=`<tr class="ed-inf"><th scope="row">Infin.</th><td colspan="2"><span class="ed-cell">${cfg.stem?`<span class="ed-stem gk">${x[3].replace(/^ἐ(?=[^\s])/,"").replace(/^ἔ/,"")}-</span>`:`<span class="ed-stem gk">-</span>`}${inp(i,Math.max(4,altLen(x[5])))}</span></td></tr>`}
+    html=`<table class="ed-s ed-sp"><thead><tr><th></th><th>Singular</th><th>Plural</th></tr></thead><tbody>${pers.map((p,r)=>`<tr><th scope="row">${p}</th>${cell(r)}${cell(r+half)}</tr>`).join("")}${infRow}</tbody></table>`;
   } else {
     const t=S.card.querySelector("table").cloneNode(true);
+    // tables that don't mark endings in bold are drilled as whole forms
+    const endOnly=cfg.endOnly&&!!t.querySelector("tbody td .gk b");S.endMode=endOnly;
     t.querySelectorAll("thead .gk").forEach(g=>g.classList.add("hn"));
     t.querySelectorAll("tbody td .gk").forEach(g=>{
       if(g.parentElement.closest(".gk"))return;
       const alts=splitGk(g),hasB=alts.every(a=>a.b);
       const span=document.createElement("span");span.className="ed-cell";
-      if(cfg.endOnly&&hasB){const a=alts.map(a=>a.b+a.post).join(" / ");const i=ans.push(a)-1;
+      if(endOnly&&hasB){const a=alts.map(a=>a.b+a.post).join(" / ");const i=ans.push(a)-1;
         span.innerHTML=`<span class="ed-stem gk">${esc3(alts[0].pre)}${alts[0].pre?"":"-"}</span>${inp(i,Math.max(2,altLen(a)))}`}
-      else if(cfg.endOnly&&!g.querySelector("b")){span.innerHTML=`<span class="gk">${esc3(g.textContent)}</span>`}
+      else if(endOnly&&!g.querySelector("b")){span.innerHTML=`<span class="gk">${esc3(g.textContent)}</span>`}
       else{const a=g.textContent.replace(/\s+/g," ").trim();const i=ans.push(a)-1;span.innerHTML=inp(i,altLen(a))}
       g.replaceWith(span)});
     t.querySelectorAll("button,.pinbtn").forEach(b=>b.remove());
@@ -3398,7 +3492,8 @@ function render(anim){
   if(!cur){host.innerHTML=picker()+`<div class="ed-card"><p class="ed-tip" style="margin:0">Pick at least one table above.</p></div>`;wire();return}
   const S=cur.S,t=st[S.id];
   host.innerHTML=picker()+`<div class="ed-sess"><span>This session: <b>${sess.n}</b> table${sess.n===1?"":"s"}</span><span><b>${sess.p}</b> perfect</span></div>
-   <div class="ed-card${anim?" enter":""}"><div class="ed-head"><div><h3>${esc3(S.name)}</h3><div class="ed-model">${S.sec==="end"?`${esc3(S.group)} · model <span class="gk">${MODEL(S.e[0])}</span> · just the endings`:`${esc3(S.group)} · ${cfg.endOnly?"just the endings":"every form"}`}</div></div><div class="ed-score">${t?`<b>${t.p}</b> perfect · ${Math.round(100*t.c/Math.max(1,t.n))}% right`:"first time"}</div></div>
+   <div class="ed-card${anim?" enter":""}"><div class="ed-head"><div><h3>${esc3(S.name)}${S.group==="Imperatives"&&S.sec==="end"?" imperative":""}</h3><div class="ed-model">${S.sec==="end"?`${esc3(S.group)} · model <span class="gk">${MODEL(S.e[0])}</span> · just the endings`:`${esc3(S.group)} · ${S.endMode?"just the endings":cfg.endOnly?"every form (this table has no marked endings)":"every form"}`}</div></div><div class="ed-score">${t?`<b>${t.p}</b> perfect · ${Math.round(100*t.c/Math.max(1,t.n))}% right`:"first time"}</div></div>
+   ${formHTML(S)}
    <div class="ed-tw">${cur.html}</div>
    <div class="ed-msg" id="ed-msg"></div>
    <div class="ed-btns"><button class="ed-btn pri" id="ed-chk">Check</button><button class="ed-btn" id="ed-show">Show answers</button><button class="ed-btn" id="ed-next">Next table</button></div>
@@ -3409,8 +3504,8 @@ function render(anim){
 function paint(){
   host.querySelectorAll(".ed-in").forEach(el=>{const i=+el.dataset.i,ok=cur.res?cur.res[i]:null;
     el.value=cur.vals[i];el.classList.toggle("ok",ok===true);el.classList.toggle("no",ok===false);
-    let a=el.parentElement.querySelector(".ed-ans");if(a)a.remove();
-    if(ok===false){a=document.createElement("span");a.className="ed-ans gk";a.innerHTML=(cur.vals[i]?`<s>${esc3(cur.vals[i])}</s>`:"")+esc3(cur.ans[i]);el.parentElement.appendChild(a)}})
+    const box=el.closest("td")||el.parentElement;let a=box.querySelector(".ed-ans");if(a)a.remove();
+    if(ok===false){a=document.createElement("span");a.className="ed-ans gk";a.innerHTML=(cur.vals[i]?`<s>${esc3(cur.vals[i])}</s>`:"")+esc3(cur.ans[i]);box.appendChild(a)}})
 }
 function next(){makeTable();render(true);window.SFX&&SFX.page&&SFX.page()}
 function check(reveal){
@@ -3421,13 +3516,13 @@ function check(reveal){
     const se=host.querySelector(".ed-sess");if(se)se.innerHTML=`<span>This session: <b>${sess.n}</b> table${sess.n===1?"":"s"}</span><span><b>${sess.p}</b> perfect</span>`}
   cur.res=res;paint();
   const m=host.querySelector("#ed-msg"),b=host.querySelector("#ed-chk");
-  if(reveal){cur.done=true;m.className="ed-msg";m.textContent="Answers shown. Study them, then go on.";host.querySelectorAll(".ed-in").forEach(el=>el.disabled=true);b.textContent="Next table";b.onclick=next}
-  else if(all){cur.done=true;m.className="ed-msg ok";m.textContent="Perfect! Next table coming…";window.AnsFX&&AnsFX.good(true);window.SFX&&SFX.good&&SFX.good();b.textContent="Next table";b.onclick=next;autoT=setTimeout(()=>{if(cur&&cur.done&&!document.getElementById("r-drill").hidden)next()},1600)}
+  if(reveal){cur.done=true;m.className="ed-msg";m.textContent="Answers shown. Study them, then go on.";host.querySelectorAll(".ed-in").forEach(el=>el.disabled=true);b.textContent="Next table";b.onclick=next;host.querySelector("#ed-next").hidden=true}
+  else if(all){cur.done=true;m.className="ed-msg ok";m.textContent="Perfect! Next table coming…";host.querySelector("#ed-next").hidden=true;window.AnsFX&&AnsFX.good(true);window.SFX&&SFX.good&&SFX.good();b.textContent="Next table";b.onclick=next;autoT=setTimeout(()=>{if(cur&&cur.done&&!document.getElementById("r-drill").hidden)next()},1600)}
   else{m.className="ed-msg no";m.textContent=`${right} of ${res.length} right. Fix the red boxes and check again.`;window.SFX&&SFX.bad&&SFX.bad();window.AnsFX&&AnsFX.bad();
     const f=host.querySelector(".ed-in.no");if(f)f.focus({preventScroll:true})}
 }
 function convert(el,raw){const g=finalSigma(toGreek(raw));el.value=g;cur.vals[+el.dataset.i]=g;
-  if(cur.res&&cur.res[+el.dataset.i]===false){cur.res[+el.dataset.i]=null;el.classList.remove("no");const a=el.parentElement.querySelector(".ed-ans");if(a)a.remove()}}
+  if(cur.res&&cur.res[+el.dataset.i]===false){cur.res[+el.dataset.i]=null;el.classList.remove("no");const a=(el.closest("td")||el.parentElement).querySelector(".ed-ans");if(a)a.remove()}}
 function wire(){
   const d=host.querySelector(".ed-pick");if(d)d.addEventListener("toggle",()=>{pickerOpen=d.open});
   host.querySelectorAll("[data-es]").forEach(b=>b.onclick=()=>{const id=b.dataset.es,i=cfg.on.indexOf(id);i<0?cfg.on.push(id):cfg.on.splice(i,1);save();pickerOpen=true;if(i<0)makeTable(id);render()});
