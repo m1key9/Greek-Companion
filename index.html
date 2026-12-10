@@ -1024,6 +1024,17 @@ header.top h1{display:flex;align-items:center;gap:10px}
 .labscope .rv-tog input{accent-color:var(--accent);width:16px;height:16px}
 .labscope .rv-tog small{color:var(--muted)}
 .labscope .rv-done{text-align:center}
+.labscope .rv-run{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.labscope .rv-run.live{border-color:var(--accent-dim);background:linear-gradient(90deg,rgba(185,163,255,.08),var(--panel) 60%)}
+.labscope .rv-run>div:first-child{flex:1 1 280px;min-width:0}
+.labscope .rv-run b{display:block;font-size:.92rem;margin-bottom:2px}
+.labscope .rv-run span{font-size:.82rem;color:var(--muted)}
+.labscope .rv-run b.tough{display:inline;color:var(--bad);font-size:inherit}
+.labscope .rv-run .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:7px;vertical-align:1px;animation:rundot 1.6s ease-in-out infinite}
+@keyframes rundot{50%{opacity:.35}}
+.labscope .rv-runbtns{display:flex;gap:8px;flex-wrap:wrap}
+.labscope .rv-hardlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 4px}
+.labscope .rv-hardlist small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1146,6 +1157,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 10, 2026</time><span>Review runs: start a run (the whole comprehensive list or any set), drill, then finish it. Every word that took you more than one try is compiled into a separate Hard words review, toughest first; each needs 3 right in a row to clear, ending with writing it. Unfinished hard words carry over into the next run’s list. Fixed: the Answer effects switch now really turns confetti off.</span></li>
     <li><time>Dec 10, 2026</time><span>Background music: full, note-for-note 8-bit performances of Chopin (Nocturne Op. 9 No. 2, Preludes in E minor, A major and the ‘Raindrop’, the ‘Minute’ Waltz, the Fantaisie-Impromptu) and Liszt’s Consolation No. 3, from the Mutopia Project’s free scores. Off by default; on/off and next-track in Settings.</span></li>
     <li><time>Dec 10, 2026</time><span>Answer choices and match tiles now show the whole meaning, never cut off. New Quick review in Review: the 113 core words across every lesson. Confetti for right answers, a buzz, red flash and shake for wrong ones (switch in Settings). Alexander scenes can be turned off with the ✕ on any scene or in Settings.</span></li>
     <li><time>Dec 10, 2026</time><span>Review is now customizable: drill any lessons and kinds of words, your shaky words, the missed pile or your own set. A set keeps going until every word in it is mastered, then a final check has you write each word from memory; misses go back into the drill. A switch makes every word climb all three levels. Also re-checked all 237 words, their principal parts and every declension table.</span></li>
@@ -1489,11 +1501,28 @@ const rvDue=(r,now=Date.now())=>r&&r.s>=MASTER&&now>=r.due;
 let rvScope=load("rvscope",null);
 if(!rvScope||!Array.isArray(rvScope.les))rvScope={src:"lessons",les:[...LESSONS],pos:Object.keys(POS),skip:true};
 const rvScopeSave=()=>store("rvscope",rvScope);
+/* runs: start one, drill, finish it; the words that gave you trouble become the Hard words review */
+let RUN=load("rvrun",null),RVH=load("rvhard",null);
+if(!RVH||!Array.isArray(RVH.ids))RVH={ids:[],left:{},miss:{},made:0,from:"",runs:[]};
+const runSave=()=>store("rvrun",RUN),hardSave=()=>store("rvhard",RVH);
+const HARD_N=3;
+const isHard=()=>rvScope.src==="hard";
+function runTough(){if(!RUN)return [];return Object.entries(RUN.ans).map(([id,[n,m]])=>({v:V[+id],n,m,score:m*2+Math.max(0,n-3)})).filter(x=>x.v&&(x.m>=1||x.n>=5)).sort((a,b)=>b.score-a.score||b.m-a.m)}
+function runStart(all){if(all){rvScope.src="lessons";rvScope.les=[...LESSONS];rvScope.pos=Object.keys(POS);rvScopeSave()}
+  RUN={start:Date.now(),name:rvScopeName(),n:0,ok:0,ans:{}};runSave();rv.cur=null;rv.final=null;rv.recent=[];rv.runDone=null;window.SFX&&SFX.pop&&SFX.pop()}
+function runFinish(){if(!RUN)return;const T=runTough(),keep=RVH.ids.filter(id=>RVH.left[id]>0);
+  const ids=[...new Set([...T.map(x=>x.v.id),...keep])];
+  T.forEach(x=>{RVH.left[x.v.id]=HARD_N});
+  RVH.ids=ids;RVH.made=Date.now();RVH.from=RUN.name;
+  RVH.runs=[...(RVH.runs||[]),{start:RUN.start,end:Date.now(),name:RUN.name,n:RUN.n,ok:RUN.ok,words:Object.keys(RUN.ans).length,hard:T.length}].slice(-12);
+  rv.runDone={T,kept:keep.filter(id=>!T.some(x=>x.v.id===id)).length,n:RUN.n,ok:RUN.ok,words:Object.keys(RUN.ans).length,name:RUN.name,start:RUN.start};
+  RUN=null;runSave();hardSave();rv.cur=null;rv.final=null}
 const CORE={3:"γράφω ἐθέλω μή οὐ καί",4:"πέμπω χώρα εἰς ἐκ ἐν",5:"ἀκούω κελεύω θάλαττα ἐπεί",6:"ἔχω μέλλω οἰκία ἔτι ἀλλά",7:"χαίρω ἄνθρωπος θεός ὁδός ἀπό",8:"εὑρίσκω λείπω βίος ἔργον ἀγαθός ἄξιος καλός",9:"δεσπότης ἐλεύθερος κακός δοῦλος",10:"λέγω πράττω φεύγω θάνατος φίλος δέ μέν οὖν",11:"πείθω τρόπος μικρός ὑπό",12:"εἰμί λόγος πόλεμος ἀρχή εἰρήνη διά γε",13:"οὗτος ἐκεῖνος ὅδε σοφός νῦν γάρ",14:"φέρω ἐγώ σύ ἡμεῖς αὐτός ἐπί",15:"βάλλω τιμάω φιλέω δηλόω δῆλος",16:"ποιέω ὄνομα χάρις ἤ",17:"δαίμων ἀληθής εὖ κακῶς πρός",18:"ἀγγέλλω ἐρωτάω μόνος ὀλίγος πολύς περί",19:"λαμβάνω μένω ἑαυτοῦ αἴτιος μετά",20:"ζητέω γῆ Ἕλλην κατά ὑπέρ",21:"ἀποθνῄσκω ἀποκτείνω φοβέω τίς τις",22:"ἄγω νόμος ψυχή ἄλλος παρά τε οὐδέ",23:"ὁράω ἡμέρα χρόνος ὅς πᾶς"};
 const coreHead=v=>v.h.split(/[,\s(]/)[0];
 const CORESET=new Set(V.filter(v=>(CORE[v.les]||"").split(" ").includes(coreHead(v))).map(v=>v.id));
 function rvWords(){
   if(rvScope.src==="core")return V.filter(v=>CORESET.has(v.id));
+  if(rvScope.src==="hard"){const S=new Set(RVH.ids);return V.filter(v=>S.has(v.id))}
   if(rvScope.src==="missed")return V.filter(v=>missed.has(v.id));
   if(rvScope.src==="picks")return V.filter(v=>picks.has(v.id));
   if(rvScope.src==="shaky")return V.filter(v=>{const r=rvRec(v);return r&&r.m>0&&!rvMastered(r)});
@@ -1501,7 +1530,7 @@ function rvWords(){
 }
 const rvScopeKey=()=>rvScope.src==="lessons"?"L"+[...rvScope.les].sort((a,b)=>a-b).join(",")+"|"+[...rvScope.pos].sort().join(","):rvScope.src;
 function rvScopeName(){
-  if(rvScope.src==="missed")return "Missed pile";if(rvScope.src==="picks")return "My set";if(rvScope.src==="shaky")return "Shaky words";if(rvScope.src==="core")return "Quick review · core words of every lesson";
+  if(rvScope.src==="missed")return "Missed pile";if(rvScope.src==="picks")return "My set";if(rvScope.src==="shaky")return "Shaky words";if(rvScope.src==="core")return "Quick review · core words of every lesson";if(rvScope.src==="hard")return "Hard words · from your runs";
   const L=[...rvScope.les].sort((a,b)=>a-b);let ls;
   if(L.length===LESSONS.length)ls="All lessons";else if(!L.length)ls="No lessons";
   else{const runs=[];L.forEach(l=>{const r=runs[runs.length-1];if(r&&LESSONS.indexOf(l)===LESSONS.indexOf(r[1])+1)r[1]=l;else runs.push([l,l])});ls="Lesson"+(L.length>1?"s ":" ")+runs.map(([a,b])=>a===b?a:a+"–"+b).join(", ")}
@@ -1514,6 +1543,10 @@ let rv={cur:null,kind:null,opts:null,done:false,recent:[],sess:{n:0,ok:0,start:n
 function rvPick(){
   const now=Date.now(),recent=new Set(rv.recent);
   if(rv.final&&rv.final.q.length){const v=V[rv.final.q[0]];return v}
+  if(isHard()){const live=rvWords().filter(v=>RVH.left[v.id]>0);if(!live.length)return null;
+    let pool=live.filter(v=>!recent.has(v.id));if(!pool.length)pool=live;
+    // words furthest from cleared come first
+    const top=Math.max(...pool.map(v=>RVH.left[v.id]));const c=pool.filter(v=>RVH.left[v.id]===top);return Math.random()<.75?rnd(c):rnd(pool)}
   const live=rvWords().filter(v=>!rvMastered(rvRec(v),now));
   if(!live.length)return null;
   let pool=live.filter(v=>!recent.has(v.id));if(!pool.length)pool=live;
@@ -1538,11 +1571,17 @@ function rvOpts(v,dir){
 function rvNext(){
   const v=rvPick();rv.cur=v;rv.done=false;rv.flip=false;if(!v)return;
   const r=rvRec(v);
-  rv.kind=rv.final&&rv.final.q.length&&rv.final.q[0]===v.id?"final":!r?"new":rvDue(r)?"check":r.s>=2?"type":r.s===1?"e2g":"g2e";
+  rv.kind=rv.final&&rv.final.q.length&&rv.final.q[0]===v.id?"final":isHard()?(RVH.left[v.id]>=3?"g2e":RVH.left[v.id]===2?"e2g":"type"):!r?"new":rvDue(r)?"check":r.s>=2?"type":r.s===1?"e2g":"g2e";
   if(rv.kind==="new"||rv.kind==="g2e")rv.opts=rvOpts(v,"g2e");else if(rv.kind==="e2g")rv.opts=rvOpts(v,"e2g");else rv.opts=null;
   rv.recent.push(v.id);if(rv.recent.length>6)rv.recent.shift();
 }
 function rvGrade(v,good){
+  if(isHard()){
+    if(rv.kind==="final"){rv.final.q.shift();if(good)rv.final.ok++;else{rv.final.miss.push(v.id);RVH.left[v.id]=HARD_N}}
+    else if(good)RVH.left[v.id]=Math.max(0,(RVH.left[v.id]||HARD_N)-1);
+    else{RVH.left[v.id]=HARD_N;RVH.miss[v.id]=(RVH.miss[v.id]||0)+1}
+    hardSave();rv.sess.n++;if(good)rv.sess.ok++;tally(good);good?markRight(v):markMissed(v);return}
+  if(RUN){const a=RUN.ans[v.id]||[0,0];a[0]++;if(!good)a[1]++;RUN.ans[v.id]=a;RUN.n++;if(good)RUN.ok++;runSave()}
   const now=Date.now(),k=RV_KEY(v),r=RV.w[k]||{s:0,n:0,c:0,m:0,iv:0,due:0,nq:0},was=r.s,first=!RV.w[k],kind=rv.kind;
   RV.q++;r.n++;RV.all++;
   if(good){
@@ -1573,7 +1612,7 @@ function rvSpark(){
   return `<svg class="rv-spark" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-label="Drill set size over time"><path d="${path}L${W} ${Hh}L0 ${Hh}Z" fill="rgba(185,163,255,.14)"/><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
 }
 function rvSetup(){
-  const srcs=[["lessons","Lessons & kinds"],["core",`Quick review (${CORESET.size})`],["shaky","Shaky words"],["missed",`Missed pile (${missed.size})`],["picks",`My set (${picks.size})`]];
+  const srcs=[["lessons","Lessons & kinds"],["core",`Quick review (${CORESET.size})`],["hard",`Hard words (${RVH.ids.filter(id=>RVH.left[id]>0).length})`],["shaky","Shaky words"],["missed",`Missed pile (${missed.size})`],["picks",`My set (${picks.size})`]];
   const n=rvWords().length,ls=rvScope.src==="lessons";
   return `<details class="rv-setup"${rv.setupOpen?" open":""}><summary><span class="rv-scope"><b>Drilling:</b> ${esc(rvScopeName())} <small>${n} word${n===1?"":"s"}</small></span><span class="rv-chg">Change</span></summary>
    <div class="rv-opts">
@@ -1582,10 +1621,11 @@ function rvSetup(){
       <button class="btn small" data-rvla="all">All</button><button class="btn small" data-rvla="none">None</button><button class="btn small" data-rvla="last">Latest 3</button></div>
     <div class="chiprow" ${ls?"":'style="opacity:.45"'}><span class="lbl">KINDS</span>${Object.entries(POS).map(([k,l])=>`<button class="chip" data-rvp="${k}" aria-pressed="${rvScope.pos.includes(k)}">${l}</button>`).join("")}</div>
     <label class="rv-tog"><input type="checkbox" id="rv-skip" ${rvScope.skip?"checked":""}> Let words I already know skip ahead <small>(off = every word climbs all three levels)</small></label>
-    ${rvScope.src==="core"?`<p class="note"><b>Quick review</b> covers every lesson but only its most important, most common words (${CORESET.size} of ${V.length}): the core verbs, nouns, pronouns, prepositions and little words you meet constantly in Attic prose.</p>`:""}<p class="note">Your progress on each word is shared by every set, so mastering a word here counts everywhere.</p>
+    ${rvScope.src==="hard"?`<p class="note"><b>Hard words</b> are built from your runs: when you finish a run, every word that took you more than one try goes here. Each needs ${HARD_N} right in a row to clear (recognize it, recall it, then write it), and a miss sends it back to the start. Words you haven’t cleared stay when the next run adds more.${RVH.made?` Last built ${new Date(RVH.made).toLocaleDateString(undefined,{month:"short",day:"numeric"})} from “${esc(RVH.from)}”.`:""}</p>`:""}${rvScope.src==="core"?`<p class="note"><b>Quick review</b> covers every lesson but only its most important, most common words (${CORESET.size} of ${V.length}): the core verbs, nouns, pronouns, prepositions and little words you meet constantly in Attic prose.</p>`:""}<p class="note">Your progress on each word is shared by every set, so mastering a word here counts everywhere.</p>
    </div></details>`;
 }
 function rvWireSetup(){
+  rvWireRun();
   const d=document.querySelector(".rv-setup");if(!d)return;
   d.addEventListener("toggle",()=>{rv.setupOpen=d.open});
   const changed=()=>{rvScopeSave();rv.cur=null;rv.final=null;rv.recent=[];rv.sess={n:0,ok:0,start:rvCounts().drill,grad:0,fell:0};rv.setupOpen=true;reviewTab()};
@@ -1595,10 +1635,33 @@ function rvWireSetup(){
   d.querySelectorAll("[data-rvp]").forEach(b=>b.onclick=()=>{const k=b.dataset.rvp,i=rvScope.pos.indexOf(k);i<0?rvScope.pos.push(k):rvScope.pos.splice(i,1);rvScope.src="lessons";changed()});
   const sk=$("#rv-skip");if(sk)sk.onchange=()=>{rvScope.skip=sk.checked;rvScopeSave()};
 }
+function rvRunStrip(){
+  if(isHard())return "";
+  if(!RUN)return `<div class="rv-run idle"><div><b>Runs</b><span>Start a run, drill until you’re done, then finish it. Every word that took you more than one try is compiled into a separate <i>Hard words</i> review.</span></div>
+    <div class="rv-runbtns"><button class="btn primary small" id="run-all">Start a comprehensive run</button><button class="btn small" id="run-this">Run this set</button></div></div>`;
+  const T=runTough(),words=Object.keys(RUN.ans).length,d=new Date(RUN.start).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+  return `<div class="rv-run live"><div><b><i class="dot"></i>Run in progress</b><span>Started ${d} · ${esc(RUN.name)} · ${RUN.n} answer${RUN.n===1?"":"s"} · ${words} word${words===1?"":"s"} seen · <b class="tough">${T.length}</b> giving you trouble so far</span></div>
+    <div class="rv-runbtns"><button class="btn small" id="run-fin">Finish run</button></div></div>`;
+}
+function rvWireRun(){
+  const a=$("#run-all"),t=$("#run-this"),f=$("#run-fin");
+  if(a)a.onclick=()=>{runStart(true);reviewTab()};
+  if(t)t.onclick=()=>{runStart(false);reviewTab()};
+  if(f)f.onclick=()=>{if(RUN.n<1&&!confirm("Nothing answered in this run yet. Finish it anyway?"))return;runFinish();window.SFX&&SFX.win&&SFX.win();reviewTab()};
+  document.querySelectorAll("[data-hardgo]").forEach(b=>b.onclick=()=>{rvScope.src="hard";rvScopeSave();rv.runDone=null;rv.cur=null;rv.final=null;rv.recent=[];rv.sess={n:0,ok:0,start:null,grad:0,fell:0};reviewTab()});
+}
+function rvHardHead(){
+  const W=rvWords(),cl=W.filter(v=>!(RVH.left[v.id]>0)).length,lv=n=>W.filter(v=>RVH.left[v.id]===n).length,seg=(n,cls,lab)=>n?`<i class="${cls}" style="flex:${n}" title="${lab}: ${n}"></i>`:"";
+  const left=W.length-cl;
+  return `<div class="rv-head"><div class="rv-big"><div><b id="rv-drill">${left}</b><span>of ${W.length} hard word${W.length===1?"":"s"} still to clear · ${HARD_N} right in a row clears one</span></div></div>
+    <div class="rv-bar">${seg(cl,"m","Cleared")}${seg(lv(1),"l2","1 to go")}${seg(lv(2),"l1","2 to go")}${seg(lv(3),"l0","3 to go")}</div>
+    <div class="rv-key"><span><i class="m"></i>Cleared ${cl}</span><span><i class="l2"></i>1 to go ${lv(1)}</span><span><i class="l1"></i>2 to go ${lv(2)}</span><span><i class="l0"></i>3 to go ${lv(3)}</span></div></div>`;
+}
 function rvHead(){
+  if(isHard())return rvSetup()+rvHardHead();
   const c=rvCounts(),T=c.total,seg=(n,cls,lab)=>n?`<i class="${cls}" style="flex:${n}" title="${lab}: ${n}"></i>`:"";
   const tough=rvWords().map(v=>[v,rvRec(v)]).filter(([v,r])=>r&&r.m>0&&!rvMastered(r)).sort((a,b)=>b[1].m-a[1].m||a[1].s-b[1].s).slice(0,10);
-  return rvSetup()+`<div class="rv-head">
+  return rvSetup()+rvRunStrip()+`<div class="rv-head">
     <div class="rv-big"><div><b id="rv-drill">${c.drill}</b><span>of ${T} word${T===1?"":"s"} in this set still to drill${c.due?` · ${c.due} check-in${c.due===1?"":"s"} waiting`:""}</span></div>${rvSpark()}</div>
     <div class="rv-bar">${seg(c.m,"m","Mastered")}${seg(c.l2,"l2","Level 2")}${seg(c.l1,"l1","Level 1")}${seg(c.due,"due","Check-in waiting")}${seg(c.l0,"l0","Shaky")}${seg(c.un,"un","Not seen yet")}</div>
     <div class="rv-key"><span><i class="m"></i>Mastered ${c.m}</span><span><i class="l2"></i>Almost ${c.l2}</span><span><i class="l1"></i>Learning ${c.l1}</span><span><i class="l0"></i>Shaky ${c.l0}</span>${c.due?`<span><i class="due"></i>Check-ins ${c.due}</span>`:""}<span><i class="un"></i>Unseen ${c.un}</span></div>
@@ -1607,22 +1670,45 @@ function rvHead(){
 }
 const RV_LABEL={final:"Final check · Write it, no hints",new:"New word",g2e:"Level 1 · Greek → English",e2g:"Level 2 · English → Greek",type:"Level 3 · Write it",check:"Check-in · Do you still know it?"};
 function rvPips(v){const r=rvRec(v),s=!r?0:rv.kind==="check"?MASTER:r.s;return `<span class="rv-pips">${[0,1,2].map(i=>`<i class="${i<s?"on":""}"></i>`).join("")}</span>`}
+function rvRunDone(){
+  const R=rv.runDone,T=R.T,hn=RVH.ids.filter(id=>RVH.left[id]>0).length;
+  $("#view").innerHTML=rvHead()+`<div class="card rv-sum"><p class="tag">RUN FINISHED</p>
+    <div class="rv-sumgrid"><div><b>${R.ok}/${R.n}</b><span>right</span></div><div><b>${R.words}</b><span>words seen</span></div><div><b>${T.length}</b><span>took more than one try</span></div></div>
+    ${T.length?`<p class="note" style="margin:12px auto 6px;text-align:center">These go into your <b>Hard words</b> review, toughest first:</p>
+    <div class="rv-hardlist">${T.map(x=>`<button class="chip" data-rvd="${x.v.id}"><span class="gk">${esc(x.v.h)}</span> <small>${x.m?`✗${x.m}`:""} ${x.n} tries</small></button>`).join("")}</div>`:`<p class="note" style="margin:12px auto 0;text-align:center">Nothing gave you trouble. Clean run.</p>`}
+    ${R.kept?`<p class="note" style="margin:8px auto 0;text-align:center">${R.kept} word${R.kept===1?"":"s"} you hadn’t cleared from before stay in it too.</p>`:""}
+    <div class="center">${hn?`<button class="btn primary" data-hardgo>Start Hard words review · ${hn}</button>`:""}<button class="btn" id="rv-later">${hn?"Later":"Done"}</button></div></div>`;
+  rvWire();rvWireSetup();
+  if(T.length)window.UIFX&&UIFX.burst(document.querySelector(".rv-sum"));
+  $("#rv-later").onclick=()=>{rv.runDone=null;reviewTab()};
+}
 function reviewTab(){
+  if(rv.runDone){rvRunDone();return}
   if(rv.summary){rvSummary();return}
   if(rv.final&&rv.final.shown){rv.final=null}
-  if(!rvWords().length){$("#view").innerHTML=rvHead()+`<div class="card empty">No words in this set yet. ${rvScope.src==="missed"?"Your missed pile is empty.":rvScope.src==="picks"?"Add words in the Build a Set tab first.":rvScope.src==="shaky"?"No shaky words right now. Nice.":"Pick at least one lesson and one kind of word above."}</div>`;rv.setupOpen=true;rvWire();rvWireSetup();return}
+  if(!rvWords().length){$("#view").innerHTML=rvHead()+`<div class="card empty">No words in this set yet. ${rvScope.src==="hard"?"Hard words come from your runs: start a run in Lessons &amp; kinds or Quick review, drill, then tap Finish run.":rvScope.src==="missed"?"Your missed pile is empty.":rvScope.src==="picks"?"Add words in the Build a Set tab first.":rvScope.src==="shaky"?"No shaky words right now. Nice.":"Pick at least one lesson and one kind of word above."}</div>`;rv.setupOpen=true;rvWire();rvWireSetup();return}
   if(rv.final&&!rv.final.q.length&&!rv.final.shown){rvFinalDone();return}
   if(!rv.cur||rv.done||!V.includes(rv.cur))rvNext();
   if(rv.sess.start===null)rv.sess.start=rvCounts().drill;
   const v=rv.cur;
+  if(!v&&isHard()){const W=rvWords();
+    $("#view").innerHTML=rvHead()+`<div class="card rv-done"><p class="tag">HARD WORDS CLEARED</p><div class="big eng">You beat every hard word.</div>
+      <p class="note" style="margin:8px auto">Prove it once more: write each one from its meaning. Any miss goes back into Hard words.</p>
+      <div class="center"><button class="btn primary" id="rv-final">Final check · ${W.length} word${W.length===1?"":"s"}</button><button class="btn" id="rv-chg2">Drill another set</button></div></div>`;
+    rvWire();rvWireSetup();
+    $("#rv-final").onclick=()=>{rv.final={q:shuffle(W.map(v=>v.id)),ok:0,miss:[],n:W.length};rv.cur=null;window.SFX&&SFX.pop&&SFX.pop();reviewTab()};
+    $("#rv-chg2").onclick=()=>{rv.setupOpen=true;reviewTab();const d=document.querySelector(".rv-setup");d&&d.scrollIntoView({behavior:"smooth",block:"start"})};
+    return}
   if(!v){const W=rvWords(),dues=W.map(v=>rvRec(v).due),n=Math.min(...dues),d=Math.max(0,Math.ceil((n-Date.now())/DAY));
     $("#view").innerHTML=rvHead()+`<div class="card rv-done"><p class="tag">SET MASTERED</p><div class="big eng">Every word in this set is mastered.</div>
       <p class="note" style="margin:8px auto">To be sure, take the final check: write every word once from its meaning, no multiple choice. Anything you miss goes straight back into the drill.</p>
       <div class="center"><button class="btn primary" id="rv-final">Final check · ${W.length} word${W.length===1?"":"s"}</button><button class="btn" id="rv-chg2">Drill another set</button></div>
+      ${RUN?`<p class="note" style="margin:10px auto 0">Your run is still going. <button class="linkbtn" id="run-fin2">Finish it now</button> to build your Hard words review.</p>`:""}
       <p class="note" style="margin:10px auto 0">Check-ins come back on their own: ${d?`next in ${d} day${d===1?"":"s"}`:"next one soon"}.</p></div>`;
     rvWire();rvWireSetup();
     $("#rv-final").onclick=()=>{rv.final={q:shuffle(W.map(v=>v.id)),ok:0,miss:[],n:W.length};rv.cur=null;window.SFX&&SFX.pop&&SFX.pop();reviewTab()};
     $("#rv-chg2").onclick=()=>{rv.setupOpen=true;reviewTab();const d=document.querySelector(".rv-setup");d&&d.scrollIntoView({behavior:"smooth",block:"start"})};
+    const f2=$("#run-fin2");if(f2)f2.onclick=()=>{runFinish();window.SFX&&SFX.win&&SFX.win();reviewTab()};
     return}
   const k=rv.kind,{main}=splitCf(v.m);
   let body="";
@@ -1645,11 +1731,11 @@ function reviewTab(){
   rvWire();rvWireSetup();
   const reveal=(good)=>{rv.done=true;rvGrade(v,good);
     $("#fb").className="fb "+(good?"ok":"no");
-    const r=rvRec(v),msg=k==="final"?(good?"Confirmed.":"Back into the drill. You’ll see it again until it sticks."):good?(r.s>=MASTER?(k==="check"?`Still got it. Next check in ${r.iv} days.`:"Mastered. It leaves your drill set."):k==="new"?"Already know this one. Skipping ahead.":"Up a level."):"Back to the start. It’ll come round again soon.";
+    const r=rvRec(v),hl=RVH.left[v.id],msg=isHard()&&k!=="final"?(good?(hl>0?`Good. ${hl} more in a row to clear it.`:"Cleared! It’s off your hard list."):`Back to the start: ${HARD_N} in a row to clear it.`):k==="final"?(good?"Confirmed.":"Back into the drill. You’ll see it again until it sticks."):good?(r.s>=MASTER?(k==="check"?`Still got it. Next check in ${r.iv} days.`:"Mastered. It leaves your drill set."):k==="new"?"Already know this one. Skipping ahead.":"Up a level."):"Back to the start. It’ll come round again soon.";
     $("#fb").innerHTML=`<div class="rv-msg">${msg}</div><span class="gk" style="font-size:1.15rem">${gHTML(v.g)}</span>: ${esc(main)}`+(studyExtra(v)?`<div class="tablewrap study-in">${studyExtra(v)}</div>`:"");
-    const d=$("#rv-drill");if(d){d.textContent=rvCounts().drill;window.UIFX&&UIFX.anim(d,"bump")}
+    const d=$("#rv-drill");if(d){d.textContent=isHard()?rvWords().filter(x=>RVH.left[x.id]>0).length:rvCounts().drill;window.UIFX&&UIFX.anim(d,"bump")}
   };
-  const next=()=>{if(!rv.final&&rv.sess.n>=20){rv.summary=true;RV.rounds++;rvSave()}rvNext();reviewTab()};
+  const next=()=>{if(!rv.final&&!isHard()&&rv.sess.n>=20){rv.summary=true;RV.rounds++;rvSave()}rvNext();reviewTab()};
   if(rv.opts){
     const answer=i=>{if(rv.done)return;const o=rv.opts[i],good=o===v;
       document.querySelectorAll(".rv-card .opt").forEach(b=>{const x=rv.opts[+b.dataset.i];if(x===v)b.classList.add("ok");else if(x===o)b.classList.add("no");if(k!=="e2g")b.lastChild.textContent=" "+full(x.m);b.style.whiteSpace="normal";b.disabled=true});
@@ -1678,7 +1764,7 @@ function rvFinalDone(){
   const F=rv.final,all=F.miss.length===0;F.shown=true;
   $("#view").innerHTML=rvHead()+`<div class="card rv-sum"><p class="tag">FINAL CHECK DONE</p>
     <div class="rv-sumgrid"><div><b>${F.ok}/${F.n}</b><span>written correctly</span></div><div><b>${F.miss.length}</b><span>back in the drill</span></div><div><b>${all?"✓":"…"}</b><span>${all?"set is sure":"keep going"}</span></div></div>
-    <p class="note" style="margin:10px auto 0;text-align:center">${all?"Every word in this set, written from memory. It’s yours.":`Missed: ${F.miss.map(id=>`<span class="gk">${esc(V[id].h)}</span>`).join(", ")}. Drill them until they’re mastered, then take the final check again.`}</p>
+    <p class="note" style="margin:10px auto 0;text-align:center">${all?"Every word in this set, written from memory. It’s yours.":`Missed: ${F.miss.map(id=>`<span class="gk">${esc(V[id].h)}</span>`).join(", ")}. ${isHard()?"They’re back in Hard words; clear them again, then retake the check.":"Drill them until they’re mastered, then take the final check again."}`}</p>
     <div class="center"><button class="btn primary" id="rv-go">${all?"Done":"Keep drilling"}</button></div></div>`;
   rvWire();rvWireSetup();
   if(all&&window.SFX){SFX.win&&SFX.win();window.UIFX&&UIFX.burst(document.querySelector(".rv-sum"))}
@@ -2218,7 +2304,7 @@ function wrongFx(){
   if(c){c.classList.remove("wrongjolt");void c.offsetWidth;c.classList.add("wrongjolt");setTimeout(()=>c.classList.remove("wrongjolt"),600)}
   const f=document.createElement("div");f.className="wrongflash";document.body.appendChild(f);setTimeout(()=>f.remove(),650);
 }
-window.AnsFX={good(big){setTimeout(()=>confetti(fxOrigin(),big?60:26),0)},bad(){setTimeout(wrongFx,0)},get on(){return ansfx},set(v){ansfx=v;store("ansfx",v)}};
+window.AnsFX={good(big){setTimeout(()=>confetti(fxOrigin(),big?60:26),0)},bad(){setTimeout(wrongFx,0)},get on(){return ansfx},set on(v){ansfx=v;store("ansfx",v)}};
 
 /* ---------- scoring sounds ---------- */
 const _tally=tally;
