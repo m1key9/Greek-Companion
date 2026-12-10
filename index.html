@@ -999,6 +999,21 @@ header.top h1{display:flex;align-items:center;gap:10px}
 .labscope .rv-sumgrid span{font-size:.76rem;color:var(--muted)}
 .labscope .rv-sum .tag{text-align:center}
 @media (max-width:640px){.labscope .rv-big b{font-size:1.7rem}.labscope .rv-spark{width:42%}}
+
+.labscope .rv-setup{background:var(--panel);border-radius:12px;margin-bottom:10px}
+.labscope .rv-setup summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;cursor:pointer;list-style:none}
+.labscope .rv-setup summary::-webkit-details-marker{display:none}
+.labscope .rv-scope{font-size:.9rem;min-width:0}
+.labscope .rv-scope b{color:var(--muted);font-weight:500;margin-right:4px}
+.labscope .rv-scope small{color:var(--muted);margin-left:6px}
+.labscope .rv-chg{flex:none;font-size:.8rem;color:var(--accent);border:1px solid var(--accent-dim);border-radius:999px;padding:3px 11px}
+.labscope .rv-setup[open] .rv-chg{background:var(--tint)}
+.labscope .rv-opts{padding:0 16px 14px;display:flex;flex-direction:column;gap:8px}
+.labscope .rv-opts .note{font-size:.78rem}
+.labscope .rv-tog{display:flex;align-items:center;gap:8px;font-size:.85rem;flex-wrap:wrap}
+.labscope .rv-tog input{accent-color:var(--accent);width:16px;height:16px}
+.labscope .rv-tog small{color:var(--muted)}
+.labscope .rv-done{text-align:center}
 </style>
 </head>
 <body>
@@ -1118,6 +1133,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 10, 2026</time><span>Review is now customizable: drill any lessons and kinds of words, your shaky words, the missed pile or your own set. A set keeps going until every word in it is mastered, then a final check has you write each word from memory; misses go back into the drill. A switch makes every word climb all three levels. Also re-checked all 237 words, their principal parts and every declension table.</span></li>
     <li><time>Nov 27, 2026</time><span>Principal parts: every verb from Lessons 3–19 now shows its 4th principal part (perfect active), in italics, e.g. <span class="gk">λαμβάνω … εἴληφα</span>. A dash marks verbs with no perfect in common use. Fixed the aorist of <span class="gk">χαίρω</span> (no active aorist; the old <span class="gk">ἐχαίρησα</span> was wrong). Typing a perfect in the search or keyboard now finds its verb.</span></li>
     <li><time>Nov 27, 2026</time><span>New Dictionary tab: Review. One long, adaptive run through every word. Words you know graduate out of your drill set; the ones you miss come back sooner and more often, until the set is only what you really need. It remembers everything, has no reset, and mastered words return for check-ins after a few days.</span></li>
     <li><time>Nov 27, 2026</time><span>Sisyphus lives in the tab bar: switch sections and he shoves a boulder over to your new tab, knocking the tab names as he goes. Go back a tab and it gets away from him. Switch him off in Settings.</span></li>
@@ -1451,13 +1467,32 @@ const DAY=864e5,MASTER=3;
 const rvRec=v=>RV.w[RV_KEY(v)];
 const rvMastered=(r,now=Date.now())=>r&&r.s>=MASTER&&now<r.due;
 const rvDue=(r,now=Date.now())=>r&&r.s>=MASTER&&now>=r.due;
-function rvCounts(){const now=Date.now();let un=0,m=0,l0=0,l1=0,l2=0,due=0;
-  V.forEach(v=>{const r=rvRec(v);if(!r)un++;else if(rvMastered(r,now))m++;else if(rvDue(r,now))due++;else if(r.s>=2)l2++;else if(r.s===1)l1++;else l0++});
-  return {un,m,l0,l1,l2,due,drill:un+l0+l1+l2}}
+/* what to drill: lessons, kinds of word, or a pile; progress per word is shared by every set */
+let rvScope=load("rvscope",null);
+if(!rvScope||!Array.isArray(rvScope.les))rvScope={src:"lessons",les:[...LESSONS],pos:Object.keys(POS),skip:true};
+const rvScopeSave=()=>store("rvscope",rvScope);
+function rvWords(){
+  if(rvScope.src==="missed")return V.filter(v=>missed.has(v.id));
+  if(rvScope.src==="picks")return V.filter(v=>picks.has(v.id));
+  if(rvScope.src==="shaky")return V.filter(v=>{const r=rvRec(v);return r&&r.m>0&&!rvMastered(r)});
+  const L=new Set(rvScope.les),P=new Set(rvScope.pos);return V.filter(v=>L.has(v.les)&&P.has(v.pos));
+}
+const rvScopeKey=()=>rvScope.src==="lessons"?"L"+[...rvScope.les].sort((a,b)=>a-b).join(",")+"|"+[...rvScope.pos].sort().join(","):rvScope.src;
+function rvScopeName(){
+  if(rvScope.src==="missed")return "Missed pile";if(rvScope.src==="picks")return "My set";if(rvScope.src==="shaky")return "Shaky words";
+  const L=[...rvScope.les].sort((a,b)=>a-b);let ls;
+  if(L.length===LESSONS.length)ls="All lessons";else if(!L.length)ls="No lessons";
+  else{const runs=[];L.forEach(l=>{const r=runs[runs.length-1];if(r&&LESSONS.indexOf(l)===LESSONS.indexOf(r[1])+1)r[1]=l;else runs.push([l,l])});ls="Lesson"+(L.length>1?"s ":" ")+runs.map(([a,b])=>a===b?a:a+"–"+b).join(", ")}
+  const P=rvScope.pos;return ls+" · "+(P.length===Object.keys(POS).length?"all kinds":P.map(k=>POS[k].toLowerCase()).join(", "));
+}
+function rvCounts(list=rvWords()){const now=Date.now();let un=0,m=0,l0=0,l1=0,l2=0,due=0;
+  list.forEach(v=>{const r=rvRec(v);if(!r)un++;else if(rvMastered(r,now))m++;else if(rvDue(r,now))due++;else if(r.s>=2)l2++;else if(r.s===1)l1++;else l0++});
+  return {un,m,l0,l1,l2,due,drill:un+l0+l1+l2,total:list.length}}
 let rv={cur:null,kind:null,opts:null,done:false,recent:[],sess:{n:0,ok:0,start:null,grad:0,fell:0},summary:false,flip:false};
 function rvPick(){
   const now=Date.now(),recent=new Set(rv.recent);
-  const live=V.filter(v=>!rvMastered(rvRec(v),now));
+  if(rv.final&&rv.final.q.length){const v=V[rv.final.q[0]];return v}
+  const live=rvWords().filter(v=>!rvMastered(rvRec(v),now));
   if(!live.length)return null;
   let pool=live.filter(v=>!recent.has(v.id));if(!pool.length)pool=live;
   const seen=pool.filter(v=>rvRec(v)),unseen=pool.filter(v=>!rvRec(v));
@@ -1481,7 +1516,7 @@ function rvOpts(v,dir){
 function rvNext(){
   const v=rvPick();rv.cur=v;rv.done=false;rv.flip=false;if(!v)return;
   const r=rvRec(v);
-  rv.kind=!r?"new":rvDue(r)?"check":r.s>=2?"type":r.s===1?"e2g":"g2e";
+  rv.kind=rv.final&&rv.final.q.length&&rv.final.q[0]===v.id?"final":!r?"new":rvDue(r)?"check":r.s>=2?"type":r.s===1?"e2g":"g2e";
   if(rv.kind==="new"||rv.kind==="g2e")rv.opts=rvOpts(v,"g2e");else if(rv.kind==="e2g")rv.opts=rvOpts(v,"e2g");else rv.opts=null;
   rv.recent.push(v.id);if(rv.recent.length>6)rv.recent.shift();
 }
@@ -1491,8 +1526,9 @@ function rvGrade(v,good){
   if(good){
     r.c++;RV.ok++;
     if(kind==="check"){r.iv=Math.min(Math.round((r.iv||2)*2.5),120);r.due=now+r.iv*DAY*(.85+Math.random()*.3);r.s=MASTER}
+    else if(kind==="final"){r.s=MASTER;r.iv=Math.max(r.iv||2,2);if(!r.due||r.due<now)r.due=now+r.iv*DAY}
     else{
-      r.s=first?2:r.s+1;
+      r.s=first&&rvScope.skip?2:r.s+1;
       if(r.s>=MASTER){r.s=MASTER;r.iv=r.iv?r.iv:2;r.due=now+r.iv*DAY*(.75+Math.random()*.5);rv.sess.grad++}
       else r.nq=RV.q+(r.s===1?4:7)+Math.floor(Math.random()*3);
     }
@@ -1501,36 +1537,71 @@ function rvGrade(v,good){
     r.s=0;r.iv=0;r.due=0;r.nq=RV.q+3+Math.floor(Math.random()*2);
   }
   r.t=now;RV.w[k]=r;
-  if(RV.q%5===0){RV.hist.push([RV.q,rvCounts().drill]);if(RV.hist.length>240)RV.hist=RV.hist.filter((_,i)=>i%2===0)}
+  if(kind==="final"){rv.final.q.shift();good?rv.final.ok++:rv.final.miss.push(v.id)}
+  if(RV.q%5===0){RV.hist.push([RV.q,rvCounts(V).drill]);if(RV.hist.length>240)RV.hist=RV.hist.filter((_,i)=>i%2===0)}
   rv.sess.n++;if(good)rv.sess.ok++;
   rvSave();tally(good);good?markRight(v):markMissed(v);
 }
 function rvSpark(){
-  const H=[[0,V.length],...RV.hist,[RV.q,rvCounts().drill]];if(H.length<3)return "";
+  const H=[[0,V.length],...RV.hist,[RV.q,rvCounts(V).drill]];if(H.length<3)return "";
   const W=260,Hh=44,maxQ=Math.max(1,H[H.length-1][0]);
   const pts=H.map(([q,d])=>[q/maxQ*W,4+(d/V.length)*(Hh-8)]);
   // higher on the chart = more words left to drill
   const path=pts.map(([x,y],i)=>(i?"L":"M")+x.toFixed(1)+" "+(Hh-y).toFixed(1)).join("");
   return `<svg class="rv-spark" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-label="Drill set size over time"><path d="${path}L${W} ${Hh}L0 ${Hh}Z" fill="rgba(185,163,255,.14)"/><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
 }
+function rvSetup(){
+  const srcs=[["lessons","Lessons & kinds"],["shaky","Shaky words"],["missed",`Missed pile (${missed.size})`],["picks",`My set (${picks.size})`]];
+  const n=rvWords().length,ls=rvScope.src==="lessons";
+  return `<details class="rv-setup"${rv.setupOpen?" open":""}><summary><span class="rv-scope"><b>Drilling:</b> ${esc(rvScopeName())} <small>${n} word${n===1?"":"s"}</small></span><span class="rv-chg">Change</span></summary>
+   <div class="rv-opts">
+    <div class="chiprow"><span class="lbl">WORDS</span>${srcs.map(([k,l])=>`<button class="chip" data-rvs="${k}" aria-pressed="${rvScope.src===k}">${l}</button>`).join("")}</div>
+    <div class="chiprow" ${ls?"":'style="opacity:.45"'}><span class="lbl">LESSONS</span>${LESSONS.map(l=>`<button class="chip" data-rvl="${l}" aria-pressed="${rvScope.les.includes(l)}">${l}</button>`).join("")}
+      <button class="btn small" data-rvla="all">All</button><button class="btn small" data-rvla="none">None</button><button class="btn small" data-rvla="last">Latest 3</button></div>
+    <div class="chiprow" ${ls?"":'style="opacity:.45"'}><span class="lbl">KINDS</span>${Object.entries(POS).map(([k,l])=>`<button class="chip" data-rvp="${k}" aria-pressed="${rvScope.pos.includes(k)}">${l}</button>`).join("")}</div>
+    <label class="rv-tog"><input type="checkbox" id="rv-skip" ${rvScope.skip?"checked":""}> Let words I already know skip ahead <small>(off = every word climbs all three levels)</small></label>
+    <p class="note">Your progress on each word is shared by every set, so mastering a word here counts everywhere.</p>
+   </div></details>`;
+}
+function rvWireSetup(){
+  const d=document.querySelector(".rv-setup");if(!d)return;
+  d.addEventListener("toggle",()=>{rv.setupOpen=d.open});
+  const changed=()=>{rvScopeSave();rv.cur=null;rv.final=null;rv.recent=[];rv.sess={n:0,ok:0,start:rvCounts().drill,grad:0,fell:0};rv.setupOpen=true;reviewTab()};
+  d.querySelectorAll("[data-rvs]").forEach(b=>b.onclick=()=>{rvScope.src=b.dataset.rvs;changed()});
+  d.querySelectorAll("[data-rvl]").forEach(b=>b.onclick=()=>{const l=+b.dataset.rvl,i=rvScope.les.indexOf(l);i<0?rvScope.les.push(l):rvScope.les.splice(i,1);rvScope.src="lessons";changed()});
+  d.querySelectorAll("[data-rvla]").forEach(b=>b.onclick=()=>{const a=b.dataset.rvla;rvScope.les=a==="all"?[...LESSONS]:a==="none"?[]:LESSONS.slice(-3);rvScope.src="lessons";changed()});
+  d.querySelectorAll("[data-rvp]").forEach(b=>b.onclick=()=>{const k=b.dataset.rvp,i=rvScope.pos.indexOf(k);i<0?rvScope.pos.push(k):rvScope.pos.splice(i,1);rvScope.src="lessons";changed()});
+  const sk=$("#rv-skip");if(sk)sk.onchange=()=>{rvScope.skip=sk.checked;rvScopeSave()};
+}
 function rvHead(){
-  const c=rvCounts(),T=V.length,seg=(n,cls,lab)=>n?`<i class="${cls}" style="flex:${n}" title="${lab}: ${n}"></i>`:"";
-  const tough=V.map(v=>[v,rvRec(v)]).filter(([v,r])=>r&&r.m>0&&!rvMastered(r)).sort((a,b)=>b[1].m-a[1].m||a[1].s-b[1].s).slice(0,10);
-  return `<div class="rv-head">
-    <div class="rv-big"><div><b id="rv-drill">${c.drill}</b><span>of ${T} words still in your drill set${c.due?` · ${c.due} check-in${c.due===1?"":"s"} waiting`:""}</span></div>${rvSpark()}</div>
+  const c=rvCounts(),T=c.total,seg=(n,cls,lab)=>n?`<i class="${cls}" style="flex:${n}" title="${lab}: ${n}"></i>`:"";
+  const tough=rvWords().map(v=>[v,rvRec(v)]).filter(([v,r])=>r&&r.m>0&&!rvMastered(r)).sort((a,b)=>b[1].m-a[1].m||a[1].s-b[1].s).slice(0,10);
+  return rvSetup()+`<div class="rv-head">
+    <div class="rv-big"><div><b id="rv-drill">${c.drill}</b><span>of ${T} word${T===1?"":"s"} in this set still to drill${c.due?` · ${c.due} check-in${c.due===1?"":"s"} waiting`:""}</span></div>${rvSpark()}</div>
     <div class="rv-bar">${seg(c.m,"m","Mastered")}${seg(c.l2,"l2","Level 2")}${seg(c.l1,"l1","Level 1")}${seg(c.due,"due","Check-in waiting")}${seg(c.l0,"l0","Shaky")}${seg(c.un,"un","Not seen yet")}</div>
     <div class="rv-key"><span><i class="m"></i>Mastered ${c.m}</span><span><i class="l2"></i>Almost ${c.l2}</span><span><i class="l1"></i>Learning ${c.l1}</span><span><i class="l0"></i>Shaky ${c.l0}</span>${c.due?`<span><i class="due"></i>Check-ins ${c.due}</span>`:""}<span><i class="un"></i>Unseen ${c.un}</span></div>
     ${tough.length?`<details class="rv-tough"><summary>Toughest right now</summary><div>${tough.map(([v,r])=>`<button class="chip" data-rvd="${v.id}"><span class="gk">${esc(v.h)}</span> <small>×${r.m}</small></button>`).join("")}</div></details>`:""}
   </div>`;
 }
-const RV_LABEL={new:"New word",g2e:"Level 1 · Greek → English",e2g:"Level 2 · English → Greek",type:"Level 3 · Write it",check:"Check-in · Do you still know it?"};
+const RV_LABEL={final:"Final check · Write it, no hints",new:"New word",g2e:"Level 1 · Greek → English",e2g:"Level 2 · English → Greek",type:"Level 3 · Write it",check:"Check-in · Do you still know it?"};
 function rvPips(v){const r=rvRec(v),s=!r?0:rv.kind==="check"?MASTER:r.s;return `<span class="rv-pips">${[0,1,2].map(i=>`<i class="${i<s?"on":""}"></i>`).join("")}</span>`}
 function reviewTab(){
   if(rv.summary){rvSummary();return}
+  if(rv.final&&rv.final.shown){rv.final=null}
+  if(!rvWords().length){$("#view").innerHTML=rvHead()+`<div class="card empty">No words in this set yet. ${rvScope.src==="missed"?"Your missed pile is empty.":rvScope.src==="picks"?"Add words in the Build a Set tab first.":rvScope.src==="shaky"?"No shaky words right now. Nice.":"Pick at least one lesson and one kind of word above."}</div>`;rv.setupOpen=true;rvWire();rvWireSetup();return}
+  if(rv.final&&!rv.final.q.length&&!rv.final.shown){rvFinalDone();return}
   if(!rv.cur||rv.done||!V.includes(rv.cur))rvNext();
   if(rv.sess.start===null)rv.sess.start=rvCounts().drill;
   const v=rv.cur;
-  if(!v){$("#view").innerHTML=rvHead()+`<div class="card" style="text-align:center"><p class="tag">ALL MASTERED</p><div class="big eng">Every word is mastered for now.</div><p class="note" style="margin:8px auto">Words come back for quick check-ins as their time comes up. ${(()=>{const n=Math.min(...V.map(v=>rvRec(v).due));const d=Math.max(0,Math.ceil((n-Date.now())/DAY));return d?`Next one in ${d} day${d===1?"":"s"}.`:"Next one soon."})()}</p></div>`;rvWire();return}
+  if(!v){const W=rvWords(),dues=W.map(v=>rvRec(v).due),n=Math.min(...dues),d=Math.max(0,Math.ceil((n-Date.now())/DAY));
+    $("#view").innerHTML=rvHead()+`<div class="card rv-done"><p class="tag">SET MASTERED</p><div class="big eng">Every word in this set is mastered.</div>
+      <p class="note" style="margin:8px auto">To be sure, take the final check: write every word once from its meaning, no multiple choice. Anything you miss goes straight back into the drill.</p>
+      <div class="center"><button class="btn primary" id="rv-final">Final check · ${W.length} word${W.length===1?"":"s"}</button><button class="btn" id="rv-chg2">Drill another set</button></div>
+      <p class="note" style="margin:10px auto 0">Check-ins come back on their own: ${d?`next in ${d} day${d===1?"":"s"}`:"next one soon"}.</p></div>`;
+    rvWire();rvWireSetup();
+    $("#rv-final").onclick=()=>{rv.final={q:shuffle(W.map(v=>v.id)),ok:0,miss:[],n:W.length};rv.cur=null;window.SFX&&SFX.pop&&SFX.pop();reviewTab()};
+    $("#rv-chg2").onclick=()=>{rv.setupOpen=true;reviewTab();const d=document.querySelector(".rv-setup");d&&d.scrollIntoView({behavior:"smooth",block:"start"})};
+    return}
   const k=rv.kind,{main}=splitCf(v.m);
   let body="";
   if(k==="new"||k==="g2e"||k==="e2g"){
@@ -1538,7 +1609,7 @@ function reviewTab(){
     body=`${g2e?`<div class="big">${gHTML(v.g)}</div>`:`<div class="big eng">${esc(main)}</div>`}
       <div class="opts">${rv.opts.map((o,i)=>`<button class="opt ${g2e?"":"gk"}" data-i="${i}"><span style="color:var(--muted);font-size:.8rem">${i+1}</span> ${g2e?esc(short(o.m)):esc(o.h)}</button>`).join("")}</div>
       <div class="fb" id="fb"></div><div class="center"><button class="btn" id="rv-nx">I don’t know</button></div>`;
-  } else if(k==="type"){
+  } else if(k==="type"||k==="final"){
     const hintFor=v.pos==="verb"?"the 1st principal part":v.pos==="noun"?"the nominative singular":v.pos==="adj"?"the masculine nominative singular":"the dictionary form";
     body=`<div class="big eng">${esc(main)}</div><p class="note" style="text-align:center;margin:4px auto 0">Write ${hintFor}. Accents don’t count.</p>
       <div class="typein"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><div class="preview" id="pv"></div></div>${kbdHTML()}
@@ -1546,17 +1617,17 @@ function reviewTab(){
   } else {
     body=`<div class="big">${gHTML(v.g)}</div>${rv.flip?`<div class="rv-back"><div class="meaning">${esc(main)}</div></div><div class="center"><button class="btn" id="rv-miss">✗ Forgot it</button><button class="btn primary" id="rv-got">✓ Knew it</button></div>`:`<p class="note" style="text-align:center;margin:6px auto">Say the meaning to yourself, then flip.</p><div class="center"><button class="btn primary" id="rv-flip">Flip</button></div>`}<div class="fb" id="fb"></div>`;
   }
-  const left=Math.max(1,20-rv.sess.n);
+  const left=rv.final?rv.final.q.length:Math.max(1,20-rv.sess.n);
   $("#view").innerHTML=rvHead()+`<div class="card rv-card"><div class="rv-top"><span class="tag">${RV_LABEL[k]}</span>${rvPips(v)}</div><div class="lemma">Lesson ${v.les} · ${POS[v.pos].replace(/s$/,"").toLowerCase()}</div>${body}</div>
-    <div class="kbdhint">${k==="type"?"Enter to check · Enter again for next":k==="check"?"Space to flip · J knew it · F forgot it":"Keys: 1–4 to answer · Enter for next"} · ${left} to the end of this round</div>`;
-  rvWire();
+    <div class="kbdhint">${k==="type"||k==="final"?"Enter to check · Enter again for next":k==="check"?"Space to flip · J knew it · F forgot it":"Keys: 1–4 to answer · Enter for next"} · ${rv.final?`${left} left in the final check`:`${left} to the end of this round`}</div>`;
+  rvWire();rvWireSetup();
   const reveal=(good)=>{rv.done=true;rvGrade(v,good);
     $("#fb").className="fb "+(good?"ok":"no");
-    const r=rvRec(v),msg=good?(r.s>=MASTER?(k==="check"?`Still got it. Next check in ${r.iv} days.`:"Mastered. It leaves your drill set."):k==="new"?"Already know this one. Skipping ahead.":"Up a level."):"Back to the start. It’ll come round again soon.";
+    const r=rvRec(v),msg=k==="final"?(good?"Confirmed.":"Back into the drill. You’ll see it again until it sticks."):good?(r.s>=MASTER?(k==="check"?`Still got it. Next check in ${r.iv} days.`:"Mastered. It leaves your drill set."):k==="new"?"Already know this one. Skipping ahead.":"Up a level."):"Back to the start. It’ll come round again soon.";
     $("#fb").innerHTML=`<div class="rv-msg">${msg}</div><span class="gk" style="font-size:1.15rem">${gHTML(v.g)}</span>: ${esc(main)}`+(studyExtra(v)?`<div class="tablewrap study-in">${studyExtra(v)}</div>`:"");
     const d=$("#rv-drill");if(d){d.textContent=rvCounts().drill;window.UIFX&&UIFX.anim(d,"bump")}
   };
-  const next=()=>{if(rv.sess.n>=20){rv.summary=true;RV.rounds++;rvSave()}rvNext();reviewTab()};
+  const next=()=>{if(!rv.final&&rv.sess.n>=20){rv.summary=true;RV.rounds++;rvSave()}rvNext();reviewTab()};
   if(rv.opts){
     const answer=i=>{if(rv.done)return;const o=rv.opts[i],good=o===v;
       document.querySelectorAll(".rv-card .opt").forEach(b=>{const x=rv.opts[+b.dataset.i];if(x===v)b.classList.add("ok");else if(x===o)b.classList.add("no");if(k!=="e2g")b.lastChild.textContent=" "+splitCf(x.m).main;b.style.whiteSpace="normal";b.disabled=true});
@@ -1564,7 +1635,7 @@ function reviewTab(){
     document.querySelectorAll(".rv-card .opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
     $("#rv-nx").onclick=()=>{if(!rv.done){document.querySelectorAll(".rv-card .opt").forEach(b=>{if(rv.opts[+b.dataset.i]===v)b.classList.add("ok");b.disabled=true});reveal(false);$("#rv-nx").textContent="Next";$("#rv-nx").className="btn primary"}else next()};
     document.onkeydown=e=>{if($("#modal").innerHTML)return;if(/^[1-4]$/.test(e.key)&&!rv.done)answer(+e.key-1);else if(e.key==="Enter"&&rv.done)next()};
-  } else if(k==="type"){
+  } else if(k==="type"||k==="final"){
     const ti=$("#ti");wireKbd(ti,$("#pv"));
     const check=()=>{if(rv.done){next();return}const a=bare(toGreek(ti.value));if(!a)return;
       const good=v.lem.some(l=>bare(l)===a)||bare(v.h)===a;reveal(good);
@@ -1581,13 +1652,23 @@ function reviewTab(){
   }
 }
 function rvWire(){document.querySelectorAll("[data-rvd]").forEach(b=>b.onclick=()=>openDetail(V[+b.dataset.rvd]))}
+function rvFinalDone(){
+  const F=rv.final,all=F.miss.length===0;F.shown=true;
+  $("#view").innerHTML=rvHead()+`<div class="card rv-sum"><p class="tag">FINAL CHECK DONE</p>
+    <div class="rv-sumgrid"><div><b>${F.ok}/${F.n}</b><span>written correctly</span></div><div><b>${F.miss.length}</b><span>back in the drill</span></div><div><b>${all?"✓":"…"}</b><span>${all?"set is sure":"keep going"}</span></div></div>
+    <p class="note" style="margin:10px auto 0;text-align:center">${all?"Every word in this set, written from memory. It’s yours.":`Missed: ${F.miss.map(id=>`<span class="gk">${esc(V[id].h)}</span>`).join(", ")}. Drill them until they’re mastered, then take the final check again.`}</p>
+    <div class="center"><button class="btn primary" id="rv-go">${all?"Done":"Keep drilling"}</button></div></div>`;
+  rvWire();rvWireSetup();
+  if(all&&window.SFX){SFX.win&&SFX.win();window.UIFX&&UIFX.burst(document.querySelector(".rv-sum"))}
+  const go=()=>{rv.final=null;rv.cur=null;reviewTab()};$("#rv-go").onclick=go;document.onkeydown=e=>{if(e.key==="Enter")go()};
+}
 function rvSummary(){
   const c=rvCounts(),s=rv.sess,diff=s.start-c.drill;
   $("#view").innerHTML=rvHead()+`<div class="card rv-sum"><p class="tag">ROUND ${RV.rounds} DONE</p>
     <div class="rv-sumgrid"><div><b>${s.ok}/${s.n}</b><span>right</span></div><div><b>${diff>0?"−"+diff:diff<0?"+"+(-diff):"±0"}</b><span>drill set ${diff>0?"tightened":"change"}</span></div><div><b>${s.grad}</b><span>mastered</span></div></div>
     <p class="note" style="margin:10px auto 0;text-align:center">${diff>0?`Down to ${c.drill} words. Keep squeezing.`:diff<0?`${-diff} word${diff===-1?"":"s"} slipped back in. They’ll get extra turns.`:"Holding steady. The tough ones are getting more turns."}</p>
     <div class="center"><button class="btn primary" id="rv-go">Next round</button></div></div>`;
-  rvWire();
+  rvWire();rvWireSetup();
   if(diff>0&&window.SFX)SFX.win&&SFX.win();
   const go=()=>{rv.summary=false;rv.sess={n:0,ok:0,start:rvCounts().drill,grad:0,fell:0};reviewTab()};
   $("#rv-go").onclick=go;document.onkeydown=e=>{if(e.key==="Enter")go()};
