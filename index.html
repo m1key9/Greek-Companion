@@ -1248,6 +1248,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 10, 2026</time><span>Drill tables: Tab (and Enter) now go down the singular column first, 1st, 2nd, 3rd, then the plural, then the infinitive. Shift+Tab goes back.</span></li>
     <li><time>Dec 10, 2026</time><span>Drill tables: verb endings now sit singular on the left, plural on the right (1st, 2nd, 3rd down the side). Every drill table shows how its forms are built, e.g. augment + verb stem + σα + ending, with a worked example. Tables with no marked endings are drilled as whole forms in endings mode.</span></li>
     <li><time>Dec 10, 2026</time><span>Drill tables (Reference): fill in blank tables, one random table after another until you stop. Pick verb endings one tense at a time (present to pluperfect, 1st and 2nd aorist middle, imperatives, contract verbs) or any Reference paradigm: article, εἰμί, nouns, adjectives, pronouns, demonstratives, full verb tables. A switch drills just the endings. Accents don’t count; tables you miss come back more often.</span></li>
     <li><time>Dec 10, 2026</time><span>Reference search: a search bar above Forms and Syntax finds any table, note, syntax rule or preposition. Type a Greek form with or without accents (<span class="gk">τινος</span>), Latin letters (<i>tinos</i>) or English (<i>aorist</i>, <i>dative of time</i>); pick a result to jump there with the matching forms lit up. Press / to start searching.</span></li>
@@ -3499,7 +3500,7 @@ function render(anim){
    <div class="ed-btns"><button class="ed-btn pri" id="ed-chk">Check</button><button class="ed-btn" id="ed-show">Show answers</button><button class="ed-btn" id="ed-next">Next table</button></div>
    <p class="ed-tip">Enter moves to the next box; Enter on the last box checks. A perfect table moves on by itself; tables you miss come back more often.</p></div>`;
   wire();
-  const first=host.querySelector(".ed-in");if(first&&!matchMedia("(pointer:coarse)").matches)first.focus({preventScroll:true});
+  const first=host.querySelector('.ed-in[data-i="0"]')||host.querySelector(".ed-in");if(first&&!matchMedia("(pointer:coarse)").matches)first.focus({preventScroll:true});
 }
 function paint(){
   host.querySelectorAll(".ed-in").forEach(el=>{const i=+el.dataset.i,ok=cur.res?cur.res[i]:null;
@@ -3530,14 +3531,19 @@ function wire(){
   const opt=(sel,key)=>{const el=host.querySelector(sel);if(el)el.onchange=()=>{cfg[key]=el.checked;save();if(cur)makeTable(cur.S.id);render()}};
   opt("#ed-end","endOnly");opt("#ed-stem","stem");opt("#ed-inf","inf");
   if(!cur)return;
-  const ins=[...host.querySelectorAll(".ed-in")];
+  // Tab / Enter order: down each column first (all singular, then plural), not across rows
+  const colOf=el=>{const td=el.closest("td");if(!td)return 0;let c=0;for(const x of td.parentElement.cells){if(x===td)break;c+=x.colSpan||1}return c};
+  const rowOf=el=>{const tr=el.closest("tr");return tr?tr.rowIndex:0};
+  const ins=[...host.querySelectorAll(".ed-in")].sort(cur.S.sec==="end"?(a,b)=>a.dataset.i-b.dataset.i:(a,b)=>colOf(a)-colOf(b)||rowOf(a)-rowOf(b)||a.dataset.i-b.dataset.i);
   ins.forEach((el,k)=>{
     el.addEventListener("beforeinput",e=>{const atEnd=el.selectionStart===el.value.length&&el.selectionEnd===el.value.length;
       if(e.inputType==="insertText"&&e.data&&/^[a-zA-Z]+$/.test(e.data)&&atEnd){e.preventDefault();el._raw=(el._raw??el.value)+e.data;convert(el,el._raw)}
       else if(e.inputType==="deleteContentBackward"&&atEnd){e.preventDefault();el._raw=[...el.value].slice(0,-1).join("");convert(el,el._raw)}});
     el.addEventListener("input",()=>{el._raw=el.value;convert(el,el.value)});
     el.addEventListener("focus",()=>{el._raw=el.value});
-    el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(cur.done){next();return}
+    el.addEventListener("keydown",e=>{
+      if(e.key==="Tab"&&!e.altKey&&!e.ctrlKey&&!e.metaKey){const j=k+(e.shiftKey?-1:1);if(j>=0&&j<ins.length){e.preventDefault();ins[j].focus();ins[j].select()}else if(!e.shiftKey){e.preventDefault();host.querySelector("#ed-chk").focus()}return}
+      if(e.key==="Enter"){e.preventDefault();if(cur.done){next();return}
       const nx=ins.slice(k+1).find(x=>!x.classList.contains("ok"));if(nx)nx.focus();else host.querySelector("#ed-chk").click()}});
   });
   host.querySelector("#ed-chk").onclick=()=>cur.done?next():check(false);
