@@ -43,6 +43,57 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .view[hidden],[hidden]{display:none!important}
 /* reference sub-switch */
 .rsub{max-width:1320px;margin:0 auto;padding:18px 24px 0;display:flex;gap:8px;flex-wrap:wrap}
+.ed-wrap{max-width:1040px;margin:0 auto;padding:18px 24px 48px}
+.ed-pick{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.ed-pick summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;font-size:.92rem}
+.ed-pick summary::-webkit-details-marker{display:none}
+.ed-pick summary small{color:var(--muted);margin-left:6px}
+.ed-chg{border:1px solid var(--accent-dim);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:.8rem;flex:none}
+.ed-sec{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}
+.ed-sec>h3{margin:0 0 2px;font-size:.95rem}
+.ed-sec>p{margin:0 0 4px;font-size:.8rem;color:var(--muted)}
+.ed-grp{margin-top:10px}
+.ed-grp h4{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600;display:flex;gap:10px;align-items:center}
+.ed-grp h4 button{background:none;border:0;color:var(--accent);font:600 .68rem var(--f);letter-spacing:.06em;cursor:pointer;padding:0}
+.ed-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ed-chip{border:1px solid var(--rule);background:none;color:var(--muted);border-radius:999px;padding:5px 12px;font:500 .85rem var(--f);cursor:pointer;text-align:left}
+.ed-chip[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);background:var(--tint)}
+.ed-chip small{color:var(--good);margin-left:4px}
+.ed-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:.85rem;color:var(--muted)}
+.ed-opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.ed-opts .ed-hint{flex-basis:100%;font-size:.78rem}
+.ed-card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px 18px 16px}
+.ed-card.enter{animation:edin .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes edin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ed-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ed-head h3{margin:0;font-size:1.15rem;overflow-wrap:anywhere}.ed-head>div:first-child{min-width:0;flex:1 1 220px}
+.ed-head .ed-model{color:var(--muted);font-size:.85rem;margin-top:2px}
+.ed-score{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.ed-score b{color:var(--ink)}
+.ed-tw{overflow-x:auto}
+.ed-tw table{border-collapse:collapse;width:100%}
+.ed-tw th{font-size:.75rem;font-weight:500;color:var(--muted);text-align:left;padding:6px 10px 6px 0;white-space:nowrap;vertical-align:middle}
+.ed-tw td{padding:5px 8px 5px 0;border-top:1px solid var(--rule);vertical-align:middle}
+.ed-tw tr.div td{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:12px}
+.ed-tw .hn{font-size:1rem}
+.ed-tw table.ed-s{width:auto}.ed-tw table.ed-s th{width:4.5em}
+.ed-cell{display:inline-flex;align-items:center;flex-wrap:wrap;gap:1px;vertical-align:middle}
+.ed-stem{font-size:1.15rem;color:var(--muted)}
+.ed-in{min-width:3.2em;background:var(--panel2);border:1px solid var(--rule);border-radius:7px;color:var(--ink);font-size:1.1rem;padding:5px 8px;outline:none;transition:border-color .15s,background .2s}
+.ed-in:focus{border-color:var(--accent)}
+.ed-in.ok{border-color:var(--good);background:var(--goodbg)}
+.ed-in.no{border-color:var(--bad);background:var(--badbg)}
+.ed-ans{display:block;font-size:.88rem;color:var(--good);margin-top:2px}
+.ed-ans s{color:var(--bad);margin-right:6px;text-decoration-thickness:1px}
+.ed-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.ed-btn{border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:10px;padding:9px 18px;font:600 .9rem var(--f);cursor:pointer}
+.ed-btn.pri{background:var(--accent);border-color:var(--accent);color:#17141f}
+.ed-tip{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px}
+.ed-msg{text-align:center;font-weight:600;margin-top:12px;min-height:1.3em}
+.ed-msg.ok{color:var(--good)}.ed-msg.no{color:var(--bad)}
+.ed-sess{display:flex;justify-content:center;gap:16px;font-size:.82rem;color:var(--muted);margin:0 0 10px;font-variant-numeric:tabular-nums}
+.ed-sess b{color:var(--ink)}
+@media (max-width:640px){.ed-wrap{padding:14px 10px 40px}.ed-card{padding:14px 10px}.ed-in{font-size:1rem;padding:4px 6px;max-width:6.5em}.ed-stem{font-size:1rem}.ed-ans{flex-basis:100%}.ed-tw th{padding-right:6px}}
 .rsearch{position:relative;max-width:1320px;margin:0 auto;padding:12px 24px 0;z-index:30}
 .rq-box{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:0 12px;max-width:620px;margin:0 auto;transition:border-color .2s,box-shadow .2s}
 .rq-box:focus-within{border-color:var(--accent-dim);box-shadow:0 0 0 3px rgba(185,163,255,.14)}
@@ -1068,7 +1119,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
  <button class="sfx" id="set-open" aria-label="Settings and about" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </div></header>
 <div class="view refscope" id="v-reference">
- <div class="rsub" role="group" aria-label="Reference sections"><button class="seg" data-rsub="forms">Forms &amp; paradigms</button><button class="seg" data-rsub="syntax">Syntax &amp; prepositions</button></div>
+ <div class="rsub" role="group" aria-label="Reference sections"><button class="seg" data-rsub="forms">Forms &amp; paradigms</button><button class="seg" data-rsub="syntax">Syntax &amp; prepositions</button><button class="seg" data-rsub="drill">Drill tables</button></div>
  <div class="rsearch" role="search"><div class="rq-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="rq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search the reference: τινος, tinos, aorist, dative, relative…" aria-label="Search the reference" aria-controls="rq-res"><kbd class="rq-k">/</kbd></div><div id="rq-res" class="rq-res" hidden role="listbox"></div></div>
  <div id="r-forms"><div class="sheet"><main><nav class="fjump" aria-label="Jump to"><a href="#f-article" data-jump="f-article">Article</a><a href="#f-nouns" data-jump="f-nouns">Nouns</a><a href="#f-adj" data-jump="f-adj">Adjectives</a><a href="#f-pron" data-jump="f-pron">Pronouns</a><a href="#f-dem" data-jump="f-dem">Demonstratives</a><a href="#f-verbs" data-jump="f-verbs">Active verbs</a><a href="#f-mp" data-jump="f-mp">Middle/passive</a><a href="#f-perf" data-jump="f-perf">Perfect</a><a href="#f-contract" data-jump="f-contract">Contract</a></nav>
 <section id="f-article"><h2>Article &amp; <span class="gk">εἰμί</span></h2><div class="cards"><div class="card "><h3>Definite article <span class="gk dim">ὁ, ἡ, τό</span></h3><div class="tw"><table class="mfn"><thead><tr><th rowspan="2"></th><th colspan="3" class="grp">Singular</th><th colspan="3" class="grp">Plural</th></tr><tr><th>M.</th><th>F.</th><th>N.</th><th>M.</th><th>F.</th><th>N.</th></tr></thead><tbody><tr><th scope="row">Nom.</th><td><span class="gk">ὁ</span></td><td><span class="gk">ἡ</span></td><td><span class="gk">τό</span></td><td><span class="gk">οἱ</span></td><td><span class="gk">αἱ</span></td><td><span class="gk">τά</span></td></tr><tr><th scope="row">Gen.</th><td><span class="gk">τ<b>οῦ</b></span></td><td><span class="gk">τ<b>ῆς</b></span></td><td><span class="gk">τ<b>οῦ</b></span></td><td><span class="gk">τ<b>ῶν</b></span></td><td><span class="gk">τ<b>ῶν</b></span></td><td><span class="gk">τ<b>ῶν</b></span></td></tr><tr><th scope="row">Dat.</th><td><span class="gk">τ<b>ῷ</b></span></td><td><span class="gk">τ<b>ῇ</b></span></td><td><span class="gk">τ<b>ῷ</b></span></td><td><span class="gk">τ<b>οῖς</b></span></td><td><span class="gk">τ<b>αῖς</b></span></td><td><span class="gk">τ<b>οῖς</b></span></td></tr><tr><th scope="row">Acc.</th><td><span class="gk">τ<b>όν</b></span></td><td><span class="gk">τ<b>ήν</b></span></td><td><span class="gk">τ<b>ό</b></span></td><td><span class="gk">τ<b>ούς</b></span></td><td><span class="gk">τ<b>άς</b></span></td><td><span class="gk">τ<b>ά</b></span></td></tr></tbody></table></div><p class="note"><span class="gk">ὁ ἡ οἱ αἱ</span> are proclitics (no accent). No vocative; use <span class="gk">ὦ</span>.</p></div><div class="card "><h3><span class="gk">εἰμί</span> · be</h3><div class="tw"><table class=""><thead><tr><th></th><th>Present</th><th>Imperfect</th><th>Future (mid. form)</th></tr></thead><tbody><tr><th scope="row">1 sg.</th><td><span class="gk">εἰμί</span></td><td><span class="gk">ἦ <span class="sl">/</span> ἦν</span></td><td><span class="gk">ἔσ<b>ομαι</b></span></td></tr><tr><th scope="row">2 sg.</th><td><span class="gk">εἶ</span></td><td><span class="gk">ἦσθα</span></td><td><span class="gk">ἔσ<b>ῃ</b> <span class="sl">/</span> ἔσ<b>ει</b></span></td></tr><tr><th scope="row">3 sg.</th><td><span class="gk">ἐστί(ν)</span></td><td><span class="gk">ἦν</span></td><td><span class="gk">ἔσ<b>ται</b></span></td></tr><tr><th scope="row">1 pl.</th><td><span class="gk">ἐσμέν</span></td><td><span class="gk">ἦμεν</span></td><td><span class="gk">ἐσ<b>όμεθα</b></span></td></tr><tr><th scope="row">2 pl.</th><td><span class="gk">ἐστέ</span></td><td><span class="gk">ἦτε</span></td><td><span class="gk">ἔσ<b>εσθε</b></span></td></tr><tr><th scope="row">3 pl.</th><td><span class="gk">εἰσί(ν)</span></td><td><span class="gk">ἦσαν</span></td><td><span class="gk">ἔσ<b>ονται</b></span></td></tr><tr><th scope="row">Infin.</th><td><span class="gk">εἶναι</span></td><td><span class="na">none</span></td><td><span class="gk">ἔσ<b>εσθαι</b></span></td></tr><tr class="div"><td colspan="4">Imperative</td></tr><tr><th scope="row">2 sg.</th><td><span class="gk">ἴσθι</span></td><td></td><td></td></tr><tr><th scope="row">3 sg.</th><td><span class="gk">ἔστω</span></td><td></td><td></td></tr><tr><th scope="row">2 pl.</th><td><span class="gk">ἔστε</span></td><td></td><td></td></tr><tr><th scope="row">3 pl.</th><td><span class="gk">ἔστων <span class="sl">/</span> ὄντων</span></td><td></td><td></td></tr></tbody></table></div><p class="note">Present is enclitic except <span class="gk">εἶ</span>. Takes a predicate <b>nominative</b>. No aorist.</p></div></div></section>
@@ -1116,6 +1167,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
 </div></aside>
 </div></div>
  <div id="r-syntax" hidden><div class="cwrap"><nav class="cjump" aria-label="Jump to"><a href="#c-0" data-jump="c-0">Nominative</a><a href="#c-1" data-jump="c-1">Genitive</a><a href="#c-2" data-jump="c-2">Dative</a><a href="#c-3" data-jump="c-3">Accusative</a><a href="#c-4" data-jump="c-4">Vocative</a><a href="#c-5" data-jump="c-5">Article &amp; adjectives</a><a href="#c-6" data-jump="c-6">Pronouns</a><a href="#c-7" data-jump="c-7">Verbs &amp; infinitives</a><a href="#c-8" data-jump="c-8">Commands &amp; negation</a><a href="#c-9" data-jump="c-9">Idioms &amp; particles</a><a href="#c-10" data-jump="c-10">Time, relatives &amp; L20–23</a><a href="#c-prep" data-jump="c-prep">Prepositions</a></nav><section class="cgroup" id="c-0"><h2>Nominative</h2><div class="clist"><div class="citem"><h3>Subject</h3><p>The doer of the verb. Often left out because the ending already shows the subject.</p><div class="cex"><span class="gk">ὁ δοῦλος φεύγει.</span><span class="cen">The slave is fleeing.</span></div></div><div class="citem"><h3>Predicate nominative</h3><p>After <span class='gk'>εἰμί</span>, a noun or adjective describing the subject is also nominative. The subject usually has the article; the predicate usually doesn't.</p><div class="cex"><span class="gk">ὁ νεανίας μαθητής ἐστιν.</span><span class="cen">The young man is a student.</span></div></div></div></section><section class="cgroup" id="c-1"><h2>Genitive</h2><div class="clist"><div class="citem"><h3>Possession</h3><p>“Of” or ’s. Usually in attributive position.</p><div class="cex"><span class="gk">ἡ τοῦ δεσπότου οἰκία</span><span class="cen">the master’s house</span></div></div><div class="citem"><h3>Agent</h3><p><span class='gk'>ὑπό</span> + gen. names the <b>person</b> who does a passive action.</p><div class="cex"><span class="gk">ὁ ἵππος λύεται ὑπὸ τοῦ οἰκέτου.</span><span class="cen">The horse is being released by the servant.</span></div></div><div class="citem"><h3>Separation / source</h3><p>Motion away from, with <span class='gk'>ἐκ, ἀπό</span>, or after <span class='gk'>ἐλεύθερος</span>.</p><div class="cex"><span class="gk">ἐλεύθεροι κινδύνου</span><span class="cen">free from danger</span></div></div><div class="citem"><h3>With adjectives</h3><p><span class='gk'>ἄξιος, ἀνάξιος, αἴτιος</span> take a genitive: worthy of, responsible for.</p><div class="cex"><span class="gk">ἄξιος τιμῆς</span><span class="cen">worthy of honor</span></div></div><div class="citem"><h3>With ἀκούω</h3><p>The <b>person</b> heard goes in the genitive; the thing heard can be accusative.</p><div class="cex"><span class="gk">ἀκούομεν τοῦ ῥήτορος.</span><span class="cen">We hear the orator.</span></div></div><div class="citem"><h3>χάριν + gen.</h3><p>“For the sake of.” <span class='gk'>χάριν</span> is postpositive: it comes after its genitive.</p><div class="cex"><span class="gk">τῆς εἰρήνης χάριν</span><span class="cen">for the sake of peace</span></div></div></div></section><section class="cgroup" id="c-2"><h2>Dative</h2><div class="clist"><div class="citem"><h3>Indirect object</h3><p>“To” or “for” someone.</p><div class="cex"><span class="gk">πέμπω δῶρον τῇ ἀδελφῇ.</span><span class="cen">I send a gift to my sister.</span></div></div><div class="citem"><h3>Possession</h3><p><span class='gk'>ἐστί(ν)</span> + dative of the owner = “X has.” The thing owned is the nominative subject.</p><div class="cex"><span class="gk">ἔστι τῷ φύλακι ἀσπίς.</span><span class="cen">The guard has a shield.</span></div></div><div class="citem"><h3>Means / instrument</h3><p>“With, by means of” a <b>thing</b>. No preposition. Compare the agent, which is a person with <span class='gk'>ὑπό</span>.</p><div class="cex"><span class="gk">βάλλουσι τοὺς πολεμίους λίθοις.</span><span class="cen">They hit the enemy with stones.</span></div></div><div class="citem"><h3>With verbs</h3><p><span class='gk'>δουλεύω, πείθομαι</span> (obey), <span class='gk'>χαίρω</span> (rejoice in), <span class='gk'>ἐπιπλήττω, προσβάλλω</span> take a dative object.</p><div class="cex"><span class="gk">οἱ δοῦλοι πείθονται τῷ δεσπότῃ.</span><span class="cen">The slaves obey the master.</span></div></div><div class="citem"><h3>With adjectives</h3><p><span class='gk'>φίλος, ἐχθρός, πολέμιος</span>: dear to, hateful to, at war with.</p><div class="cex"><span class="gk">φίλος τοῖς θεοῖς</span><span class="cen">dear to the gods</span></div></div><div class="citem"><h3>χάριν ἔχειν + dat.</h3><p>“Be grateful to.”</p><div class="cex"><span class="gk">χάριν ἔχω σοι.</span><span class="cen">I am grateful to you.</span></div></div></div></section><section class="cgroup" id="c-3"><h2>Accusative</h2><div class="clist"><div class="citem"><h3>Direct object</h3><p>The thing or person acted on.</p><div class="cex"><span class="gk">τὴν ἐπιστολὴν γράφω.</span><span class="cen">I am writing the letter.</span></div></div><div class="citem"><h3>Subject of an infinitive</h3><p>After <span class='gk'>κελεύω, πείθω</span>, impersonal <span class='gk'>ἔστι</span>, <span class='gk'>ὥρα</span>: the one who does the infinitive is accusative.</p><div class="cex"><span class="gk">κελεύω σε μένειν.</span><span class="cen">I order you to stay.</span></div></div><div class="citem"><h3>Double accusative</h3><p><span class='gk'>ἐρωτάω</span> takes the person asked and the thing asked about.</p><div class="cex"><span class="gk">ἐρωτῶ σε τὸ ὄνομα.</span><span class="cen">I ask you your name.</span></div></div><div class="citem"><h3>Adverbial accusative</h3><p>A neuter accusative used as an adverb: <span class='gk'>μόνον</span> only, <span class='gk'>πολύ / πολλά</span> much.</p><div class="cex"><span class="gk">πολλὰ χαίρει.</span><span class="cen">He rejoices much.</span></div></div></div></section><section class="cgroup" id="c-4"><h2>Vocative</h2><div class="clist"><div class="citem"><h3>Direct address</h3><p>Usually with <span class='gk'>ὦ</span>, which is not translated or is “O.”</p><div class="cex"><span class="gk">ὦ φίλε, ἄκουε.</span><span class="cen">Listen, friend.</span></div></div></div></section><section class="cgroup" id="c-5"><h2>Article &amp; adjectives</h2><div class="clist"><div class="citem"><h3>Attributive position</h3><p>Directly after an article, the adjective describes the noun.</p><div class="cex"><span class="gk">ὁ ἀγαθὸς λόγος / ὁ λόγος ὁ ἀγαθός</span><span class="cen">the good word</span></div></div><div class="citem"><h3>Predicate position</h3><p>Outside the article–noun group, the adjective makes a statement. Supply “is.”</p><div class="cex"><span class="gk">ὁ λόγος ἀγαθός.</span><span class="cen">The word is good.</span></div></div><div class="citem"><h3>Substantive</h3><p>Article + adjective, adverb, phrase or genitive acts as a noun. Gender shows what to supply.</p><div class="cex"><span class="gk">οἱ ἀγαθοί · τὰ κακά · οἱ νῦν · οἱ ἐν τῇ ἀγορᾷ</span><span class="cen">good men · evil things · people of today · the men in the marketplace</span></div></div><div class="citem"><h3>ὁ μέν … ὁ δέ</h3><p>The article + <span class='gk'>μέν / δέ</span> as a pronoun: “the one … the other,” “some … others.”</p><div class="cex"><span class="gk">οἱ μὲν φεύγουσιν, οἱ δὲ μένουσιν.</span><span class="cen">Some flee, others stay.</span></div></div><div class="citem"><h3>Neuter plural subject</h3><p>Takes a <b>singular</b> verb.</p><div class="cex"><span class="gk">τὰ δῶρα καλά ἐστιν.</span><span class="cen">The gifts are beautiful.</span></div></div><div class="citem"><h3>Two-ending adjectives</h3><p>No separate feminine; the masculine forms serve for both.</p><div class="cex"><span class="gk">ἡ ἀθάνατος θεός</span><span class="cen">the immortal goddess</span></div></div></div></section><section class="cgroup" id="c-6"><h2>Pronouns</h2><div class="clist"><div class="citem"><h3>αὐτός: pronoun</h3><p>Gen./dat./acc. without the article = him, her, it, them.</p><div class="cex"><span class="gk">πέμπω αὐτόν.</span><span class="cen">I send him.</span></div></div><div class="citem"><h3>αὐτός: intensive</h3><p>Predicate position, or alone in the nominative = -self.</p><div class="cex"><span class="gk">αὐτὸς ὁ ῥήτωρ</span><span class="cen">the orator himself</span></div></div><div class="citem"><h3>αὐτός: same</h3><p>Attributive position = same.</p><div class="cex"><span class="gk">ὁ αὐτὸς ῥήτωρ</span><span class="cen">the same orator</span></div></div><div class="citem"><h3>Demonstratives</h3><p>Predicate position, and the noun keeps its article. <span class='gk'>ἐκεῖνος … οὗτος</span> = the former … the latter.</p><div class="cex"><span class="gk">οὗτος ὁ ἵππος · ὁ ἵππος ἐκεῖνος</span><span class="cen">this horse · that horse</span></div></div><div class="citem"><h3>Reflexive</h3><p>Refers back to the subject. No nominative.</p><div class="cex"><span class="gk">παιδεύω ἐμαυτόν.</span><span class="cen">I teach myself.</span></div></div><div class="citem"><h3>Reflexive possession</h3><p>Reflexive in attributive position = one’s own. Compare <span class='gk'>αὐτοῦ</span> (predicate position) = someone else’s.</p><div class="cex"><span class="gk">τὸν ἑαυτοῦ ἵππον λύει. · τὸν ἵππον αὐτοῦ λύει.</span><span class="cen">He frees his own horse. · He frees his (another man’s) horse.</span></div></div><div class="citem"><h3>Personal pronoun possession</h3><p>Unemphatic genitive in predicate position; emphatic form in attributive position.</p><div class="cex"><span class="gk">ὁ φίλος μου · ὁ ἐμοῦ φίλος</span><span class="cen">my friend · MY friend</span></div></div><div class="citem"><h3>Emphatic nominative</h3><p>The nominative pronoun is used only for emphasis or contrast.</p><div class="cex"><span class="gk">ἐγὼ μὲν γράφω, σὺ δὲ φεύγεις.</span><span class="cen">I am writing, but you are fleeing.</span></div></div></div></section><section class="cgroup" id="c-7"><h2>Verbs &amp; infinitives</h2><div class="clist"><div class="citem"><h3>Complementary infinitive</h3><p>Completes the verb: <span class='gk'>ἐθέλω, σπεύδω, φιλέω</span> (be fond of), <span class='gk'>ἔχω</span> (be able).</p><div class="cex"><span class="gk">ἐθέλω γράφειν.</span><span class="cen">I am willing to write.</span></div></div><div class="citem"><h3>μέλλω + infinitive</h3><p>+ <b>future</b> infin. = be about to, intend to; + present infin. = delay, hesitate.</p><div class="cex"><span class="gk">μέλλει πέμψειν τὴν ἐπιστολήν.</span><span class="cen">He is about to send the letter.</span></div></div><div class="citem"><h3>Accusative + infinitive</h3><p><span class='gk'>κελεύω</span> (acc. or dat.) and <span class='gk'>πείθω</span> + acc. + infin.</p><div class="cex"><span class="gk">πείθομεν τοὺς φίλους μένειν.</span><span class="cen">We persuade our friends to stay.</span></div></div><div class="citem"><h3>Impersonal ἔστι / ὥρα</h3><p><span class='gk'>ἔστι</span> + acc. + infin. = it is possible; <span class='gk'>ὥρα</span> (ἐστί) + acc./dat. + infin. = it is time.</p><div class="cex"><span class="gk">ὥρα ἡμῖν φεύγειν.</span><span class="cen">It is time for us to flee.</span></div></div><div class="citem"><h3>ἄξιος + infinitive</h3><p>Worthy to, deserving to.</p><div class="cex"><span class="gk">ἄξιός ἐστι τιμᾶσθαι.</span><span class="cen">He is worthy to be honored.</span></div></div><div class="citem"><h3>Aspect in infinitives</h3><p>Present vs. aorist infinitive both = “to ___.” The difference is ongoing vs. simple action, not time.</p><div class="cex"><span class="gk">κελεύω σε λῦσαι τὸν ἵππον.</span><span class="cen">I order you to free the horse (once).</span></div></div><div class="citem"><h3>Middle / passive</h3><p>Pres. &amp; impf. share forms. <span class='gk'>ὑπό</span> + gen. → passive; an object → middle. Deponents (<span class='gk'>ἔσομαι, ἀκούσομαι, φεύξομαι</span>) are middle in form, active in meaning.</p><div class="cex"><span class="gk">λύομαι τὸν ἵππον.</span><span class="cen">I ransom the horse.</span></div></div><div class="citem"><h3>Perfect &amp; pluperfect</h3><p>A completed action whose result still holds. The pluperfect puts that state in the past.</p><div class="cex"><span class="gk">γέγραφα τὴν ἐπιστολήν.</span><span class="cen">I have written the letter (it is written).</span></div></div><div class="citem"><h3>“Has been killed”</h3><p><span class='gk'>ἀποκτείνω</span> is always active. For the passive idea (be killed, die) Greek uses <span class='gk'>ἀποθνῄσκω</span>.</p><div class="cex"><span class="gk">ὁ κλὼψ ἀπέκτεινε τὸν φύλακα.</span><span class="cen">The thief killed the guard.</span></div></div></div></section><section class="cgroup" id="c-8"><h2>Commands &amp; negation</h2><div class="clist"><div class="citem"><h3>Imperatives</h3><p>2nd person = command; 3rd person = “let him / them.”</p><div class="cex"><span class="gk">πεμπέτω τὸ δῶρον.</span><span class="cen">Let him send the gift.</span></div></div><div class="citem"><h3>Prohibition</h3><p><span class='gk'>μή</span> + imperative.</p><div class="cex"><span class="gk">μὴ κλέπτε.</span><span class="cen">Don’t steal!</span></div></div><div class="citem"><h3>οὐ vs. μή</h3><p><span class='gk'>οὐ (οὐκ, οὐχ)</span> with the indicative (facts); <span class='gk'>μή</span> with imperatives and infinitives. Same split for <span class='gk'>οὐκέτι / μηκέτι</span>.</p><div class="cex"><span class="gk">οὐκέτι φεύγουσιν.</span><span class="cen">They no longer flee.</span></div></div></div></section><section class="cgroup" id="c-9"><h2>Idioms &amp; particles</h2><div class="clist"><div class="citem"><h3>Faring well or badly</h3><p><span class='gk'>εὖ / κακῶς πράττειν</span> or <span class='gk'>ἔχειν</span>.</p><div class="cex"><span class="gk">κακῶς πράττει.</span><span class="cen">He is faring badly.</span></div></div><div class="citem"><h3>Fixed phrases</h3><p><span class='gk'>τῇ ἀληθείᾳ</span> truly · <span class='gk'>οἱ πολλοί</span> the many · <span class='gk'>γελάω ἐπί</span> + dat. laugh at · <span class='gk'>βλέπω εἰς</span> + acc. look at · <span class='gk'>μένω</span> + acc. wait for.</p><div class="cex"><span class="gk">γελῶσιν ἐπὶ τῷ κλωπί.</span><span class="cen">They laugh at the thief.</span></div></div><div class="citem"><h3>Correlatives</h3><p><span class='gk'>καί … καί</span> both … and · <span class='gk'>μέν … δέ</span> on the one hand … on the other · <span class='gk'>ἤ … ἤ</span> either … or · <span class='gk'>οὐ μόνον … ἀλλὰ καί</span> not only … but also.</p><div class="cex"><span class="gk">οὐ μόνον σοφὸς ἀλλὰ καὶ ἀγαθός</span><span class="cen">not only wise but also good</span></div></div><div class="citem"><h3>Postpositives</h3><p><span class='gk'>δέ, γάρ, οὖν, μέν, γε</span> never stand first; they usually come second in their clause.</p><div class="cex"><span class="gk">ὁ γὰρ λόγος ἀληθής.</span><span class="cen">For the story is true.</span></div></div><div class="citem"><h3>Elision &amp; movable ν</h3><p>A final short vowel drops before a vowel (<span class='gk'>ἀπ’, δι’, ἀλλ’</span>); before rough breathing π τ → φ θ (<span class='gk'>ἀφ’, μεθ’</span>). Movable ν before a vowel or at the end of a sentence.</p></div></div></section><section class="cgroup" id="c-10"><h2>Time, relatives &amp; L20–23 syntax</h2><div class="clist"><div class="citem"><h3>Genitive of time within which</h3><p>Some point <b>within</b> a period, not all of it.</p><div class="cex"><span class="gk">τῆς νυκτὸς φεύγουσιν.</span><span class="cen">They flee during the night.</span></div></div><div class="citem"><h3>Dative of time when</h3><p>The moment an action happens, often with <span class='gk'>ἐν</span>. The whole day is seen as one point.</p><div class="cex"><span class="gk">ἐκείνῃ τῇ νυκτὶ ἔφυγον.</span><span class="cen">They fled on that night.</span></div></div><div class="citem"><h3>Accusative of extent of time</h3><p>How long: the action fills the whole period.</p><div class="cex"><span class="gk">πολλὰ ἔτη ἔμενεν.</span><span class="cen">He stayed for many years.</span></div></div><div class="citem"><h3>Relative clauses</h3><p><span class='gk'>ὅς, ἥ, ὅ</span> agrees with its antecedent in gender and number; its case comes from its own clause.</p><div class="cex"><span class="gk">ὁ λόγος ὃν λέγεις ἀληθής ἐστιν.</span><span class="cen">The story that you are telling is true.</span></div></div><div class="citem"><h3>πᾶς and position</h3><p>Predicate position = all; attributive = whole; no article = every; alone = everyone / all things.</p><div class="cex"><span class="gk">πάντες οἱ ἄνθρωποι · ἡ πᾶσα χώρα · πᾶσα ἡμέρα</span><span class="cen">all the people · the whole country · every day</span></div></div><div class="citem"><h3>τίς vs. τις</h3><p><span class='gk'>τίς</span> (accented) asks a question; enclitic <span class='gk'>τις</span> means a certain, some. Neuter <span class='gk'>τί</span> as an adverb = why?</p><div class="cex"><span class="gk">τίς ἐστιν; · ἄνθρωπός τις · τί φεύγεις;</span><span class="cen">Who is it? · a certain man · Why are you fleeing?</span></div></div><div class="citem"><h3>Possessive adjectives</h3><p>Attributive position, like any adjective.</p><div class="cex"><span class="gk">ὁ ἐμὸς ἵππος · ἡ ἡμετέρα οἰκία</span><span class="cen">my horse · our house</span></div></div><div class="citem"><h3>τινὲς μὲν … τινὲς δέ</h3><p>Some … others (compare <span class='gk'>οἱ μὲν … οἱ δέ</span>). <span class='gk'>οἱ ἄλλοι</span> = the rest.</p><div class="cex"><span class="gk">τινὲς μὲν φεύγουσι, τινὲς δὲ μένουσιν.</span><span class="cen">Some flee, others stay.</span></div></div><div class="citem"><h3>τε</h3><p>Enclitic “and.” It comes right after the word it joins, usually with <span class='gk'>καί</span> or another <span class='gk'>τε</span> for both … and.</p><div class="cex"><span class="gk">ἐγώ τε καὶ σύ</span><span class="cen">both I and you</span></div></div><div class="citem"><h3>οὐδέ … οὐδέ / οὔτε … οὔτε</h3><p>Both mean neither … nor. <span class='gk'>οὐδέ … οὐδέ</span> joins clauses; <span class='gk'>οὔτε … οὔτε</span> joins clauses or single words. Alone, <span class='gk'>οὐδέ</span> = not even. The <span class='gk'>μη-</span> forms go wherever <span class='gk'>μή</span> belongs.</p><div class="cex"><span class="gk">οὔτε σοφὸς οὔτε ἀγαθός</span><span class="cen">neither wise nor good</span></div></div><div class="citem"><h3>ἕως vs. ἐπεί</h3><p><span class='gk'>ἕως</span> (while) = same time as the main verb; <span class='gk'>ἐπεί</span> (after) = earlier, usually with the aorist.</p><div class="cex"><span class="gk">ἕως ἔλεγον, ἠκούομεν.</span><span class="cen">While they were speaking, we were listening.</span></div></div><div class="citem"><h3>παρά + gen. of source</h3><p>Like <span class='gk'>πρός</span> + gen., the person an action comes from (compare <span class='gk'>ὑπό</span> + gen. of agent).</p><div class="cex"><span class="gk">ταῦτα παρὰ τοῦ ἀγγέλου ἤκουσα.</span><span class="cen">I heard these things from the messenger.</span></div></div><div class="citem"><h3>κατά in idioms</h3><p>By land / by sea. <span class='gk'>κατά</span> never marks a personal agent.</p><div class="cex"><span class="gk">κατὰ γῆν καὶ κατὰ θάλατταν</span><span class="cen">by land and by sea</span></div></div><div class="citem"><h3>ἀμφί + acc. of followers</h3><p>The people around someone: his followers or circle.</p><div class="cex"><span class="gk">οἱ ἀμφὶ Σωκράτη</span><span class="cen">Socrates and his circle</span></div></div><div class="citem"><h3>ἀνά / κατά: day by day</h3><p>Opposites for direction (up / down), but in idioms they can mean the same.</p><div class="cex"><span class="gk">ἀνὰ πᾶσαν ἡμέραν · καθ’ ἡμέραν</span><span class="cen">day by day, daily</span></div></div></div></section><section class="cgroup" id="c-prep"><h2>Prepositions by case</h2><div class="card"><div class="tw"><table class="ptab"><thead><tr><th>Preposition</th><th>+ Genitive</th><th>+ Dative</th><th>+ Accusative</th><th>L.</th></tr></thead><tbody><tr><td class="gk">εἰς</td><td></td><td></td><td>into, to</td><td class="sm">4</td></tr><tr><td class="gk">ἐκ (ἐξ)</td><td>out of</td><td></td><td></td><td class="sm">4</td></tr><tr><td class="gk">ἐν</td><td></td><td>in</td><td></td><td class="sm">4</td></tr><tr><td class="gk">ἀπό (ἀπ’, ἀφ’)</td><td>away from</td><td></td><td></td><td class="sm">7</td></tr><tr><td class="gk">πόρρω</td><td>far away from (also an adverb: far, far off)</td><td></td><td></td><td class="sm">11</td></tr><tr><td class="gk">ὑπό (ὑπ’, ὑφ’)</td><td>from under; by (under the agency of)</td><td>under</td><td>under, to a place under</td><td class="sm">11</td></tr><tr><td class="gk">διά (δι’)</td><td>through, throughout</td><td></td><td>on account of</td><td class="sm">12</td></tr><tr><td class="gk">ἐπί (ἐπ’, ἐφ’)</td><td>upon, on (the surface of), in the time of</td><td>on, at, by (location)</td><td>to, against</td><td class="sm">14</td></tr><tr><td class="gk">χάριν</td><td>for the sake of (postpositive)</td><td></td><td></td><td class="sm">16</td></tr><tr><td class="gk">πρός</td><td>from, by (in oaths)</td><td>at, near</td><td>to, toward, against</td><td class="sm">17</td></tr><tr><td class="gk">περί</td><td>about, concerning</td><td>around</td><td>around</td><td class="sm">18</td></tr><tr><td class="gk">μετά (μετ’, μεθ’)</td><td>among, with, together with</td><td></td><td>after</td><td class="sm">19</td></tr><tr><td class="gk">σύν</td><td></td><td>with, together with, with the help of</td><td></td><td class="sm">19</td></tr><tr><td class="gk">κατά (κατ’, καθ’)</td><td>down from, against</td><td></td><td>down, down along, in accordance with, according to, by (in idioms)</td><td class="sm">20</td></tr><tr><td class="gk">ὑπέρ</td><td>over, above, on behalf of</td><td></td><td>over, to a place over, beyond</td><td class="sm">20</td></tr><tr><td class="gk">παρά (παρ’)</td><td>from, from the side of (person as source)</td><td>at, at the side of, beside, at the house of</td><td>to, to the side of, contrary to</td><td class="sm">22</td></tr><tr><td class="gk">ἀμφί (ἀμφ’)</td><td></td><td></td><td>around (on both sides of)</td><td class="sm">23</td></tr><tr><td class="gk">ἀνά (ἀν’)</td><td></td><td></td><td>up, up along, by (in idioms)</td><td class="sm">23</td></tr></tbody></table></div><p class="note">Rough rule: genitive = from / of, dative = at / in (no motion), accusative = to / into (motion toward).</p></div></section></div></div>
+ <div id="r-drill" hidden><div class="ed-wrap" id="ed"></div></div>
 </div>
 <div class="view labscope" id="v-dictionary" hidden><div class="wrap">
  <div class="dtop"><nav class="tabs" role="tablist" id="tabs" aria-label="Dictionary tools"></nav></div>
@@ -1181,6 +1233,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 10, 2026</time><span>Drill tables (Reference): fill in blank tables, one random table after another until you stop. Pick verb endings one tense at a time (present to pluperfect, 1st and 2nd aorist middle, imperatives, contract verbs) or any Reference paradigm: article, εἰμί, nouns, adjectives, pronouns, demonstratives, full verb tables. A switch drills just the endings. Accents don’t count; tables you miss come back more often.</span></li>
     <li><time>Dec 10, 2026</time><span>Reference search: a search bar above Forms and Syntax finds any table, note, syntax rule or preposition. Type a Greek form with or without accents (<span class="gk">τινος</span>), Latin letters (<i>tinos</i>) or English (<i>aorist</i>, <i>dative of time</i>); pick a result to jump there with the matching forms lit up. Press / to start searching.</span></li>
     <li><time>Dec 10, 2026</time><span>Review runs: start a run (the whole comprehensive list or any set), drill, then finish it. Every word that took you more than one try is compiled into a separate Hard words review, toughest first; each needs 3 right in a row to clear, ending with writing it. Unfinished hard words carry over into the next run’s list. Fixed: the Answer effects switch now really turns confetti off.</span></li>
     <li><time>Dec 10, 2026</time><span>Background music: full, note-for-note 8-bit performances of Chopin (Nocturne Op. 9 No. 2, Preludes in E minor, A major and the ‘Raindrop’, the ‘Minute’ Waltz, the Fantaisie-Impromptu) and Liszt’s Consolation No. 3, from the Mutopia Project’s free scores. Off by default; on/off and next-track in Settings.</span></li>
@@ -2167,6 +2220,8 @@ function refSub(s){
   document.querySelectorAll("[data-rsub]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.rsub===s));
   document.getElementById("r-forms").hidden=s!=="forms";
   document.getElementById("r-syntax").hidden=s!=="syntax";
+  const rd=document.getElementById("r-drill");if(rd){rd.hidden=s!=="drill";if(s==="drill"&&window.EndDrill)EndDrill.show()}
+  const rs=document.querySelector(".rsearch");if(rs)rs.hidden=s==="drill";
   store("rsub",s);
 }
 window.refSub=refSub;
@@ -3223,8 +3278,184 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.tes
 
 {const h=document.querySelector("header.top");const set=()=>document.documentElement.style.setProperty("--hh",h.offsetHeight+"px");set();addEventListener("resize",set);}
 
+/* ================= Reference: drill tables (verb endings + any paradigm) ================= */
+(()=>{
+const host=document.getElementById("ed");
+if(host){
+const P6=["1 sg.","2 sg.","3 sg.","1 pl.","2 pl.","3 pl."],IMP=["2 sg.","3 sg.","2 pl.","3 pl."];
+// verb endings one tense at a time: [id, group, name, stem, endings, infinitive, person labels]
+const E=[
+ ["pa","Active indicative","Present active","παιδεύ",["ω","εις","ει","ομεν","ετε","ουσι(ν)"],"ειν"],
+ ["ia","Active indicative","Imperfect active","ἐπαίδευ",["ον","ες","ε(ν)","ομεν","ετε","ον"],null],
+ ["fa","Active indicative","Future active","παιδεύ",["σω","σεις","σει","σομεν","σετε","σουσι(ν)"],"σειν"],
+ ["a1","Active indicative","1st aorist active","ἐπαίδευ",["σα","σας","σε(ν)","σαμεν","σατε","σαν"],"σαι"],
+ ["a2","Active indicative","2nd aorist active","ἔλιπ",["ον","ες","ε(ν)","ομεν","ετε","ον"],"εῖν"],
+ ["pm","Middle / passive indicative","Present middle/passive","παιδεύ",["ομαι","ῃ / ει","εται","ομεθα","εσθε","ονται"],"εσθαι"],
+ ["im","Middle / passive indicative","Imperfect middle/passive","ἐπαιδευ",["ομην","ου","ετο","ομεθα","εσθε","οντο"],null],
+ ["fm","Middle / passive indicative","Future middle","παιδεύ",["σομαι","σῃ / σει","σεται","σομεθα","σεσθε","σονται"],"σεσθαι"],
+ ["m1","Middle / passive indicative","1st aorist middle","ἐπαιδευ",["σαμην","σω","σατο","σαμεθα","σασθε","σαντο"],"σασθαι"],
+ ["m2","Middle / passive indicative","2nd aorist middle","ἐλιπ",["ομην","ου","ετο","ομεθα","εσθε","οντο"],"έσθαι"],
+ ["pf","Perfect system","Perfect active","πεπαίδευ",["κα","κας","κε(ν)","καμεν","κατε","κασι(ν)"],"κεναι"],
+ ["pp","Perfect system","Pluperfect active","ἐπεπαιδεύ",["κη","κης","κει(ν)","κεμεν","κετε","κεσαν"],null],
+ ["pfm","Perfect system","Perfect middle/passive","πεπαίδευ",["μαι","σαι","ται","μεθα","σθε","νται"],"σθαι"],
+ ["ppm","Perfect system","Pluperfect middle/passive","ἐπεπαιδεύ",["μην","σο","το","μεθα","σθε","ντο"],null],
+ ["ipa","Imperatives","Present active","παίδευ",["ε","ετω","ετε","οντων"],null,IMP],
+ ["ipm","Imperatives","Present middle/passive","παιδεύ",["ου","εσθω","εσθε","εσθων"],null,IMP],
+ ["i1a","Imperatives","1st aorist active","παίδευ",["σον","σατω","σατε","σαντων"],null,IMP],
+ ["i1m","Imperatives","1st aorist middle","παίδευ",["σαι","σασθω","σασθε","σασθων"],null,IMP],
+ ["i2a","Imperatives","2nd aorist active","λιπ",["ε","ετω","ετε","οντων"],null,IMP],
+ ["i2m","Imperatives","2nd aorist middle","λιπ",["οῦ","εσθω","εσθε","εσθων"],null,IMP],
+ ["ca","Contract verbs","-άω present active","τιμ",["ῶ","ᾷς","ᾷ","ῶμεν","ᾶτε","ῶσι(ν)"],"ᾶν"],
+ ["ce","Contract verbs","-έω present active","ποι",["ῶ","εῖς","εῖ","οῦμεν","εῖτε","οῦσι(ν)"],"εῖν"],
+ ["co","Contract verbs","-όω present active","δηλ",["ῶ","οῖς","οῖ","οῦμεν","οῦτε","οῦσι(ν)"],"οῦν"],
+ ["cia","Contract verbs","-άω imperfect active","ἐτίμ",["ων","ᾱς","ᾱ","ῶμεν","ᾶτε","ων"],null],
+ ["cie","Contract verbs","-έω imperfect active","ἐποί",["ουν","εις","ει","οῦμεν","εῖτε","ουν"],null],
+ ["cio","Contract verbs","-όω imperfect active","ἐδήλ",["ουν","ους","ου","οῦμεν","οῦτε","ουν"],null],
+ ["cma","Contract verbs","-άω present middle/passive","τιμ",["ῶμαι","ᾷ","ᾶται","ώμεθα","ᾶσθε","ῶνται"],"ᾶσθαι"],
+ ["cme","Contract verbs","-έω present middle/passive","ποι",["οῦμαι","ῇ / εῖ","εῖται","ούμεθα","εῖσθε","οῦνται"],"εῖσθαι"],
+ ["cmo","Contract verbs","-όω present middle/passive","δηλ",["οῦμαι","οῖ","οῦται","ούμεθα","οῦσθε","οῦνται"],"οῦσθαι"],
+ ["cima","Contract verbs","-άω imperfect middle/passive","ἐτιμ",["ώμην","ῶ","ᾶτο","ώμεθα","ᾶσθε","ῶντο"],null],
+ ["cime","Contract verbs","-έω imperfect middle/passive","ἐποι",["ούμην","οῦ","εῖτο","ούμεθα","εῖσθε","οῦντο"],null],
+ ["cimo","Contract verbs","-όω imperfect middle/passive","ἐδηλ",["ούμην","οῦ","οῦτο","ούμεθα","οῦσθε","οῦντο"],null],
+];
+const MODEL=id=>id.startsWith("c")?{a:"τιμάω",e:"ποιέω",o:"δηλόω"}[id.replace(/^c[im]{0,2}/,"")[0]]:/^(a2|m2|i2)/.test(id)?"λείπω":"παιδεύω";
+const ROWLAB=/^(nom|gen|dat|acc|voc|[123]\s?(sg|pl)|infin)/i;
+let SETS=null;
+function build(){
+  SETS=E.map(x=>({id:"e:"+x[0],sec:"end",group:x[1],name:x[2],e:x}));
+  document.querySelectorAll("#r-forms main section").forEach(sec=>{
+    const g=(sec.querySelector("h2")?.textContent||"").replace(/\s*L\d+\s*$/,"").trim();
+    sec.querySelectorAll(".card").forEach(c=>{const h=c.querySelector("h3"),t=c.querySelector("table");if(!h||!t)return;
+      const labs=[...t.querySelectorAll("tbody th[scope=row]")].map(th=>th.textContent.trim());
+      const gks=t.querySelectorAll("tbody td .gk").length;
+      if(gks<3||!labs.length||labs.filter(l=>ROWLAB.test(l)).length/labs.length<.6)return;
+      const name=h.textContent.replace(/\s+/g," ").replace(/\s*L\d+\s*$/,"").trim();
+      SETS.push({id:"t:"+name,sec:"ref",group:g,name,card:c})})});
+}
+const get=id=>SETS.find(x=>x.id===id);
+let cfg=load("edcfg",null);
+if(!cfg||!Array.isArray(cfg.on))cfg={on:E.filter(x=>x[1]!=="Contract verbs").map(x=>"e:"+x[0]),stem:true,inf:true,endOnly:false};
+let st=load("edstats",{});
+const save=()=>{store("edcfg",cfg);store("edstats",st)};
+let cur=null,pickerOpen=false,lastId=null,sess={n:0,p:0},autoT=null;
+const esc3=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+// accepted answers: "ῃ / ει" either one (or both); "ουσι(ν)" with or without ν; "ἐμοῦ, μου" either
+function accepts(a){const out=new Set([bare(a)]);a.split(/\s*[\/,]\s*/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(/\(ν\)/.test(x)){out.add(bare(x.replace("(ν)","")));out.add(bare(x.replace("(ν)","ν")))}else out.add(bare(x))});
+  if(/\(ν\)/.test(a)){out.add(bare(a.replace(/\(ν\)/g,"")));out.add(bare(a.replace(/\(ν\)/g,"ν")))}out.delete("");return out}
+function pickNext(){
+  const pool=cfg.on.filter(id=>get(id));if(!pool.length)return null;
+  const w=pool.map(id=>{const x=st[id];const acc=x&&x.n?x.c/x.n:0;return [id,(id===lastId&&pool.length>1)?0:1.4-acc+(x&&x.p?0:.4)]});
+  const tot=w.reduce((a,b)=>a+b[1],0);let r=Math.random()*tot;for(const [id,v] of w){r-=v;if(r<=0)return id}return w[w.length-1][0];
+}
+const altLen=a=>Math.max(...a.split(/\s*[\/,]\s*/).map(x=>[...x].length));
+const inp=(i,len)=>`<input class="ed-in gk" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(3.2,Math.min(14,len*.72+1.6))}em" aria-label="answer ${i+1}">`;
+// split a .gk span into alternatives of (stem, ending) using its <b> marks
+function splitGk(gk){
+  const alts=[{pre:"",b:"",post:""}];let seenB=false;
+  const walk=n=>{for(const c of n.childNodes){
+    if(c.nodeType===3){const parts=c.textContent.split("/");parts.forEach((t,k)=>{if(k){alts.push({pre:"",b:"",post:""});seenB=false}const a=alts[alts.length-1];if(seenB)a.post+=t;else a.pre+=t})}
+    else if(c.nodeName==="B"){alts[alts.length-1].b+=c.textContent;seenB=true}
+    else if(c.classList&&c.classList.contains("sl")){alts.push({pre:"",b:"",post:""});seenB=false}
+    else walk(c)}};
+  walk(gk);return alts.map(a=>({pre:a.pre.trim().replace(/^-/,""),b:a.b,post:a.post.trim()}));
+}
+function makeTable(id){
+  const S=get(id||pickNext());if(!S){cur=null;return}
+  lastId=S.id;const ans=[];let html="";
+  if(S.sec==="end"){const x=S.e,persons=x[6]||P6,rows=x[4].map((e,i)=>[persons[i],e]);if(x[5]&&cfg.inf)rows.push(["Infin.",x[5]]);
+    html=`<table class="ed-s"><tbody>${rows.map(([l,e])=>{const i=ans.push(e)-1;return `<tr><th scope="row">${l}</th><td><span class="ed-cell">${cfg.stem?`<span class="ed-stem gk">${x[3]}-</span>`:`<span class="ed-stem gk">-</span>`}${inp(i,Math.max(4,altLen(e)))}</span></td></tr>`}).join("")}</tbody></table>`;
+  } else {
+    const t=S.card.querySelector("table").cloneNode(true);
+    t.querySelectorAll("thead .gk").forEach(g=>g.classList.add("hn"));
+    t.querySelectorAll("tbody td .gk").forEach(g=>{
+      if(g.parentElement.closest(".gk"))return;
+      const alts=splitGk(g),hasB=alts.every(a=>a.b);
+      const span=document.createElement("span");span.className="ed-cell";
+      if(cfg.endOnly&&hasB){const a=alts.map(a=>a.b+a.post).join(" / ");const i=ans.push(a)-1;
+        span.innerHTML=`<span class="ed-stem gk">${esc3(alts[0].pre)}${alts[0].pre?"":"-"}</span>${inp(i,Math.max(2,altLen(a)))}`}
+      else if(cfg.endOnly&&!g.querySelector("b")){span.innerHTML=`<span class="gk">${esc3(g.textContent)}</span>`}
+      else{const a=g.textContent.replace(/\s+/g," ").trim();const i=ans.push(a)-1;span.innerHTML=inp(i,altLen(a))}
+      g.replaceWith(span)});
+    t.querySelectorAll("button,.pinbtn").forEach(b=>b.remove());
+    html=t.outerHTML;
+  }
+  cur={S,ans,vals:ans.map(()=>""),res:null,html,done:false,first:true};
+}
+function picker(){
+  const n=cfg.on.filter(id=>get(id)).length;
+  const sec=(key,title,sub)=>{const L=SETS.filter(x=>x.sec===key),G=[...new Set(L.map(x=>x.group))];
+    return `<div class="ed-sec"><h3>${title}</h3><p>${sub}</p>${G.map(g=>`<div class="ed-grp"><h4>${esc3(g)}<button data-eg="${key}|${esc3(g)}" data-v="1">all</button><button data-eg="${key}|${esc3(g)}" data-v="0">none</button></h4><div class="ed-chips">${L.filter(x=>x.group===g).map(x=>{const t=st[x.id];return `<button class="ed-chip" data-es="${esc3(x.id)}" aria-pressed="${cfg.on.includes(x.id)}">${esc3(x.name)}${t&&t.p?`<small>✓${t.p}</small>`:""}</button>`}).join("")}</div></div>`).join("")}</div>`};
+  return `<details class="ed-pick"${pickerOpen?" open":""}><summary><span><b>Drilling:</b> ${n} table${n===1?"":"s"} <small>random, one after another, for as long as you like</small></span><span class="ed-chg">Choose</span></summary>
+  ${sec("end","Verb endings, one tense at a time","Just the endings, onto the stem.")}
+  ${sec("ref","Reference tables","Every paradigm in Forms &amp; paradigms: article, nouns, adjectives, pronouns, demonstratives, verbs.")}
+  <div class="ed-opts"><label><input type="checkbox" id="ed-end" ${cfg.endOnly?"checked":""}> Reference tables: just the endings</label><label><input type="checkbox" id="ed-stem" ${cfg.stem?"checked":""}> Verb endings: show the stem</label><label><input type="checkbox" id="ed-inf" ${cfg.inf?"checked":""}> Verb endings: include infinitives</label>
+  <span class="ed-hint">Accents don’t count. Type Greek or Latin letters (th=θ, ph=φ, ch=χ, ps=ψ, ks=ξ, h=η, w=ω). Where a box has two forms, either one is right.</span></div></details>`;
+}
+function render(anim){
+  if(!SETS)build();
+  clearTimeout(autoT);
+  if(!cur||!cfg.on.includes(cur.S.id))makeTable();
+  if(!cur){host.innerHTML=picker()+`<div class="ed-card"><p class="ed-tip" style="margin:0">Pick at least one table above.</p></div>`;wire();return}
+  const S=cur.S,t=st[S.id];
+  host.innerHTML=picker()+`<div class="ed-sess"><span>This session: <b>${sess.n}</b> table${sess.n===1?"":"s"}</span><span><b>${sess.p}</b> perfect</span></div>
+   <div class="ed-card${anim?" enter":""}"><div class="ed-head"><div><h3>${esc3(S.name)}</h3><div class="ed-model">${S.sec==="end"?`${esc3(S.group)} · model <span class="gk">${MODEL(S.e[0])}</span> · just the endings`:`${esc3(S.group)} · ${cfg.endOnly?"just the endings":"every form"}`}</div></div><div class="ed-score">${t?`<b>${t.p}</b> perfect · ${Math.round(100*t.c/Math.max(1,t.n))}% right`:"first time"}</div></div>
+   <div class="ed-tw">${cur.html}</div>
+   <div class="ed-msg" id="ed-msg"></div>
+   <div class="ed-btns"><button class="ed-btn pri" id="ed-chk">Check</button><button class="ed-btn" id="ed-show">Show answers</button><button class="ed-btn" id="ed-next">Next table</button></div>
+   <p class="ed-tip">Enter moves to the next box; Enter on the last box checks. A perfect table moves on by itself; tables you miss come back more often.</p></div>`;
+  wire();
+  const first=host.querySelector(".ed-in");if(first&&!matchMedia("(pointer:coarse)").matches)first.focus({preventScroll:true});
+}
+function paint(){
+  host.querySelectorAll(".ed-in").forEach(el=>{const i=+el.dataset.i,ok=cur.res?cur.res[i]:null;
+    el.value=cur.vals[i];el.classList.toggle("ok",ok===true);el.classList.toggle("no",ok===false);
+    let a=el.parentElement.querySelector(".ed-ans");if(a)a.remove();
+    if(ok===false){a=document.createElement("span");a.className="ed-ans gk";a.innerHTML=(cur.vals[i]?`<s>${esc3(cur.vals[i])}</s>`:"")+esc3(cur.ans[i]);el.parentElement.appendChild(a)}})
+}
+function next(){makeTable();render(true);window.SFX&&SFX.page&&SFX.page()}
+function check(reveal){
+  if(!cur||cur.done)return;
+  const res=cur.ans.map((a,i)=>accepts(a).has(bare(cur.vals[i].replace(/^-/,""))));
+  const right=res.filter(Boolean).length,all=right===res.length;
+  if(cur.first){const t=st[cur.S.id]||{t:0,p:0,c:0,n:0};t.t++;t.c+=right;t.n+=res.length;if(all&&!reveal)t.p++;st[cur.S.id]=t;save();sess.n++;if(all&&!reveal)sess.p++;cur.first=false;
+    const se=host.querySelector(".ed-sess");if(se)se.innerHTML=`<span>This session: <b>${sess.n}</b> table${sess.n===1?"":"s"}</span><span><b>${sess.p}</b> perfect</span>`}
+  cur.res=res;paint();
+  const m=host.querySelector("#ed-msg"),b=host.querySelector("#ed-chk");
+  if(reveal){cur.done=true;m.className="ed-msg";m.textContent="Answers shown. Study them, then go on.";host.querySelectorAll(".ed-in").forEach(el=>el.disabled=true);b.textContent="Next table";b.onclick=next}
+  else if(all){cur.done=true;m.className="ed-msg ok";m.textContent="Perfect! Next table coming…";window.AnsFX&&AnsFX.good(true);window.SFX&&SFX.good&&SFX.good();b.textContent="Next table";b.onclick=next;autoT=setTimeout(()=>{if(cur&&cur.done&&!document.getElementById("r-drill").hidden)next()},1600)}
+  else{m.className="ed-msg no";m.textContent=`${right} of ${res.length} right. Fix the red boxes and check again.`;window.SFX&&SFX.bad&&SFX.bad();window.AnsFX&&AnsFX.bad();
+    const f=host.querySelector(".ed-in.no");if(f)f.focus({preventScroll:true})}
+}
+function convert(el,raw){const g=finalSigma(toGreek(raw));el.value=g;cur.vals[+el.dataset.i]=g;
+  if(cur.res&&cur.res[+el.dataset.i]===false){cur.res[+el.dataset.i]=null;el.classList.remove("no");const a=el.parentElement.querySelector(".ed-ans");if(a)a.remove()}}
+function wire(){
+  const d=host.querySelector(".ed-pick");if(d)d.addEventListener("toggle",()=>{pickerOpen=d.open});
+  host.querySelectorAll("[data-es]").forEach(b=>b.onclick=()=>{const id=b.dataset.es,i=cfg.on.indexOf(id);i<0?cfg.on.push(id):cfg.on.splice(i,1);save();pickerOpen=true;if(i<0)makeTable(id);render()});
+  host.querySelectorAll("[data-eg]").forEach(b=>b.onclick=()=>{const [k,g]=b.dataset.eg.split("|"),ids=SETS.filter(x=>x.sec===k&&x.group===g).map(x=>x.id);cfg.on=b.dataset.v==="1"?[...new Set([...cfg.on,...ids])]:cfg.on.filter(x=>!ids.includes(x));save();pickerOpen=true;render()});
+  const opt=(sel,key)=>{const el=host.querySelector(sel);if(el)el.onchange=()=>{cfg[key]=el.checked;save();if(cur)makeTable(cur.S.id);render()}};
+  opt("#ed-end","endOnly");opt("#ed-stem","stem");opt("#ed-inf","inf");
+  if(!cur)return;
+  const ins=[...host.querySelectorAll(".ed-in")];
+  ins.forEach((el,k)=>{
+    el.addEventListener("beforeinput",e=>{const atEnd=el.selectionStart===el.value.length&&el.selectionEnd===el.value.length;
+      if(e.inputType==="insertText"&&e.data&&/^[a-zA-Z]+$/.test(e.data)&&atEnd){e.preventDefault();el._raw=(el._raw??el.value)+e.data;convert(el,el._raw)}
+      else if(e.inputType==="deleteContentBackward"&&atEnd){e.preventDefault();el._raw=[...el.value].slice(0,-1).join("");convert(el,el._raw)}});
+    el.addEventListener("input",()=>{el._raw=el.value;convert(el,el.value)});
+    el.addEventListener("focus",()=>{el._raw=el.value});
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(cur.done){next();return}
+      const nx=ins.slice(k+1).find(x=>!x.classList.contains("ok"));if(nx)nx.focus();else host.querySelector("#ed-chk").click()}});
+  });
+  host.querySelector("#ed-chk").onclick=()=>cur.done?next():check(false);
+  host.querySelector("#ed-show").onclick=()=>check(true);
+  host.querySelector("#ed-next").onclick=next;
+}
+window.EndDrill={show:()=>render(false),get sets(){if(!SETS)build();return SETS},accepts,get cur(){return cur},next};
+if(!document.getElementById("r-drill").hidden)render(false);
+}
+})();
+
 /* ================= Reference search ================= */
-{
+(()=>{
 const inp=document.getElementById("rq"),box=document.getElementById("rq-res");
 if(inp){
 const norm=t=>t.normalize("NFD").replace(/[̀-ͯ͂̓̈́ͅ]/g,"").replace(/[’'ʼ᾽]/g,"").toLowerCase().replace(/ς/g,"σ");
@@ -3295,10 +3526,10 @@ inp.addEventListener("keydown",e=>{
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!document.getElementById("v-reference").hidden){e.preventDefault();inp.focus();inp.select()}});
 window.RefSearch={search,build};
 }
-}
+})();
 
 /* ================= Background music: full 8-bit Chopin & Liszt ================= */
-{
+(()=>{
 // note data (music.js) comes from the Mutopia Project's public-domain / CC scores, loaded only when music is on
 let ctx=null,out=null,on=load("bgm",false),tr=load("bgmtrack",0),timer=null,cur=null,loading=null,waves={};
 const hz=m=>440*Math.pow(2,(m-69)/12);
@@ -3354,7 +3585,7 @@ paint();
 if(on){const go=()=>{document.removeEventListener("pointerdown",go,true);document.removeEventListener("keydown",go,true);if(on)play()};document.addEventListener("pointerdown",go,true);document.addEventListener("keydown",go,true)}
 document.addEventListener("visibilitychange",()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
 window.BGM={get on(){return on},get piece(){const L=list();return L.length?L[tr%L.length].name:null},next,get cur(){return cur}};
-}
+})();
 
 /* ================= Pop-out paradigms: floating, draggable tables ================= */
 {
