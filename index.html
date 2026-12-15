@@ -738,7 +738,7 @@ body.dl-lock{overflow:hidden}
   .botnav button[aria-selected="true"]{color:var(--accent)}
   .botnav button[aria-selected="true"] svg{filter:drop-shadow(0 0 6px rgba(185,163,255,.45))}
   footer{display:none}
-  .labscope .dtop{top:var(--hh,52px)!important;margin:0 -16px 10px}
+  .labscope .dtop{top:var(--hh,52px)!important;margin:0 -14px 10px;padding:0 14px}
   .refscope .fjump,.refscope .cjump{top:var(--hh,52px)!important;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin:0 -14px;padding:8px 14px}
   .refscope .fjump a,.refscope .cjump a{flex:none}
   .refscope .side{position:static!important;max-height:none!important}
@@ -1127,6 +1127,24 @@ header.top h1{display:flex;align-items:center;gap:10px}
 .labscope .rv-senses span.hit{border-color:var(--good);background:var(--goodbg)}
 .labscope .rv-senses span.miss{border-color:var(--bad);border-style:dashed}
 .labscope .rv-self{margin-top:10px;text-align:center;color:var(--muted);font-size:.85rem}
+.labscope .st-since{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.labscope .st-days{color:var(--muted);font-size:.8rem}
+.labscope .st-stack{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:14px 0 10px;background:var(--panel2)}
+.labscope i.struggle{background:#f08a7a}.labscope i.shaky{background:#e6c46a}.labscope i.solid{background:#7fd19b}.labscope i.unseen{background:#4a4656}
+.labscope .st-legend{display:flex;flex-wrap:wrap;gap:6px}.labscope .st-f i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.labscope .st-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.labscope .st-top span{color:var(--muted);font-size:.8rem}
+.labscope .st-list{display:flex;flex-direction:column}
+.labscope .st-row{display:grid;grid-template-columns:minmax(90px,1.1fr) 2fr auto auto 60px;align-items:center;gap:10px;padding:9px 6px;background:none;border:0;border-top:1px solid var(--rule);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.labscope .st-row:hover{background:var(--panel2)}.labscope .st-h{font-size:1.05rem}.labscope .st-m{color:var(--muted);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.labscope .st-n{font-size:.8rem;white-space:nowrap}.labscope .st-n .y{color:var(--good);font-weight:600}.labscope .st-n .n{color:var(--bad);font-weight:600}
+.labscope .st-dots{display:flex;gap:2px}.labscope .st-dots i{width:6px;height:6px;border-radius:50%}.labscope .st-dots i.y{background:var(--good)}.labscope .st-dots i.n{background:var(--bad)}
+.labscope .st-bar{height:6px;border-radius:999px;background:var(--panel2);overflow:hidden;display:block}.labscope .st-bar i{display:block;height:100%;background:#f08a7a}.labscope .st-bar i.y{background:var(--good)}
+.labscope .st-les{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.labscope .st-l{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel2);color:var(--ink);cursor:pointer;font:inherit;text-align:left}
+.labscope .st-l[aria-pressed="true"]{border-color:var(--accent)}.labscope .st-l b{font-size:.75rem;color:var(--muted);font-weight:500}.labscope .st-l .st-acc{font-size:1.05rem;font-weight:600}.labscope .st-l small{font-size:.7rem;color:var(--muted)}.labscope .st-l em{color:#f08a7a;font-style:normal}
+.labscope .st-games{display:flex;flex-direction:column;gap:8px}.labscope .st-games div{display:grid;grid-template-columns:110px 1fr 44px 40px;align-items:center;gap:10px;font-size:.85rem}.labscope .st-games small{color:var(--muted);text-align:right}
+.labscope .st-ctl{display:flex;flex-direction:column;gap:14px}.labscope .st-reset{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}.labscope .st-reset span{display:block;color:var(--muted);font-size:.8rem}
+.labscope .st-dlg{max-width:440px}.labscope .st-dlg .rv-tog{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:.88rem;flex-wrap:wrap}.labscope .st-dlg .rv-tog small{color:var(--muted)}.st-danger{background:#c9564a!important;border-color:#c9564a!important;color:#fff!important}
+@media (max-width:560px){.labscope .st-row{grid-template-columns:1fr auto;grid-template-areas:"h n" "m d"}.labscope .st-h{grid-area:h}.labscope .st-n{grid-area:n}.labscope .st-m{grid-area:m}.labscope .st-dots{grid-area:d;justify-self:end}.labscope .st-row .st-bar{display:none}.labscope .st-games div{grid-template-columns:90px 1fr 40px}.labscope .st-games small{display:none}}
 .labscope .rv-tog{display:flex;align-items:center;gap:8px;font-size:.85rem;flex-wrap:wrap}
 .labscope .rv-tog input{accent-color:var(--accent);width:16px;height:16px}
 .labscope .rv-tog small{color:var(--muted)}
@@ -1270,6 +1288,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 15, 2026</time><span>New Stats tab (Dictionary): every game now quietly records which words you get right and miss, in one central place. See your struggling, shaky and solid words, how each lesson and game is going, and “Stats since” the day they started. Quiz, Type It, Match and Memory now show struggling words more often (switch off in Stats), and every game and Review have a new “Struggling” word source. Reset clears the stats and restarts the date, with options to also empty the Missed pile and Review progress.</span></li>
     <li><time>Dec 15, 2026</time><span>Review: level 3 (and the final check) no longer has to be spelling the Greek. Choose under Change: <b>Pick all that apply</b> (the new default: the Greek with 8 English meanings, tick every true one), <b>Type the meaning</b> in English (Normal = any one meaning, Hard = every meaning; spelling slips are forgiven, and you can count an answer that means the same thing in other words), or <b>Write the Greek</b> as before.</span></li>
     <li><time>Dec 15, 2026</time><span>Background music: a volume slider in Settings. It goes from silent up to four times the old level.</span></li>
     <li><time>Dec 15, 2026</time><span>Background music: added Liszt’s Liebestraum No. 3. New in Settings: switch between 8-bit and plain piano, pick any piece from the list to play it now, and tick “Repeat this piece” to keep one on a loop.</span></li>
@@ -1348,11 +1367,33 @@ deckCfg.les=new Set(deckCfg.les); deckCfg.pos=new Set(deckCfg.pos);
 function saveDeck(){store("deck",{src:deckCfg.src,les:[...deckCfg.les],pos:[...deckCfg.pos]})}
 function saveMissed(){store("missed",[...missed]);drawTabs(true)}
 function savePicks(){store("picks",[...picks])}
-function markMissed(v){missed.add(v.id);saveMissed()}
-function markRight(v){if(deckCfg.src==="missed"&&missed.has(v.id)){missed.delete(v.id);saveMissed()}}
+function markMissed(v){missed.add(v.id);saveMissed();wsHit(v,false)}
+function markRight(v){if(deckCfg.src==="missed"&&missed.has(v.id)){missed.delete(v.id);saveMissed()}wsHit(v,true)}
+
+/* ---------- word stats: every game feeds one central record ----------
+   Per word: r right, m missed, e struggle score (each answer moves it 35% of the way: a miss toward 1, a right toward 0,
+   so recent answers count most and a word you've since learned drifts back to easy), h last 10 results, t last seen,
+   g answers per game. "since" is when stats started; Reset clears them and starts the clock again. */
+let WS=load("wstats",null);
+if(!WS||!WS.w)WS={since:Date.now(),w:{},adapt:true};
+const wsKey=v=>v.les+":"+v.h,wsRec=v=>WS.w[wsKey(v)];
+const wsSave=()=>store("wstats",WS);
+function wsGame(){const d=document.getElementById("v-daily");return d&&!d.hidden?"daily":(typeof tab==="string"?tab:"other")}
+function wsHit(v,good,game){if(!v||!v.h)return;const k=wsKey(v),r=WS.w[k]||{r:0,m:0,e:.3,h:"",t:0,g:{}};
+  good?r.r++:r.m++;r.e=+(r.e*.65+(good?0:.35)).toFixed(4);r.h=(r.h+(good?"1":"0")).slice(-10);r.t=Date.now();
+  const gm=game||wsGame(),a=r.g[gm]||[0,0];good?a[0]++:a[1]++;r.g[gm]=a;WS.w[k]=r;wsSave()}
+// struggling: missed at least once and still mostly missing lately; shaky: in between; solid: right at least twice and rarely missed lately
+function wsLevel(v){const r=wsRec(v);if(!r||!(r.r+r.m))return "unseen";if(r.m&&r.e>=.4)return "struggle";if(r.e>=.2||r.r<2)return "shaky";return "solid"}
+const wsStruggling=v=>{const r=wsRec(v);return !!r&&r.m>0&&r.e>=.2};
+// how often a word comes up when games adapt: solid about ×1, never seen ×2, missed once about ×5, missed a lot up to ×9
+function wsWeight(v){if(!WS.adapt)return 1;const r=wsRec(v);return r&&r.r+r.m?.6+r.e*9:2}
+function wpick(D){if(!WS.adapt||D.length<2)return rnd(D);let t=0;const w=D.map(v=>t+=wsWeight(v)),x=Math.random()*t;return D[w.findIndex(c=>c>=x)]}
+// weighted shuffle: heavier words tend to come first
+function wshuffle(D){if(!WS.adapt)return shuffle(D);return D.map(v=>[Math.pow(Math.random(),1/wsWeight(v)),v]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
 function deck(){
   let D;
   if(deckCfg.src==="missed") D=V.filter(v=>missed.has(v.id));
+  else if(deckCfg.src==="struggle") D=V.filter(wsStruggling);
   else if(deckCfg.src==="picks") D=V.filter(v=>picks.has(v.id));
   else if(deckCfg.src==="preps") D=V.filter(v=>v.pos==="prep");
   else D=V.filter(v=>deckCfg.les.has(v.les));
@@ -1360,13 +1401,13 @@ function deck(){
   return D;
 }
 function drawDeck(){
-  const src=[["lessons","By lesson"],["picks",`My set (${picks.size})`],["missed",`Missed pile (${missed.size})`],["preps","Prepositions only"]];
+  const src=[["lessons","By lesson"],["picks",`My set (${picks.size})`],["missed",`Missed pile (${missed.size})`],["struggle",`Struggling (${V.filter(wsStruggling).length})`],["preps","Prepositions only"]];
   $("#deckgrid").innerHTML=`
    <div class="chiprow"><span class="lbl">SOURCE</span>${src.map(([k,l])=>`<button class="chip" data-src="${k}" aria-pressed="${deckCfg.src===k}">${l}</button>`).join("")}</div>
    <div class="chiprow" style="${deckCfg.src==="lessons"?"":"opacity:.45"}"><span class="lbl">LESSONS</span>${LESSONS.map(l=>`<button class="chip" data-les="${l}" aria-pressed="${deckCfg.les.has(l)}">${l}</button>`).join("")}
      <button class="btn small" data-lesall="1">All</button><button class="btn small" data-lesall="0">None</button></div>
    <div class="chiprow" style="${deckCfg.src==="preps"?"opacity:.45":""}"><span class="lbl">KINDS</span>${Object.entries(POS).map(([k,l])=>`<button class="chip" data-pos="${k}" aria-pressed="${deckCfg.pos.has(k)}">${l}</button>`).join("")}</div>
-   <div class="note">${deckCfg.src==="picks"?"Add words in the Build a Set tab, then every game here uses only those words.":deckCfg.src==="missed"?"Words land here whenever you miss them. Get one right while practicing this pile and it leaves the pile.":"Pick any mix of lessons and kinds of words."}</div>`;
+   <div class="note">${deckCfg.src==="picks"?"Add words in the Build a Set tab, then every game here uses only those words.":deckCfg.src==="missed"?"Words land here whenever you miss them. Get one right while practicing this pile and it leaves the pile.":deckCfg.src==="struggle"?"Words your stats say you’re struggling with, from every game. Get them right a few times and they leave on their own. See the Stats tab.":"Pick any mix of lessons and kinds of words."}</div>`;
   $("#deckgrid").querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{deckCfg.src=b.dataset.src;deckChanged()});
   $("#deckgrid").querySelectorAll("[data-les]").forEach(b=>b.onclick=()=>{const l=+b.dataset.les;deckCfg.les.has(l)?deckCfg.les.delete(l):deckCfg.les.add(l);deckCfg.src="lessons";deckChanged()});
   $("#deckgrid").querySelectorAll("[data-lesall]").forEach(b=>b.onclick=()=>{deckCfg.les=new Set(b.dataset.lesall==="1"?LESSONS:[]);deckCfg.src="lessons";deckChanged()});
@@ -1376,14 +1417,14 @@ function drawDeck(){
   $("#decksum").textContent=` · ${what} · ${n} word${n===1?"":"s"}`;
 }
 function deckChanged(){saveDeck();drawDeck();resetModes();render()}
-function emptyMsg(){return `<div class="card empty">No words in this deck. ${deckCfg.src==="missed"?"Your missed pile is empty. Nice work.":deckCfg.src==="picks"?"Add some words in the Build a Set tab first.":"Open DECK above and choose at least one lesson and kind of word."}</div>`}
+function emptyMsg(){return `<div class="card empty">No words in this deck. ${deckCfg.src==="missed"?"Your missed pile is empty. Nice work.":deckCfg.src==="struggle"?"Nothing is giving you trouble right now. Nice work.":deckCfg.src==="picks"?"Add some words in the Build a Set tab first.":"Open DECK above and choose at least one lesson and kind of word."}</div>`}
 
 /* ---------- score ---------- */
 let sc={ok:0,all:0,str:0};
 function tally(g){sc.all++;if(g){sc.ok++;sc.str++}else sc.str=0;$("#sc-ok").textContent=sc.ok;$("#sc-all").textContent=sc.all;$("#sc-str").textContent=sc.str}
 
 /* ---------- tabs ---------- */
-const TABS=[["search","Search"],["review","Review"],["flash","Flashcards"],["quiz","Quiz"],["type","Type It"],["match","Match"],["memory","Memory"],["preps","Prepositions"],["decl","Declensions"],["list","Build a Set"],["missed","Missed"],["keys","Keyboard"]];
+const TABS=[["search","Search"],["review","Review"],["flash","Flashcards"],["quiz","Quiz"],["type","Type It"],["match","Match"],["memory","Memory"],["preps","Prepositions"],["decl","Declensions"],["list","Build a Set"],["missed","Missed"],["stats","Stats"],["keys","Keyboard"]];
 const DECK_TABS=new Set(["flash","quiz","type","match","memory"]);
 let tab=load("tab","search");if(!TABS.some(t=>t[0]===tab))tab="search";
 function drawTabs(badgeOnly){
@@ -1392,7 +1433,7 @@ function drawTabs(badgeOnly){
   if(!badgeOnly) drawDeck();
 }
 let timers=[];function stopTimers(){timers.forEach(clearInterval);timers=[]}
-function render(){stopTimers();document.onkeydown=null;$("#deck").style.display=DECK_TABS.has(tab)?"":"none";const pn=tab==="search"||tab==="keys";$("#view").hidden=pn;$("#p-search").hidden=tab!=="search";$("#p-keys").hidden=tab!=="keys";drawDeck();if(pn){if(tab==="keys"&&window.focusKeys)focusKeys();return}({review:reviewTab,flash,quiz,type:typeIt,match,memory,preps,decl,list,missed:missedTab})[tab]()}
+function render(){stopTimers();document.onkeydown=null;$("#deck").style.display=DECK_TABS.has(tab)?"":"none";const pn=tab==="search"||tab==="keys";$("#view").hidden=pn;$("#p-search").hidden=tab!=="search";$("#p-keys").hidden=tab!=="keys";drawDeck();if(pn){if(tab==="keys"&&window.focusKeys)focusKeys();return}({review:reviewTab,flash,quiz,type:typeIt,match,memory,preps,decl,list,missed:missedTab,stats:statsTab})[tab]()}
 function resetModes(){fl.deck=[];qz.cur=null;ty.cur=null;mt.pairs=[];mm.cards=[]}
 
 /* ---------- detail modal ---------- */
@@ -1547,7 +1588,7 @@ function flashDone(){
 let qz={cur:null,dir:"g2e",done:false,opts:[]};
 function newQuiz(){
   const D=deck();if(!D.length){qz.cur=null;return}
-  const v=rnd(D);const dir=qz.dir==="mix"?rnd(["g2e","e2g"]):qz.dir;
+  const v=wpick(D);const dir=qz.dir==="mix"?rnd(["g2e","e2g"]):qz.dir;
   let pool=V.filter(x=>x.id!==v.id&&x.pos===v.pos);if(pool.length<3)pool=V.filter(x=>x.id!==v.id);
   const seen=new Set([short(v.m),v.h]);const ds=[];
   for(const x of shuffle(pool)){const key=dir==="g2e"?short(x.m):x.h;if(seen.has(key))continue;seen.add(key);ds.push(x);if(ds.length===3)break}
@@ -1593,7 +1634,7 @@ function wireKbd(ti,pv){const upd=()=>{pv.textContent=finalSigma(toGreek(ti.valu
 let ty={cur:null};
 function typeIt(){
   const D=deck();if(!D.length){$("#view").innerHTML=emptyMsg();return}
-  if(!ty.cur)ty.cur=rnd(D);const v=ty.cur;
+  if(!ty.cur)ty.cur=wpick(D);const v=ty.cur;
   const hintFor=v.pos==="verb"?"the 1st principal part":v.pos==="noun"?"the nominative singular":v.pos==="adj"?"the masculine nominative singular":"the dictionary form";
   $("#view").innerHTML=`<div class="bar"><div class="note">Write the Greek for the meaning: ${hintFor}. Accents are ignored.</div></div>
    <div class="card"><p class="prompt"><span class="tag">LESSON ${v.les} · ${POS[v.pos].replace(/s$/,"").toUpperCase()}</span><br>${esc(splitCf(v.m).main)}</p>
@@ -1697,13 +1738,14 @@ function rvWords(){
   if(rvScope.src==="core")return V.filter(v=>CORESET.has(v.id));
   if(rvScope.src==="hard"){const S=new Set(RVH.ids);return V.filter(v=>S.has(v.id))}
   if(rvScope.src==="missed")return V.filter(v=>missed.has(v.id));
+  if(rvScope.src==="struggle")return V.filter(wsStruggling);
   if(rvScope.src==="picks")return V.filter(v=>picks.has(v.id));
   if(rvScope.src==="shaky")return V.filter(v=>{const r=rvRec(v);return r&&r.m>0&&!rvMastered(r)});
   const L=new Set(rvScope.les),P=new Set(rvScope.pos);return V.filter(v=>L.has(v.les)&&P.has(v.pos));
 }
 const rvScopeKey=()=>rvScope.src==="lessons"?"L"+[...rvScope.les].sort((a,b)=>a-b).join(",")+"|"+[...rvScope.pos].sort().join(","):rvScope.src;
 function rvScopeName(){
-  if(rvScope.src==="missed")return "Missed pile";if(rvScope.src==="picks")return "My set";if(rvScope.src==="shaky")return "Shaky words";if(rvScope.src==="core")return "Quick review · core words of every lesson";if(rvScope.src==="hard")return "Hard words · from your runs";
+  if(rvScope.src==="missed")return "Missed pile";if(rvScope.src==="picks")return "My set";if(rvScope.src==="shaky")return "Shaky words";if(rvScope.src==="struggle")return "Struggling · from your stats";if(rvScope.src==="core")return "Quick review · core words of every lesson";if(rvScope.src==="hard")return "Hard words · from your runs";
   const L=[...rvScope.les].sort((a,b)=>a-b);let ls;
   if(L.length===LESSONS.length)ls="All lessons";else if(!L.length)ls="No lessons";
   else{const runs=[];L.forEach(l=>{const r=runs[runs.length-1];if(r&&LESSONS.indexOf(l)===LESSONS.indexOf(r[1])+1)r[1]=l;else runs.push([l,l])});ls="Lesson"+(L.length>1?"s ":" ")+runs.map(([a,b])=>a===b?a:a+"–"+b).join(", ")}
@@ -1785,7 +1827,7 @@ function rvSpark(){
   return `<svg class="rv-spark" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-label="Drill set size over time"><path d="${path}L${W} ${Hh}L0 ${Hh}Z" fill="rgba(185,163,255,.14)"/><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
 }
 function rvSetup(){
-  const srcs=[["lessons","Lessons & kinds"],["core",`Quick review (${CORESET.size})`],["hard",`Hard words (${RVH.ids.filter(id=>RVH.left[id]>0).length})`],["shaky","Shaky words"],["missed",`Missed pile (${missed.size})`],["picks",`My set (${picks.size})`]];
+  const srcs=[["lessons","Lessons & kinds"],["core",`Quick review (${CORESET.size})`],["hard",`Hard words (${RVH.ids.filter(id=>RVH.left[id]>0).length})`],["shaky","Shaky words"],["struggle",`Struggling (${V.filter(wsStruggling).length})`],["missed",`Missed pile (${missed.size})`],["picks",`My set (${picks.size})`]];
   const n=rvWords().length,ls=rvScope.src==="lessons";
   return `<details class="rv-setup"${rv.setupOpen?" open":""}><summary><span class="rv-scope"><b>Drilling:</b> ${esc(rvScopeName())} <small>${n} word${n===1?"":"s"}</small></span><span class="rv-chg">Change</span></summary>
    <div class="rv-opts">
@@ -1867,7 +1909,7 @@ function reviewTab(){
   if(rv.runDone){rvRunDone();return}
   if(rv.summary){rvSummary();return}
   if(rv.final&&rv.final.shown){rv.final=null}
-  if(!rvWords().length){$("#view").innerHTML=rvHead()+`<div class="card empty">No words in this set yet. ${rvScope.src==="hard"?"Hard words come from your runs: start a run in Lessons &amp; kinds or Quick review, drill, then tap Finish run.":rvScope.src==="missed"?"Your missed pile is empty.":rvScope.src==="picks"?"Add words in the Build a Set tab first.":rvScope.src==="shaky"?"No shaky words right now. Nice.":"Pick at least one lesson and one kind of word above."}</div>`;rv.setupOpen=true;rvWire();rvWireSetup();return}
+  if(!rvWords().length){$("#view").innerHTML=rvHead()+`<div class="card empty">No words in this set yet. ${rvScope.src==="hard"?"Hard words come from your runs: start a run in Lessons &amp; kinds or Quick review, drill, then tap Finish run.":rvScope.src==="missed"?"Your missed pile is empty.":rvScope.src==="picks"?"Add words in the Build a Set tab first.":rvScope.src==="shaky"?"No shaky words right now. Nice.":rvScope.src==="struggle"?"Nothing is giving you trouble in any game right now. Nice.":"Pick at least one lesson and one kind of word above."}</div>`;rv.setupOpen=true;rvWire();rvWireSetup();return}
   if(rv.final&&!rv.final.q.length&&!rv.final.shown){rvFinalDone();return}
   if(!rv.cur||rv.done||!V.includes(rv.cur))rvNext();
   if(rv.sess.start===null)rv.sess.start=rvCounts().drill;
@@ -2013,7 +2055,7 @@ function rvSummary(){
 let mt={pairs:[],tiles:[],sel:null,done:new Set(),start:0,pen:0,finished:false};
 function newMatch(){
   const D=deck();const seenH=new Set(),seenM=new Set(),pairs=[];
-  for(const v of shuffle(D)){const s=short(v.m);if(seenH.has(v.h)||seenM.has(s))continue;seenH.add(v.h);seenM.add(s);pairs.push(v);if(pairs.length===6)break}
+  for(const v of wshuffle(D)){const s=short(v.m);if(seenH.has(v.h)||seenM.has(s))continue;seenH.add(v.h);seenM.add(s);pairs.push(v);if(pairs.length===6)break}
   mt.pairs=pairs;mt.tiles=shuffle(pairs.flatMap(v=>[{id:v.id,side:"g",t:v.h},{id:v.id,side:"e",t:full(v.m)}]));
   mt.sel=null;mt.done=new Set();mt.start=0;mt.pen=0;mt.finished=false;
 }
@@ -2035,10 +2077,10 @@ function match(){
     if(!mt.start)mt.start=Date.now();
     if(mt.sel===null||mt.tiles[mt.sel].side===t.side){mt.sel=i;match();return}
     const s=mt.tiles[mt.sel];
-    if(s.id===t.id){mt.done.add(t.id);mt.sel=null;tally(true);
+    if(s.id===t.id){mt.done.add(t.id);mt.sel=null;tally(true);if(!mt.wrongIds||!mt.wrongIds.has(t.id))wsHit(V[t.id],true);
       if(mt.done.size===mt.pairs.length){mt.finished=true;const tm=el();const b0=matchBest();mt.newBest=!b0||tm<b0;if(mt.newBest)store("matchbest",tm)}
       match()}
-    else{mt.pen+=1;tally(false);const v=V[s.side==="g"?s.id:t.id];markMissed(v);b.classList.add("wrong");document.querySelector(`.tile[data-i="${mt.sel}"]`).classList.add("wrong");
+    else{mt.pen+=1;tally(false);const v=V[s.side==="g"?s.id:t.id];markMissed(v);(mt.wrongIds=mt.wrongIds||new Set()).add(v.id);b.classList.add("wrong");document.querySelector(`.tile[data-i="${mt.sel}"]`).classList.add("wrong");
       setTimeout(()=>{mt.sel=null;match()},400)}
   });
 }
@@ -2047,7 +2089,7 @@ function match(){
 let mm={cards:[],up:[],done:new Set(),moves:0,lock:false};
 function newMemory(){
   const D=deck();const seen=new Set(),pairs=[];
-  for(const v of shuffle(D)){if(seen.has(v.h)||seen.has(short(v.m)))continue;seen.add(v.h);seen.add(short(v.m));pairs.push(v);if(pairs.length===8)break}
+  for(const v of wshuffle(D)){if(seen.has(v.h)||seen.has(short(v.m)))continue;seen.add(v.h);seen.add(short(v.m));pairs.push(v);if(pairs.length===8)break}
   mm.cards=shuffle(pairs.flatMap(v=>[{id:v.id,side:"g",t:v.h},{id:v.id,side:"e",t:full(v.m)}]));mm.up=[];mm.done=new Set();mm.moves=0;mm.lock=false;
 }
 function memory(){
@@ -2101,7 +2143,7 @@ function preps(){
   document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{pr.mode=b.dataset.m;pr.cur=null;pr.opts=null;preps()});
   $("#pdeck").onclick=()=>{deckCfg.src="preps";saveDeck();resetModes();tab="flash";drawTabs();render()};
   const nx=$("#nx");if(nx)nx.onclick=()=>{pr.cur=null;pr.opts=null;preps()};
-  const fin=(good)=>{tally(good);if(!good)markMissed(pr.cur.v);$("#fb").className="fb "+(good?"ok":"no");$("#fb").innerHTML=`${esc(pr.cur.v.h)}: ${pr.cur.v.cases.map(([c,m])=>`<b>+${c}</b> ${esc(m)}`).join(" · ")}`;nx.textContent="Next";nx.className="btn primary"};
+  const fin=(good)=>{tally(good);good?wsHit(pr.cur.v,true):markMissed(pr.cur.v);$("#fb").className="fb "+(good?"ok":"no");$("#fb").innerHTML=`${esc(pr.cur.v.h)}: ${pr.cur.v.cases.map(([c,m])=>`<b>+${c}</b> ${esc(m)}`).join(" · ")}`;nx.textContent="Next";nx.className="btn primary"};
   document.querySelectorAll(".opt[data-i]").forEach(b=>b.onclick=()=>{if(pr.done)return;pr.done=true;const o=pr.opts[+b.dataset.i],good=o===pr.cur;
     document.querySelectorAll(".opt").forEach(x=>{const y=pr.opts[+x.dataset.i];if(y===pr.cur)x.classList.add("ok");else if(y===o)x.classList.add("no")});fin(good)});
   document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{if(pr.done)return;pr.done=true;
@@ -2146,7 +2188,7 @@ function decl(){
         const need=v.dt!=="N"?3:2;if(Object.keys(dc.pick).length<need){$("#fb").className="fb no";$("#fb").textContent="Choose an option in every row.";return}
         const same=fs.filter(y=>bare(y.f)===bare(x.f));
         const good=same.some(y=>y.c===dc.pick.case&&y.n===dc.pick.number&&(v.dt==="N"||y.g===dc.pick.gender));
-        tally(good);if(!good)markMissed(v);dc.done=true;
+        tally(good);good?wsHit(v,true):markMissed(v);dc.done=true;
         const lab=y=>`${CASEN[y.c].toLowerCase()} ${y.n==="s"?"sg.":"pl."}${y.g?" "+{m:"masc.",f:"fem.",n:"neut."}[y.g]:""}`;
         $("#fb").className="fb "+(good?"ok":"no");$("#fb").innerHTML=(good?"Correct. ":"Not quite. ")+`<span class="gk">${x.f}</span> can be: ${[...new Set(same.map(lab))].join("; ")}`;
         $("#chk").textContent="Next"};
@@ -2157,7 +2199,7 @@ function decl(){
         <div class="center"><button class="btn primary" id="chk">Check</button><button class="btn" id="nx">Skip</button><button class="btn" id="tbl">Show table</button></div><div class="fb" id="fb"></div></div>`;
       const ti=$("#ti");wireKbd(ti,$("#pv"));
       const check=()=>{if(dc.done){dc.cur=null;decl();return}const a=bare(toGreek(ti.value));if(!a)return;
-        const ok=x.f.split(/,\s*| or /).map(bare);const good=ok.includes(a)||bare(x.f)===a;tally(good);if(!good)markMissed(v);dc.done=true;
+        const ok=x.f.split(/,\s*| or /).map(bare);const good=ok.includes(a)||bare(x.f)===a;tally(good);good?wsHit(v,true):markMissed(v);dc.done=true;
         $("#fb").className="fb "+(good?"ok":"no");$("#fb").innerHTML=`${good?"Yes":"It’s"}: <span class="gk" style="font-size:1.2rem">${x.f}</span>`;$("#chk").textContent="Next"};
       $("#chk").onclick=check;ti.onkeydown=e=>{if(e.key==="Enter")check()};
     }
@@ -2200,6 +2242,57 @@ function list(){
 }
 
 /* ---------- Missed tab ---------- */
+/* ---------- Stats: one central picture of which words are hard and which are easy ---------- */
+const GAME_NAME={review:"Review",flash:"Flashcards",quiz:"Quiz",type:"Type It",match:"Match",memory:"Memory",preps:"Prepositions",decl:"Declensions",daily:"Daily",other:"Other"};
+let stv={show:"struggle",les:0};
+const fmtDay=t=>new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+function statsTab(){
+  const seen=V.filter(v=>{const r=wsRec(v);return r&&r.r+r.m}),lv={struggle:0,shaky:0,solid:0,unseen:0};V.forEach(v=>lv[wsLevel(v)]++);
+  let R0=0,M0=0;const G={};seen.forEach(v=>{const r=wsRec(v);R0+=r.r;M0+=r.m;for(const[g,[a,b]]of Object.entries(r.g||{})){G[g]=G[g]||[0,0];G[g][0]+=a;G[g][1]+=b}});
+  const N=R0+M0,pc=x=>Math.round(x*100)+"%",days=Math.max(1,Math.round((Date.now()-WS.since)/864e5));
+  const pool=V.filter(v=>!stv.les||v.les===stv.les);
+  const sortS=(a,b)=>wsRec(b).e-wsRec(a).e||wsRec(b).m-wsRec(a).m;
+  const list=stv.show==="struggle"?pool.filter(v=>wsLevel(v)==="struggle").sort(sortS):stv.show==="shaky"?pool.filter(v=>wsLevel(v)==="shaky").sort(sortS)
+    :stv.show==="solid"?pool.filter(v=>wsLevel(v)==="solid").sort((a,b)=>wsRec(a).e-wsRec(b).e||wsRec(b).r-wsRec(a).r):pool.filter(v=>wsLevel(v)==="unseen");
+  const dots=h=>`<span class="st-dots" aria-label="last answers, oldest first">${[...(h||"")].map(c=>`<i class="${c==="1"?"y":"n"}"></i>`).join("")}</span>`;
+  const row=v=>{const r=wsRec(v);return `<button class="st-row" data-rvd="${v.id}"><span class="gk st-h">${esc(v.h)}</span><span class="st-m">${esc(short(v.m))}</span>
+    ${r&&r.r+r.m?`<span class="st-n"><b class="y">✓${r.r}</b> <b class="n">✗${r.m}</b></span>${dots(r.h)}<span class="st-bar"><i style="width:${Math.round(r.e*100)}%"></i></span>`:`<span class="st-n">Lesson ${v.les}</span>`}</button>`};
+  const byL=LESSONS.map(l=>{const W=V.filter(v=>v.les===l);let a=0,b=0,st=0;W.forEach(v=>{const r=wsRec(v);if(r){a+=r.r;b+=r.m}if(wsLevel(v)==="struggle")st++});return {l,a,b,st,n:W.length,seen:W.filter(v=>wsLevel(v)!=="unseen").length}});
+  const lab={struggle:"Struggling",shaky:"Shaky",solid:"Solid",unseen:"Not seen yet"};
+  $("#view").innerHTML=`<div class="card st-head"><div class="st-since"><span class="tag">STATS SINCE ${esc(fmtDay(WS.since).toUpperCase())}</span><span class="st-days">${days} day${days===1?"":"s"}</span></div>
+    <div class="rv-sumgrid"><div><b>${N}</b><span>answers</span></div><div><b>${N?pc(R0/N):"–"}</b><span>right</span></div><div><b>${seen.length}/${V.length}</b><span>words seen</span></div></div>
+    <div class="st-stack" aria-hidden="true">${Object.keys(lv).map(k=>lv[k]?`<i class="${k}" style="flex:${lv[k]}"></i>`:"").join("")}</div>
+    <div class="st-legend">${Object.keys(lv).map(k=>`<button class="chip st-f" data-sf="${k}" aria-pressed="${stv.show===k}"><i class="${k}"></i>${lab[k]} ${lv[k]}</button>`).join("")}</div>
+    <p class="note">Every game feeds this: Review, Flashcards, Quiz, Type It, Match, Memory, Prepositions, Declensions and Daily. Recent answers count most, so a word you used to miss but now get right moves back to easy.</p></div>
+   <div class="card"><div class="st-top"><b>${lab[stv.show]}${stv.les?` · Lesson ${stv.les} <button class="btn small" id="st-alll">✕ All lessons</button>`:""}</b><span>${list.length} word${list.length===1?"":"s"}${stv.show==="struggle"||stv.show==="shaky"?" · hardest first":stv.show==="solid"?" · easiest first":""}</span></div>
+    ${list.length?`<div class="st-list">${list.slice(0,stv.all?999:25).map(row).join("")}</div>${list.length>25&&!stv.all?`<div class="center"><button class="btn small" id="st-more">Show all ${list.length}</button></div>`:""}`:`<p class="note" style="text-align:center">${stv.show==="struggle"?"Nothing is giving you trouble"+(stv.les?" in this lesson":"")+". Nice.":"None here yet."}</p>`}
+    ${lv.struggle?`<div class="center"><button class="btn primary" id="st-rv">Drill struggling words in Review · ${V.filter(wsStruggling).length}</button><button class="btn" id="st-deck">Use them in the games</button></div>`:""}</div>
+   <div class="card"><div class="st-top"><b>By lesson</b><span>tap one to filter the list</span></div><div class="st-les">${byL.map(x=>`<button class="st-l" data-sl="${x.l}" aria-pressed="${stv.les===x.l}"><b>${x.l}</b><span class="st-acc">${x.a+x.b?pc(x.a/(x.a+x.b)):"–"}</span><small>${x.st?`<em>${x.st} struggling</em>`:`${x.seen}/${x.n} seen`}</small></button>`).join("")}</div></div>
+   <div class="card"><div class="st-top"><b>By game</b></div>${Object.keys(G).length?`<div class="st-games">${Object.entries(G).sort((a,b)=>b[1][0]+b[1][1]-a[1][0]-a[1][1]).map(([g,[a,b]])=>`<div><span>${GAME_NAME[g]||g}</span><span class="st-bar"><i class="y" style="width:${Math.round(a/(a+b)*100)}%"></i></span><b>${pc(a/(a+b))}</b><small>${a+b}</small></div>`).join("")}</div>`:`<p class="note">Play anything and it shows up here.</p>`}</div>
+   <div class="card st-ctl"><label class="rv-tog"><input type="checkbox" id="st-adapt" ${WS.adapt?"checked":""}> Let my stats steer the games <small>(Quiz, Type It, Match and Memory show struggling words more often)</small></label>
+    <div class="st-reset"><div><b>Reset stats</b><span>Clears every word’s record, so nothing steers the games, and “Stats since” starts again today.</span></div><button class="btn" id="st-reset">Reset…</button></div></div>`;
+  rvWire();
+  document.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{stv.show=b.dataset.sf;stv.all=false;statsTab()});
+  document.querySelectorAll("[data-sl]").forEach(b=>b.onclick=()=>{const l=+b.dataset.sl;stv.les=stv.les===l?0:l;stv.all=false;statsTab()});
+  const al=$("#st-alll");if(al)al.onclick=()=>{stv.les=0;statsTab()};
+  const mo=$("#st-more");if(mo)mo.onclick=()=>{stv.all=true;statsTab()};
+  const r1=$("#st-rv");if(r1)r1.onclick=()=>{rvScope.src="struggle";rvScopeSave();rv.cur=null;rv.final=null;rv.recent=[];tab="review";store("tab",tab);drawTabs();render()};
+  const d1=$("#st-deck");if(d1)d1.onclick=()=>{deckCfg.src="struggle";saveDeck();resetModes();tab="quiz";store("tab",tab);drawTabs();render()};
+  $("#st-adapt").onchange=e=>{WS.adapt=e.target.checked;wsSave()};
+  $("#st-reset").onclick=()=>{
+    $("#modal").innerHTML=`<div class="modal" id="st-mb"><div class="box st-dlg" role="dialog" aria-modal="true" aria-label="Reset stats"><h3>Reset stats?</h3>
+      <p class="note">This clears what every game has recorded about every word (${N} answers since ${esc(fmtDay(WS.since))}). Games stop favoring words until new stats build up. It can’t be undone.</p>
+      <label class="rv-tog"><input type="checkbox" id="st-x-missed"> Also empty the Missed pile (${missed.size})</label>
+      <label class="rv-tog"><input type="checkbox" id="st-x-rv"> Also reset Review progress <small>(mastered words, check-ins, runs and Hard words)</small></label>
+      <div class="center"><button class="btn" id="st-no">Cancel</button><button class="btn primary st-danger" id="st-yes">Reset</button></div></div></div>`;
+    const close=()=>{$("#modal").innerHTML=""};$("#st-no").onclick=close;$("#st-mb").onclick=e=>{if(e.target.id==="st-mb")close()};
+    $("#st-yes").onclick=()=>{
+      WS={since:Date.now(),w:{},adapt:WS.adapt};wsSave();
+      if($("#st-x-missed").checked){missed.clear();saveMissed()}
+      if($("#st-x-rv").checked){RV={w:{},q:0,hist:[],rounds:0,ok:0,all:0,best:0};rvSave();RVH={ids:[],left:{},miss:{},made:0,from:"",runs:[]};hardSave();RUN=null;runSave();rv.cur=null;rv.final=null;rv.recent=[]}
+      close();statsTab();window.UIFX&&UIFX.toast&&UIFX.toast("Stats reset. Counting from today.")};
+  };
+}
 function missedTab(){
   const M=V.filter(v=>missed.has(v.id));
   $("#view").innerHTML=`<div class="bar"><div class="note">Every word you miss anywhere in the lab lands here. Study the pile, and each word you get right drops out.</div>
@@ -3061,7 +3154,7 @@ function grade(q,ok){
   const firstTry=!L.retried.has(q);
   if(ok){S.good();window.AnsFX&&AnsFX.good();L.combo++;L.best=Math.max(L.best,L.combo);if(firstTry)L.first++;if(L.combo>0&&L.combo%5===0)setTimeout(()=>S.streak(),130)}
   else{S.bad();window.AnsFX&&AnsFX.bad();L.combo=0;if(firstTry){L.retried.add(q);const c=Object.assign({},q);L.retried.add(c);L.qs.push(c);L.tot++}}
-  if(q.v){D.str[q.v.id]=ok?Math.min(5,(D.str[q.v.id]||0)+1):0;if(!ok)markMissed(q.v)}
+  if(q.v){D.str[q.v.id]=ok?Math.min(5,(D.str[q.v.id]||0)+1):0;ok?wsHit(q.v,true):markMissed(q.v)}
 }
 function renderMatch(q){
   const ws=q.ws,L1=shuffle(ws.map(v=>v.id)),R1=shuffle(ws.map(v=>v.id));let selL=null,selR=null,done=new Set(),miss=0;
@@ -3071,7 +3164,7 @@ function renderMatch(q){
     ov().querySelectorAll(".mt").forEach(b=>b.onclick=()=>{
       const id=+b.dataset.id;if(b.dataset.s==="L")selL=id;else selR=id;S.select();
       if(selL!==null&&selR!==null){
-        if(selL===selR){done.add(selL);S.good();window.AnsFX&&AnsFX.good();L.combo++;D.str[selL]=Math.min(5,(D.str[selL]||0)+1);selL=selR=null;draw();
+        if(selL===selR){done.add(selL);wsHit(V[selL],true);S.good();window.AnsFX&&AnsFX.good();L.combo++;D.str[selL]=Math.min(5,(D.str[selL]||0)+1);selL=selR=null;draw();
           ov().querySelectorAll(`.mt[data-id="${[...done].pop()}"]`).forEach(x=>FX.anim(x,"pairpop"));
           if(done.size===ws.length){if(!miss)L.first++;setTimeout(()=>{L.i++;next()},550)}return}
         miss++;S.bad();window.AnsFX&&AnsFX.bad();L.combo=0;markMissed(V[selL]);const a=ov().querySelector(`.mt[data-s="L"][data-id="${selL}"]`),c=ov().querySelector(`.mt[data-s="R"][data-id="${selR}"]`);[a,c].forEach(x=>x&&x.classList.add("bad"));selL=selR=null;setTimeout(draw,420);return}
@@ -3105,7 +3198,7 @@ function spQ(){
     const i=+b.dataset.i,ok=q.kind==="tf"?((i===1)===q.ok):q.options[i].ok;
     ov().querySelectorAll(".q-opt").forEach(x=>{x.disabled=true;expandOpt(q,x,1);const j=+x.dataset.i;if(q.kind==="tf"?((j===1)===q.ok):q.options[j].ok)x.classList.add("right")});
     if(!ok)b.classList.add("wrong");
-    if(ok){SP.score++;S.good();window.AnsFX&&AnsFX.good();L.combo++}else{SP.wrong++;S.bad();window.AnsFX&&AnsFX.bad();L.combo=0;markMissed(v);if(!SP.missed.some(x=>x.id===v.id))SP.missed.push(v)}
+    if(ok){SP.score++;wsHit(v,true);S.good();window.AnsFX&&AnsFX.good();L.combo++}else{SP.wrong++;S.bad();window.AnsFX&&AnsFX.bad();L.combo=0;markMissed(v);if(!SP.missed.some(x=>x.id===v.id))SP.missed.push(v)}
     D.str[v.id]=ok?Math.min(5,(D.str[v.id]||0)+1):0;
     const reveal=!ok||(q.kind==="tf"&&!q.ok);
     if(reveal){SP.paused=true;const r=document.createElement("div");r.className="sp-reveal "+(ok?"ok":"no");r.innerHTML=`${ok?"Right, it’s false.":"Answer:"} ${q.answer}${studyRef(v)}<div class="sp-paused">Timer paused</div>`;ov().querySelector(".dl-body").appendChild(r);
