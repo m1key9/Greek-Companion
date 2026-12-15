@@ -1205,7 +1205,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
  </div>
  <div class="gkbd" id="kbd"></div>
  <p class="khelp">Need a paradigm while you type? Press <b>Tables</b> (or the <span aria-hidden="true">⧉</span> button on any Reference table) to float it here. Drag it by its top bar, resize it from the corner.</p>
- <p class="khelp">Physical keyboard: Latin letters turn into Greek. <code>h</code> is η, and pairs work too: <code>th</code> θ · <code>ph</code> φ · <code>ch</code> χ · <code>ps</code> ψ · <code>ks</code> ξ. For τη or πη (τήν, τῆς), add a second h: <code>thh</code>, <code>phh</code>. Single keys still work: <code>q</code> θ · <code>f</code> φ · <code>x</code> χ · <code>y</code> ψ · <code>c</code> ξ · <code>w</code> ω. Marks go after the letter: <code>)</code> smooth · <code>(</code> rough · <code>/</code> acute · <code>\</code> grave · <code>=</code> circumflex · <code>|</code> iota subscript. Final sigma is automatic. Lookup ignores accents and recognizes many inflected forms.</p>
+ <p class="khelp">Physical keyboard: Latin letters turn into Greek. <code>h</code> is η, and pairs work too: <code>th</code> θ · <code>ph</code> φ · <code>ch</code> χ · <code>ps</code> ψ · <code>ks</code> ξ. <code>thh</code> is θη. For τη or πη (τήν, τῆς), put an apostrophe between: <code>t'h</code>, <code>p'h</code>; or type <code>th</code>, press Backspace once (θ goes back to τ), then <code>h</code>. Single keys still work: <code>q</code> θ · <code>f</code> φ · <code>x</code> χ · <code>y</code> ψ · <code>c</code> ξ · <code>w</code> ω. Marks go after the letter: <code>)</code> smooth · <code>(</code> rough · <code>/</code> acute · <code>\</code> grave · <code>=</code> circumflex · <code>|</code> iota subscript. Final sigma is automatic. Lookup ignores accents and recognizes many inflected forms.</p>
  <h2 class="ktitle">Lookup</h2>
  <div id="klist" class="rdlist"></div>
 </div>
@@ -1248,6 +1248,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 15, 2026</time><span>Greek keyboard: thh now gives θη (it used to split back to τη). For τη or πη type t'h or p'h, or in the Keyboard tab type th, press Backspace once (θ goes back to τ), then h.</span></li>
     <li><time>Dec 10, 2026</time><span>Drill tables: Tab (and Enter) now go down the singular column first, 1st, 2nd, 3rd, then the plural, then the infinitive. Shift+Tab goes back.</span></li>
     <li><time>Dec 10, 2026</time><span>Drill tables: verb endings now sit singular on the left, plural on the right (1st, 2nd, 3rd down the side). Every drill table shows how its forms are built, e.g. augment + verb stem + σα + ending, with a worked example. Tables with no marked endings are drilled as whole forms in endings mode.</span></li>
     <li><time>Dec 10, 2026</time><span>Drill tables (Reference): fill in blank tables, one random table after another until you stop. Pick verb endings one tense at a time (present to pluperfect, 1st and 2nd aorist middle, imperatives, contract verbs) or any Reference paradigm: article, εἰμί, nouns, adjectives, pronouns, demonstratives, full verb tables. A switch drills just the endings. Accents don’t count; tables you miss come back more often.</span></li>
@@ -1549,13 +1550,13 @@ function quiz(){
 
 /* ---------- Type It ---------- */
 const BETA={a:"α",b:"β",g:"γ",d:"δ",e:"ε",z:"ζ",h:"η",q:"θ",i:"ι",k:"κ",l:"λ",m:"μ",n:"ν",c:"ξ",o:"ο",p:"π",r:"ρ",s:"σ",t:"τ",u:"υ",f:"φ",x:"χ",y:"ψ",w:"ω",v:"υ"};
-/* Latin letter pairs: th θ · ph φ · ch χ · ps ψ · ks ξ. A doubled h keeps the eta: thh τη · phh πη · chh ξη. */
+/* Latin letter pairs: th θ · ph φ · ch χ · ps ψ · ks ξ. thh is θη. An apostrophe keeps the letters apart: t'h τη · p'h πη · p's πσ. */
 const DIG={th:"θ",ph:"φ",ch:"χ",ps:"ψ",ks:"ξ"};
-function digraphs(s){return s.replace(/([tpc])(h)h/gi,(m,a,h)=>a+(h==="h"?"η":"Η")).replace(/th|ph|ch|ps|ks/gi,m=>{const g=DIG[m.toLowerCase()];return m[0]!==m[0].toLowerCase()?g.toUpperCase():g})}
+function digraphs(s){return s.replace(/([tpck])['’]([hs])/gi,(m,a,b)=>DIG[(a+b).toLowerCase()]?a+(b==="h"?"η":b==="H"?"Η":b==="s"?"σ":"Σ"):m).replace(/th|ph|ch|ps|ks/gi,m=>{const g=DIG[m.toLowerCase()];return m[0]!==m[0].toLowerCase()?g.toUpperCase():g})}
 function toGreek(s){s=digraphs(s.toLowerCase());return [...s].map(c=>BETA[c]||c).join("")}
 function finalSigma(s){return s.replace(/σ(?=$|[\s.,;·!?…])/g,"ς")}
 function kbdHTML(){return `<div class="kbd">${"α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ σ τ υ φ χ ψ ω".split(" ").map(k=>`<button data-k="${k}">${k}</button>`).join("")}<button class="wide" data-k=" ">space</button><button class="wide" data-k="del">⌫</button></div>
-  <div class="legend">Latin keys: <code>h</code>=η <code>th</code>=θ <code>ph</code>=φ <code>ch</code>=χ <code>ps</code>=ψ <code>ks</code>=ξ <code>w</code>=ω (also <code>q</code>=θ <code>f</code>=φ <code>x</code>=χ <code>y</code>=ψ <code>c</code>=ξ). For τη, πη type <code>thh</code>, <code>phh</code>. Accents and breathings are ignored.</div>`}
+  <div class="legend">Latin keys: <code>h</code>=η <code>th</code>=θ <code>ph</code>=φ <code>ch</code>=χ <code>ps</code>=ψ <code>ks</code>=ξ <code>w</code>=ω (also <code>q</code>=θ <code>f</code>=φ <code>x</code>=χ <code>y</code>=ψ <code>c</code>=ξ). <code>thh</code>=θη. For τη, πη type <code>t'h</code>, <code>p'h</code>. Accents and breathings are ignored.</div>`}
 function wireKbd(ti,pv){const upd=()=>{pv.textContent=finalSigma(toGreek(ti.value))||" "};ti.oninput=upd;upd();if(!matchMedia("(pointer:coarse)").matches)ti.focus({preventScroll:true});
   document.querySelectorAll(".kbd button").forEach(b=>b.onclick=()=>{if(b.dataset.k==="del")ti.value=ti.value.slice(0,-1);else ti.value+=b.dataset.k;upd();ti.focus({preventScroll:true})})}
 let ty={cur:null};
@@ -2186,7 +2187,7 @@ function convert(s){
 const kq=$("#kq");
 function setK(val){kq.value=val;kq.setSelectionRange(val.length,val.length);drawK()}
 /* Letters turn Greek as you type, so pairs are joined here: τ+h → θ, π+h → φ, ξ+h → χ, π+s → ψ, κ+s → ξ.
-   One more h right after a joined pair splits it back with an eta: t h h → τη. */
+   thh is θη. Backspace right after a pair splits it back (t h ⌫ → τ), and t'h also gives τη. */
 let kst=null;
 const kcase=(g,up)=>up?g.toUpperCase():g;
 kq.addEventListener("input",e=>{
@@ -2196,9 +2197,14 @@ kq.addEventListener("input",e=>{
   let next=null;
   if(one&&kst){
     const arr=[...v],prev=arr[arr.length-2]||"",up=prev!==prev.toLowerCase();
-    if(lo==="h"&&kst.merged&&prev.toLowerCase()===kst.merged){arr.splice(-2,2,kcase(LAT[kst.lat],up),e.data==="h"?"η":"Η");v=arr.join("")}
-    else if(!kst.merged&&DIG[kst.lat+lo]&&prev.toLowerCase()===LAT[kst.lat]){const g=DIG[kst.lat+lo];arr.splice(-2,2,kcase(g,up));v=arr.join("");if(lo==="h")next={lat:kst.lat,merged:g}}
+    if(!kst.merged&&DIG[kst.lat+lo]&&prev.toLowerCase()===LAT[kst.lat]){const g=DIG[kst.lat+lo];arr.splice(-2,2,kcase(g,up));v=arr.join("");next={lat:kst.lat,merged:g,up,len:[...v].length}}
     else if("tpck".includes(lo))next={lat:lo};
+  } else if(one&&"hs".includes(lo)){
+    /* τ'h → τη: the apostrophe only keeps the pair apart */
+    const arr=[...v];if(arr.length>=3&&/['’]/.test(arr[arr.length-2])&&DIG[({τ:"t",π:"p",ξ:"c",κ:"k"}[arr[arr.length-3].toLowerCase()]||"")+lo]){arr.splice(-2,1);v=arr.join("")}
+  } else if(e.inputType==="deleteContentBackward"&&kst&&kst.merged&&[...v].length===kst.len-1&&kq.selectionStart===v.length){
+    /* Backspace right after a pair undoes the pair: θ → τ, so t h ⌫ h gives τη */
+    v+=kcase(LAT[kst.lat],kst.up);kst=null;setK(v);return;
   } else if(one&&"tpck".includes(lo))next={lat:lo};
   kst=next;
   const c=convert(v);if(c!==kq.value)setK(c);else drawK();
