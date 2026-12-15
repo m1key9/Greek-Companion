@@ -1206,7 +1206,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
  </div>
  <div class="gkbd" id="kbd"></div>
  <p class="khelp">Need a paradigm while you type? Press <b>Tables</b> (or the <span aria-hidden="true">⧉</span> button on any Reference table) to float it here. Drag it by its top bar, resize it from the corner.</p>
- <p class="khelp">Physical keyboard: Latin letters turn into Greek. <code>h</code> is η, and pairs work too: <code>th</code> θ · <code>ph</code> φ · <code>ch</code> χ · <code>ps</code> ψ · <code>ks</code> ξ. <code>thh</code> is θη. For τη or πη (τήν, τῆς), put an apostrophe between: <code>t'h</code>, <code>p'h</code>; or type <code>th</code>, press Backspace once (θ goes back to τ), then <code>h</code>. Single keys still work: <code>q</code> θ · <code>f</code> φ · <code>x</code> χ · <code>y</code> ψ · <code>c</code> ξ · <code>w</code> ω. Marks go after the letter: <code>)</code> smooth · <code>(</code> rough · <code>/</code> acute · <code>\</code> grave · <code>=</code> circumflex · <code>|</code> iota subscript. Final sigma is automatic. Lookup ignores accents and recognizes many inflected forms.</p>
+ <p class="khelp">Physical keyboard: Latin letters turn into Greek. <code>h</code> is η, and pairs work too: <code>th</code> θ · <code>ph</code> φ · <code>ch</code> χ · <code>ps</code> ψ · <code>ks</code> ξ. Because <code>h</code> is also η, <code>th</code> and <code>ph</code> read the next letter: before a vowel, <code>h</code>, <code>r</code> or <code>l</code> they stay θ, φ (θεός, ἄνθρωπος, <code>thh</code> θη); before anything else they turn into τη, πη (<code>oikeths</code> οἰκέτης, <code>thn</code> τήν). To force it: <code>q</code> is always θ, <code>t'h</code> always τη (or Backspace right after θ). Single keys still work: <code>q</code> θ · <code>f</code> φ · <code>x</code> χ · <code>y</code> ψ · <code>c</code> ξ · <code>w</code> ω. Marks go after the letter: <code>)</code> smooth · <code>(</code> rough · <code>/</code> acute · <code>\</code> grave · <code>=</code> circumflex · <code>|</code> iota subscript. Final sigma is automatic. Lookup ignores accents and recognizes many inflected forms.</p>
  <h2 class="ktitle">Lookup</h2>
  <div id="klist" class="rdlist"></div>
 </div>
@@ -1253,7 +1253,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <section class="set-group">
    <ol class="log">
     <li><time>Dec 15, 2026</time><span>Background music: added Liszt’s Liebestraum No. 3. New in Settings: switch between 8-bit and plain piano, pick any piece from the list to play it now, and tick “Repeat this piece” to keep one on a loop.</span></li>
-    <li><time>Dec 15, 2026</time><span>Greek keyboard: thh now gives θη (it used to split back to τη). For τη or πη type t'h or p'h, or in the Keyboard tab type th, press Backspace once (θ goes back to τ), then h.</span></li>
+    <li><time>Dec 15, 2026</time><span>Greek keyboard: th and ph now read the next letter. Before a vowel, h, r or l they are θ, φ; before σ, ν, other consonants or the end of a word they are τη, πη, so oikeths is οἰκέτης and thn is τήν. q is always θ. Also: thh now gives θη (it used to split back to τη). For τη or πη type t'h or p'h, or in the Keyboard tab type th, press Backspace once (θ goes back to τ), then h.</span></li>
     <li><time>Dec 10, 2026</time><span>Drill tables: Tab (and Enter) now go down the singular column first, 1st, 2nd, 3rd, then the plural, then the infinitive. Shift+Tab goes back.</span></li>
     <li><time>Dec 10, 2026</time><span>Drill tables: verb endings now sit singular on the left, plural on the right (1st, 2nd, 3rd down the side). Every drill table shows how its forms are built, e.g. augment + verb stem + σα + ending, with a worked example. Tables with no marked endings are drilled as whole forms in endings mode.</span></li>
     <li><time>Dec 10, 2026</time><span>Drill tables (Reference): fill in blank tables, one random table after another until you stop. Pick verb endings one tense at a time (present to pluperfect, 1st and 2nd aorist middle, imperatives, contract verbs) or any Reference paradigm: article, εἰμί, nouns, adjectives, pronouns, demonstratives, full verb tables. A switch drills just the endings. Accents don’t count; tables you miss come back more often.</span></li>
@@ -1555,13 +1555,19 @@ function quiz(){
 
 /* ---------- Type It ---------- */
 const BETA={a:"α",b:"β",g:"γ",d:"δ",e:"ε",z:"ζ",h:"η",q:"θ",i:"ι",k:"κ",l:"λ",m:"μ",n:"ν",c:"ξ",o:"ο",p:"π",r:"ρ",s:"σ",t:"τ",u:"υ",f:"φ",x:"χ",y:"ψ",w:"ω",v:"υ"};
-/* Latin letter pairs: th θ · ph φ · ch χ · ps ψ · ks ξ. thh is θη. An apostrophe keeps the letters apart: t'h τη · p'h πη · p's πσ. */
+/* Latin letter pairs: th θ · ph φ · ch χ · ps ψ · ks ξ.
+   th and ph also look at the next letter, since h is η too: before a vowel, h, r or l they are θ, φ (θεός, ἄνθρωπος, θη from thh);
+   before anything else, or at the end of a word, they are τη, πη (οἰκέτης, τήν, ἀρετή). An apostrophe forces τη: t'h. q is always θ, f always φ. */
 const DIG={th:"θ",ph:"φ",ch:"χ",ps:"ψ",ks:"ξ"};
-function digraphs(s){return s.replace(/([tpck])['’]([hs])/gi,(m,a,b)=>DIG[(a+b).toLowerCase()]?a+(b==="h"?"η":b==="H"?"Η":b==="s"?"σ":"Σ"):m).replace(/th|ph|ch|ps|ks/gi,m=>{const g=DIG[m.toLowerCase()];return m[0]!==m[0].toLowerCase()?g.toUpperCase():g})}
+const KEEP=/^[aeiouvwyhrlαεηιουωρλ]/i,KEEPPH=/^[aeiouvwyhrltqαεηιουωρλθ]/i;
+// does the letter after a th/ph keep it as θ/φ?
+function dkeep(pair,nx){if(!nx)return false;nx=nx.normalize("NFD")[0];return (pair==="p"?KEEPPH:KEEP).test(nx)}
+function digraphs(s){return s.replace(/([tpck])['’]([hs])/gi,(m,a,b)=>DIG[(a+b).toLowerCase()]?a+(b==="h"?"η":b==="H"?"Η":b==="s"?"σ":"Σ"):m)
+  .replace(/([tp])(h)(?=(.?))/gi,(m,a,h,nx)=>dkeep(a.toLowerCase(),nx)?m:a+(h==="h"?"η":"Η")).replace(/th|ph|ch|ps|ks/gi,m=>{const g=DIG[m.toLowerCase()];return m[0]!==m[0].toLowerCase()?g.toUpperCase():g})}
 function toGreek(s){s=digraphs(s.toLowerCase());return [...s].map(c=>BETA[c]||c).join("")}
 function finalSigma(s){return s.replace(/σ(?=$|[\s.,;·!?…])/g,"ς")}
 function kbdHTML(){return `<div class="kbd">${"α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ σ τ υ φ χ ψ ω".split(" ").map(k=>`<button data-k="${k}">${k}</button>`).join("")}<button class="wide" data-k=" ">space</button><button class="wide" data-k="del">⌫</button></div>
-  <div class="legend">Latin keys: <code>h</code>=η <code>th</code>=θ <code>ph</code>=φ <code>ch</code>=χ <code>ps</code>=ψ <code>ks</code>=ξ <code>w</code>=ω (also <code>q</code>=θ <code>f</code>=φ <code>x</code>=χ <code>y</code>=ψ <code>c</code>=ξ). <code>thh</code>=θη. For τη, πη type <code>t'h</code>, <code>p'h</code>. Accents and breathings are ignored.</div>`}
+  <div class="legend">Latin keys: <code>h</code>=η <code>th</code>=θ <code>ph</code>=φ <code>ch</code>=χ <code>ps</code>=ψ <code>ks</code>=ξ <code>w</code>=ω (also <code>q</code>=θ <code>f</code>=φ <code>x</code>=χ <code>y</code>=ψ <code>c</code>=ξ). th/ph become τη/πη before a consonant or the end of a word (oikeths = οἰκέτης); <code>thh</code>=θη, <code>t'h</code>=τη. Accents and breathings are ignored.</div>`}
 function wireKbd(ti,pv){const upd=()=>{pv.textContent=finalSigma(toGreek(ti.value))||" "};ti.oninput=upd;upd();if(!matchMedia("(pointer:coarse)").matches)ti.focus({preventScroll:true});
   document.querySelectorAll(".kbd button").forEach(b=>b.onclick=()=>{if(b.dataset.k==="del")ti.value=ti.value.slice(0,-1);else ti.value+=b.dataset.k;upd();ti.focus({preventScroll:true})})}
 let ty={cur:null};
@@ -2202,7 +2208,10 @@ kq.addEventListener("input",e=>{
   let next=null;
   if(one&&kst){
     const arr=[...v],prev=arr[arr.length-2]||"",up=prev!==prev.toLowerCase();
-    if(!kst.merged&&DIG[kst.lat+lo]&&prev.toLowerCase()===LAT[kst.lat]){const g=DIG[kst.lat+lo];arr.splice(-2,2,kcase(g,up));v=arr.join("");next={lat:kst.lat,merged:g,up,len:[...v].length}}
+    if(kst.merged&&"tp".includes(kst.lat)&&prev.toLowerCase()===kst.merged&&!dkeep(kst.lat,lo)){
+      /* θ, then a letter that never follows θ here (σ, ν, space, an accent…): it was τη after all */
+      arr.splice(-2,1,kcase(LAT[kst.lat],up),up&&e.data!==lo?"Η":"η");v=arr.join("");if("tpck".includes(lo))next={lat:lo}}
+    else if(!kst.merged&&DIG[kst.lat+lo]&&prev.toLowerCase()===LAT[kst.lat]){const g=DIG[kst.lat+lo];arr.splice(-2,2,kcase(g,up));v=arr.join("");next={lat:kst.lat,merged:g,up,len:[...v].length}}
     else if("tpck".includes(lo))next={lat:lo};
   } else if(one&&"hs".includes(lo)){
     /* τ'h → τη: the apostrophe only keeps the pair apart */
@@ -2232,7 +2241,9 @@ $("#kclear").onclick=()=>{kst=null;setK("");kq.focus()};
 $("#kcopy").onclick=async()=>{const b=$("#kcopy");try{await navigator.clipboard.writeText(kq.value);b.textContent="Copied"}catch(e){kq.select();b.textContent="Press Ctrl/⌘+C"}setTimeout(()=>b.textContent="Copy",1500)};
 function drawK(){
   const words=kq.value.trim().split(/\s+/);const last=words[words.length-1]||"";
-  const res=rsearch(last);
+  let res=rsearch(last);
+  // a word still ending in θ/φ may be τη/πη (ἀρετή): look that up too
+  if(/[θφ]$/.test(last)&&!(res||[]).some(([s])=>s<99)){const alt=rsearch(last.slice(0,-1)+(last.endsWith("θ")?"τη":"πη"));if(alt)res=alt}
   if(!res){$("#klist").innerHTML=`<p class="empty">Start typing a Greek word. Inflected forms like <span class="gk">λόγου</span> or <span class="gk">ἐπαίδευον</span> usually find their dictionary entry.</p>`;return}
   const rows=res.filter(([s])=>s<99).sort((a,b)=>a[0]-b[0]||a[1].l-b[1].l).slice(0,30).map(([,v])=>v);
   $("#klist").innerHTML=rows.length?rows.map(entryHTML).join(""):`<p class="empty">No Lesson 3–23 word matches <span class="gk">${esc(last)}</span>.</p>`;
