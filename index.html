@@ -519,6 +519,7 @@ header.top{background:rgba(17,16,20,.82);backdrop-filter:saturate(1.2) blur(14px
 }
 /* celebration sparkle + streak toast */
 .bgm-opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.bgm-snd{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}.bgm-snd button{background:none;border:0;color:var(--muted);padding:6px 14px;font:500 .8rem var(--f);cursor:pointer}.bgm-snd button[aria-pressed="true"]{background:var(--accent-dim,#3a3346);color:var(--ink)}#bgm-pick{max-width:100%;background:var(--card,#1b1a20);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:6px 8px;font:500 .8rem var(--f)}.set-row .bgm-loop{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:.8rem;color:var(--muted);cursor:pointer}
+.set-row .bgm-vol{display:flex;align-items:center;gap:8px;margin:0;flex:1 1 100%;font-size:.8rem;color:var(--muted)}.bgm-vol input{flex:1;accent-color:var(--accent,#b9a6ff);min-width:0}.bgm-vol output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 .bgm-ctl{display:flex;align-items:center;gap:8px}.bgm-next{background:none;border:1px solid var(--rule);color:var(--muted);border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:.8rem}.bgm-next:hover{color:var(--ink);border-color:var(--accent-dim)}.bgm-now{display:block;font-style:normal;color:var(--accent);margin-top:2px}.bgm-src{display:block;color:var(--muted);font-size:.72rem}.bgm-src a{color:var(--muted)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 .confetti i{position:fixed;width:7px;height:11px;margin:-5px 0 0 -3px;border-radius:2px;animation:conf 1.25s cubic-bezier(.15,.6,.35,1) forwards}
@@ -1228,7 +1229,8 @@ header.top h1{display:flex;align-items:center;gap:10px}
    <div class="set-row"><div><b>Background music</b><span>Full performances of Chopin and Liszt, note for note, playing quietly on a loop, as 8-bit chiptune or plain piano. <em id="bgm-now" class="bgm-now"></em></span>
     <div class="bgm-opts"><div class="bgm-snd" role="group" aria-label="Sound"><button data-snd="chip">8-bit</button><button data-snd="piano">Piano</button></div>
      <select id="bgm-pick" aria-label="Choose a piece"></select>
-     <label class="bgm-loop"><input type="checkbox" id="bgm-loop"> Repeat this piece</label></div></div><div class="bgm-ctl"><button class="bgm-next" id="bgm-next" aria-label="Next track" title="Next track">⏭</button><button class="switch" id="bgm" aria-pressed="false"><i></i></button></div></div>
+     <label class="bgm-loop"><input type="checkbox" id="bgm-loop"> Repeat this piece</label>
+     <label class="bgm-vol"><span aria-hidden="true">🔈</span><input type="range" id="bgm-vol" min="0" max="100" step="1" aria-label="Music volume"><span aria-hidden="true">🔊</span><output id="bgm-vol-n"></output></label></div></div><div class="bgm-ctl"><button class="bgm-next" id="bgm-next" aria-label="Next track" title="Next track">⏭</button><button class="switch" id="bgm" aria-pressed="false"><i></i></button></div></div>
    <div class="set-row"><div><b>Typing clicks</b><span>A soft click for every key you type</span></div><button class="switch" id="keysfx" aria-pressed="true"><i></i></button></div>
    <div class="set-row"><div><b>Sisyphus</b><span>He shoves a boulder along the tab bar when you switch between Reference, Dictionary and Daily</span></div><button class="switch" id="sisysw" aria-pressed="true"><i></i></button></div>
    <div class="set-row"><div><b>Alexander scenes</b><span>Little animated scenes from Alexander’s campaigns that pop up while you answer. You can also tap ✕ on any scene to turn them off.</span></div><button class="switch" id="camp" aria-pressed="true"><i></i></button></div>
@@ -1252,6 +1254,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 15, 2026</time><span>Background music: a volume slider in Settings. It goes from silent up to four times the old level.</span></li>
     <li><time>Dec 15, 2026</time><span>Background music: added Liszt’s Liebestraum No. 3. New in Settings: switch between 8-bit and plain piano, pick any piece from the list to play it now, and tick “Repeat this piece” to keep one on a loop.</span></li>
     <li><time>Dec 15, 2026</time><span>Greek keyboard: th and ph now read the next letter. Before a vowel, h, r or l they are θ, φ; before σ, ν, other consonants or the end of a word they are τη, πη, so oikeths is οἰκέτης and thn is τήν. q is always θ. Also: thh now gives θη (it used to split back to τη). For τη or πη type t'h or p'h, or in the Keyboard tab type th, press Backspace once (θ goes back to τ), then h.</span></li>
     <li><time>Dec 10, 2026</time><span>Drill tables: Tab (and Enter) now go down the singular column first, 1st, 2nd, 3rd, then the plural, then the infinitive. Shift+Tab goes back.</span></li>
@@ -3655,7 +3658,9 @@ window.RefSearch={search,build};
 (()=>{
 // note data (music.js) comes from the Mutopia Project's public-domain / CC scores, loaded only when music is on
 let ctx=null,out=null,lp=null,wet=null,on=load("bgm",false),tr=load("bgmtrack",0),timer=null,cur=null,loading=null,waves={};
-let snd=load("bgmsound","chip"),loop=load("bgmloop",false);
+let snd=load("bgmsound","chip"),loop=load("bgmloop",false),vol=load("bgmvol",25);
+// slider 0–100; 25 is the old level, 100 is four times louder (a limiter at the end keeps it clean)
+const level=()=>vol/25;let vg=null;
 // titles shown before music.js has loaded; same order as music.js
 const NAMES=["Chopin · Nocturne in E♭, Op. 9 No. 2","Liszt · Liebestraum No. 3 in A♭, S. 541","Liszt · Consolation No. 3 in D♭, S. 172","Chopin · Prelude in E minor, Op. 28 No. 4","Chopin · ‘Minute’ Waltz, Op. 64 No. 1","Chopin · ‘Raindrop’ Prelude, Op. 28 No. 15","Chopin · Prelude in A, Op. 28 No. 7","Chopin · Fantaisie-Impromptu, Op. 66"];
 const names=()=>window.MUSIC?window.MUSIC.map(p=>p.name):NAMES;
@@ -3671,11 +3676,14 @@ let verb=null;
 // a short made-up room for the piano: decaying stereo noise
 function room(){if(verb)return verb;const len=Math.floor(ctx.sampleRate*2.2),b=ctx.createBuffer(2,len,ctx.sampleRate);
   for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
-  verb=ctx.createConvolver();verb.buffer=b;const vg=ctx.createGain();vg.gain.value=.5;verb.connect(vg);vg.connect(ctx.destination);return verb}
+  verb=ctx.createConvolver();verb.buffer=b;const rg=ctx.createGain();rg.gain.value=.5;verb.connect(rg);rg.connect(vg);return verb}
+let lim=null;
+function limiter(){if(lim)return lim;lim=ctx.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=2;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.15;lim.connect(ctx.destination);return lim}
 function makeOut(){out=ctx.createGain();out.gain.value=.0001;
   lp=ctx.createBiquadFilter();lp.type="lowpass";
   const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;
-  wet=ctx.createGain();out.connect(lp);lp.connect(comp);comp.connect(ctx.destination);comp.connect(wet);wet.connect(room());voice()}
+  wet=ctx.createGain();out.connect(lp);lp.connect(comp);if(!vg){vg=ctx.createGain();vg.gain.value=level();vg.connect(limiter())}
+  comp.connect(vg);comp.connect(wet);wet.connect(room());voice()}
 function voice(){if(!lp)return;const t=ctx.currentTime;lp.frequency.setValueAtTime(snd==="piano"?5200:3400,t);wet.gain.setValueAtTime(snd==="piano"?.32:.0,t)}
 // piano: a few partials, a quick hammer attack, then a decay that is longer for low notes; the key lifts at the note's end
 function pnote(m,t,dur,hand){
@@ -3737,6 +3745,11 @@ function paintOpts(){
 document.querySelectorAll(".bgm-snd [data-snd]").forEach(b=>b.onclick=()=>setSnd(b.dataset.snd));
 if(sel)sel.onchange=()=>{const i=+sel.value;window.MUSIC?pick(i):getMusic().then(()=>pick(i)).catch(()=>paintNow("Couldn’t load the music. Check your connection."))};
 if(lp_)lp_.onchange=()=>{loop=lp_.checked;store("bgmloop",loop)};
+const vs=document.getElementById("bgm-vol"),vn=document.getElementById("bgm-vol-n");
+const paintVol=()=>{if(vs){vs.value=vol;vn.textContent=vol+"%"}};
+if(vs)vs.oninput=()=>{vol=+vs.value;store("bgmvol",vol);paintVol();
+  if(vg){const t=ctx.currentTime;vg.gain.cancelScheduledValues(t);vg.gain.setValueAtTime(vg.gain.value,t);vg.gain.linearRampToValueAtTime(level(),t+.08)}};
+paintVol();
 const paint=()=>{if(sw){sw.setAttribute("aria-pressed",on);sw.setAttribute("aria-label",on?"Turn background music off":"Turn background music on")}paintNow()};
 if(sw)sw.onclick=()=>{on=!on;store("bgm",on);paint();on?play().then(()=>paintNow()):stop()};
 if(nx)nx.onclick=()=>{if(!window.MUSIC)getMusic().then(()=>{next()}).catch(()=>{});else next()};
@@ -3744,7 +3757,7 @@ paint();
 // browsers only allow sound after a tap, so a saved "on" starts with the first one
 if(on){const go=()=>{document.removeEventListener("pointerdown",go,true);document.removeEventListener("keydown",go,true);if(on)play()};document.addEventListener("pointerdown",go,true);document.addEventListener("keydown",go,true)}
 document.addEventListener("visibilitychange",()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
-window.BGM={get on(){return on},get piece(){const L=list();return L.length?L[tr%L.length].name:null},next,pick,setSnd,get snd(){return snd},get loop(){return loop},get cur(){return cur}};
+window.BGM={get on(){return on},get piece(){const L=list();return L.length?L[tr%L.length].name:null},next,pick,setSnd,get snd(){return snd},get loop(){return loop},get vol(){return vol},get cur(){return cur}};
 })();
 
 /* ================= Pop-out paradigms: floating, draggable tables ================= */
