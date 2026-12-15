@@ -1111,6 +1111,22 @@ header.top h1{display:flex;align-items:center;gap:10px}
 .labscope .rv-setup[open] .rv-chg{background:var(--tint)}
 .labscope .rv-opts{padding:0 16px 14px;display:flex;flex-direction:column;gap:8px}
 .labscope .rv-opts .note{font-size:.78rem}
+.labscope .opts.multi{grid-template-columns:repeat(auto-fit,minmax(min(200px,40vw),1fr))}
+.labscope .opt.pick small.miss{color:var(--good)}
+.labscope .opt.pick{display:flex;gap:10px;align-items:flex-start}
+.labscope .opt.pick .box{flex:none;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:4px;margin-top:1px;display:grid;place-items:center;font-size:.75rem;line-height:1}
+.labscope .opt.pick[aria-pressed="true"]{border-color:var(--accent);background:rgba(185,163,255,.12)}
+.labscope .opt.pick[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent);color:#1a1720}
+.labscope .opt.pick[aria-pressed="true"] .box::after{content:"✓"}
+.labscope .opt.pick.missed{border-style:dashed;border-color:var(--good)}
+.labscope .opt.pick small{display:block;color:var(--muted);font-size:.75rem;margin-top:3px}
+.labscope .rv-eng{display:block;width:100%;max-width:460px;margin:14px auto 0;padding:12px 14px;font:500 1.05rem var(--f);background:var(--panel2);color:var(--ink);border:1px solid var(--rule);border-radius:10px}
+.labscope .rv-eng:focus{outline:none;border-color:var(--accent)}
+.labscope .rv-senses{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.labscope .rv-senses span{padding:3px 9px;border-radius:999px;border:1px solid var(--rule);font-size:.82rem}
+.labscope .rv-senses span.hit{border-color:var(--good);background:var(--goodbg)}
+.labscope .rv-senses span.miss{border-color:var(--bad);border-style:dashed}
+.labscope .rv-self{margin-top:10px;text-align:center;color:var(--muted);font-size:.85rem}
 .labscope .rv-tog{display:flex;align-items:center;gap:8px;font-size:.85rem;flex-wrap:wrap}
 .labscope .rv-tog input{accent-color:var(--accent);width:16px;height:16px}
 .labscope .rv-tog small{color:var(--muted)}
@@ -1254,6 +1270,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 15, 2026</time><span>Review: level 3 (and the final check) no longer has to be spelling the Greek. Choose under Change: <b>Pick all that apply</b> (the new default: the Greek with 8 English meanings, tick every true one), <b>Type the meaning</b> in English (Normal = any one meaning, Hard = every meaning; spelling slips are forgiven, and you can count an answer that means the same thing in other words), or <b>Write the Greek</b> as before.</span></li>
     <li><time>Dec 15, 2026</time><span>Background music: a volume slider in Settings. It goes from silent up to four times the old level.</span></li>
     <li><time>Dec 15, 2026</time><span>Background music: added Liszt’s Liebestraum No. 3. New in Settings: switch between 8-bit and plain piano, pick any piece from the list to play it now, and tick “Repeat this piece” to keep one on a loop.</span></li>
     <li><time>Dec 15, 2026</time><span>Greek keyboard: th and ph now read the next letter. Before a vowel, h, r or l they are θ, φ; before σ, ν, other consonants or the end of a word they are τη, πη, so oikeths is οἰκέτης and thn is τήν. q is always θ. Also: thh now gives θη (it used to split back to τη). For τη or πη type t'h or p'h, or in the Keyboard tab type th, press Backspace once (θ goes back to τ), then h.</span></li>
@@ -1610,7 +1627,53 @@ const rvDue=(r,now=Date.now())=>r&&r.s>=MASTER&&now>=r.due;
 /* what to drill: lessons, kinds of word, or a pile; progress per word is shared by every set */
 let rvScope=load("rvscope",null);
 if(!rvScope||!Array.isArray(rvScope.les))rvScope={src:"lessons",les:[...LESSONS],pos:Object.keys(POS),skip:true};
+if(!["pick","eng","greek"].includes(rvScope.l3))rvScope.l3="pick";
 const rvScopeSave=()=>store("rvscope",rvScope);
+/* Level 3 (and the final check) can be: pick every true meaning, type the meaning in English, or write the Greek */
+const L3_NAME={pick:"Pick all that apply",eng:"Type the meaning",greek:"Write the Greek"};
+const l3Verb=()=>rvScope.l3==="greek"?"write each word from its meaning":rvScope.l3==="eng"?"type the English meaning of each word":"pick every true meaning of each word";
+/* a word's meanings, one per sense: "write, draw" → write · draw; grammar notes and Greek dropped */
+const SENSE_CACHE=new Map();
+function rvSenses(v){if(SENSE_CACHE.has(v.id))return SENSE_CACHE.get(v.id);
+  const main=splitCf(v.m).main,parts=[];let d=0,cur="";
+  for(const c of main){if(c==="(")d++;if(c===")")d=Math.max(0,d-1);if(!d&&(c===";"||c===",")){parts.push(cur);cur=""}else cur+=c}parts.push(cur);
+  const out=[],seen=new Set(),GK=/[\u0370-\u03ff\u1f00-\u1fff]/;
+  for(let p of parts){
+    // outside the brackets, "X = meaning" keeps the meaning
+    let outside="",d2=0;for(const c of p){if(c==="(")d2++;outside+=d2?"·":c;if(c===")")d2=Math.max(0,d2-1)}
+    const eq=outside.lastIndexOf("=");if(eq>=0)p=p.slice(eq+1);
+    // grammar labels in front go ("(interrog. adj.) what?" → what?); short notes after stay ("order (to)")
+    p=p.trim().replace(/^(\([^()]*\)\s*)+(?=\S)/,"").replace(/\([^()]*\)/g,m=>GK.test(m)||m.length>24?" ":m).replace(/\s+/g," ").trim();
+    if(!p||/^\(.*\)$/.test(p)||GK.test(p.replace(/\([^()]*\)/g,""))||/\b(takes an object|case|is written)\b/.test(p))continue;
+    const key=rvNorm(p.replace(/\([^()]*\)/g," "));if(!key||seen.has(key))continue;seen.add(key);out.push({show:p,key});
+  }
+  if(!out.length){const k=rvNorm(short(v.m));out.push({show:short(v.m),key:k})}
+  SENSE_CACHE.set(v.id,out);return out}
+function rvNorm(x){return x.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim()}
+const STOP=new Set("to a an the be of for oneself someone something sb sth ones one".split(" "));
+const core=x=>rvNorm(x).split(" ").filter(w=>w&&!STOP.has(w)).join(" ");
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let pr=[...Array(n+1).keys()];
+  for(let i=1;i<=m;i++){const cu=[i];for(let j=1;j<=n;j++)cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));pr=cu}return pr[n]}
+const tol=n=>n<=3?0:n<=5?1:n<=9?2:3;
+// same consonants, vowels muddled: "drow" for draw, "beutifull" for beautiful
+const skel=x=>x.replace(/[aeiouy\s]/g,"").replace(/(.)\1+/g,"$1");
+const near=(a,b)=>a===b||(a[0]===b[0]&&(lev(a,b)<=tol(b.length)||(b.length>3&&skel(a)===skel(b))));
+/* does a typed answer mean this sense? spelling slips are forgiven */
+function senseHit(ans,key){const a=rvNorm(ans),k=rvNorm(key);if(!a)return false;if(a===k)return true;
+  const a2=core(a),k2=core(k);if(!a2||!k2)return near(a,k);
+  if(near(a2,k2))return true;
+  // "a marketplace" for market place, "to protect them" for protect
+  const aw=a2.split(" "),kw=k2.split(" ");
+  if(kw.length===1&&aw.length<=3&&aw.some(w=>near(w,k2)))return true;
+  return false}
+const sameSense=(x,y)=>senseHit(x,y)||senseHit(y,x);
+function rvPickOpts(v){
+  const S=rvSenses(v),cor=shuffle(S).slice(0,Math.min(4,S.length)),N=8,dist=[];
+  const others=shuffle(V.filter(x=>x.id!==v.id&&x.h!==v.h)).sort((a,b)=>(a.pos===v.pos?0:1)-(b.pos===v.pos?0:1));
+  for(const x of others){if(dist.length>=N-cor.length)break;
+    const c=shuffle(rvSenses(x)).find(s=>!S.some(t=>sameSense(s.key,t.key))&&!dist.some(t=>sameSense(s.key,t.key)));
+    if(c)dist.push({...c,ok:false,from:x})}
+  return shuffle([...cor.map(c=>({...c,ok:true})),...dist])}
 /* runs: start one, drill, finish it; the words that gave you trouble become the Hard words review */
 let RUN=load("rvrun",null),RVH=load("rvhard",null);
 if(!RVH||!Array.isArray(RVH.ids))RVH={ids:[],left:{},miss:{},made:0,from:"",runs:[]};
@@ -1683,7 +1746,7 @@ function rvNext(){
   const r=rvRec(v);
   rv.kind=rv.final&&rv.final.q.length&&rv.final.q[0]===v.id?"final":isHard()?(RVH.left[v.id]>=3?"g2e":RVH.left[v.id]===2?"e2g":"type"):!r?"new":rvDue(r)?"check":r.s>=2?"type":r.s===1?"e2g":"g2e";
   if(rv.kind==="new"||rv.kind==="g2e")rv.opts=rvOpts(v,"g2e");else if(rv.kind==="e2g")rv.opts=rvOpts(v,"e2g");else rv.opts=null;
-  rv.recent.push(v.id);if(rv.recent.length>6)rv.recent.shift();
+  rv.popts=null;rv.recent.push(v.id);if(rv.recent.length>6)rv.recent.shift();
 }
 function rvGrade(v,good){
   if(isHard()){
@@ -1730,8 +1793,11 @@ function rvSetup(){
     <div class="chiprow" ${ls?"":'style="opacity:.45"'}><span class="lbl">LESSONS</span>${LESSONS.map(l=>`<button class="chip" data-rvl="${l}" aria-pressed="${rvScope.les.includes(l)}">${l}</button>`).join("")}
       <button class="btn small" data-rvla="all">All</button><button class="btn small" data-rvla="none">None</button><button class="btn small" data-rvla="last">Latest 3</button></div>
     <div class="chiprow" ${ls?"":'style="opacity:.45"'}><span class="lbl">KINDS</span>${Object.entries(POS).map(([k,l])=>`<button class="chip" data-rvp="${k}" aria-pressed="${rvScope.pos.includes(k)}">${l}</button>`).join("")}</div>
+    <div class="chiprow"><span class="lbl">LEVEL 3</span>${Object.entries(L3_NAME).map(([k,l])=>`<button class="chip" data-rv3="${k}" aria-pressed="${rvScope.l3===k}">${l}</button>`).join("")}</div>
+    ${rvScope.l3==="eng"?`<div class="chiprow"><span class="lbl">STRICTNESS</span><button class="chip" data-rvh="0" aria-pressed="${!rvScope.l3hard}">Normal · one meaning</button><button class="chip" data-rvh="1" aria-pressed="${!!rvScope.l3hard}">Hard · every meaning</button></div>`:""}
+    <p class="note">${rvScope.l3==="pick"?"Level 3 and the final check show the Greek with 8 English meanings: tick every one that’s true (there can be one to four).":rvScope.l3==="eng"?`Level 3 and the final check show the Greek; type ${rvScope.l3hard?"every meaning, separated by commas":"any one of its meanings"} in English. Spelling slips are forgiven, and if you meant the right thing in other words you can count it yourself.`:"Level 3 and the final check show the English; write the Greek dictionary form."}</p>
     <label class="rv-tog"><input type="checkbox" id="rv-skip" ${rvScope.skip?"checked":""}> Let words I already know skip ahead <small>(off = every word climbs all three levels)</small></label>
-    ${rvScope.src==="hard"?`<p class="note"><b>Hard words</b> are built from your runs: when you finish a run, every word that took you more than one try goes here. Each needs ${HARD_N} right in a row to clear (recognize it, recall it, then write it), and a miss sends it back to the start. Words you haven’t cleared stay when the next run adds more.${RVH.made?` Last built ${new Date(RVH.made).toLocaleDateString(undefined,{month:"short",day:"numeric"})} from “${esc(RVH.from)}”.`:""}</p>`:""}${rvScope.src==="core"?`<p class="note"><b>Quick review</b> covers every lesson but only its most important, most common words (${CORESET.size} of ${V.length}): the core verbs, nouns, pronouns, prepositions and little words you meet constantly in Attic prose.</p>`:""}<p class="note">Your progress on each word is shared by every set, so mastering a word here counts everywhere.</p>
+    ${rvScope.src==="hard"?`<p class="note"><b>Hard words</b> are built from your runs: when you finish a run, every word that took you more than one try goes here. Each needs ${HARD_N} right in a row to clear (recognize it, recall it, then level 3: ${L3_NAME[rvScope.l3].toLowerCase()}), and a miss sends it back to the start. Words you haven’t cleared stay when the next run adds more.${RVH.made?` Last built ${new Date(RVH.made).toLocaleDateString(undefined,{month:"short",day:"numeric"})} from “${esc(RVH.from)}”.`:""}</p>`:""}${rvScope.src==="core"?`<p class="note"><b>Quick review</b> covers every lesson but only its most important, most common words (${CORESET.size} of ${V.length}): the core verbs, nouns, pronouns, prepositions and little words you meet constantly in Attic prose.</p>`:""}<p class="note">Your progress on each word is shared by every set, so mastering a word here counts everywhere.</p>
    </div></details>`;
 }
 function rvWireSetup(){
@@ -1744,6 +1810,10 @@ function rvWireSetup(){
   d.querySelectorAll("[data-rvla]").forEach(b=>b.onclick=()=>{const a=b.dataset.rvla;rvScope.les=a==="all"?[...LESSONS]:a==="none"?[]:LESSONS.slice(-3);rvScope.src="lessons";changed()});
   d.querySelectorAll("[data-rvp]").forEach(b=>b.onclick=()=>{const k=b.dataset.rvp,i=rvScope.pos.indexOf(k);i<0?rvScope.pos.push(k):rvScope.pos.splice(i,1);rvScope.src="lessons";changed()});
   const sk=$("#rv-skip");if(sk)sk.onchange=()=>{rvScope.skip=sk.checked;rvScopeSave()};
+  // switching the level-3 style keeps your place and progress
+  const restyle=()=>{rvScopeSave();rv.setupOpen=true;if(rv.cur&&!rv.done&&(rv.kind==="type"||rv.kind==="final"))rv.popts=null;reviewTab()};
+  d.querySelectorAll("[data-rv3]").forEach(b=>b.onclick=()=>{rvScope.l3=b.dataset.rv3;restyle()});
+  d.querySelectorAll("[data-rvh]").forEach(b=>b.onclick=()=>{rvScope.l3hard=b.dataset.rvh==="1";restyle()});
 }
 function rvRunStrip(){
   if(isHard())return "";
@@ -1779,6 +1849,7 @@ function rvHead(){
   </div>`;
 }
 const RV_LABEL={final:"Final check · Write it, no hints",new:"New word",g2e:"Level 1 · Greek → English",e2g:"Level 2 · English → Greek",type:"Level 3 · Write it",check:"Check-in · Do you still know it?"};
+const rvLabel=k=>k!=="type"&&k!=="final"||rvScope.l3==="greek"?RV_LABEL[k]:(k==="final"?"Final check · ":"Level 3 · ")+(rvScope.l3==="pick"?"Pick every true meaning":rvScope.l3hard?"Type every meaning":"Type the meaning");
 function rvPips(v){const r=rvRec(v),s=!r?0:rv.kind==="check"?MASTER:r.s;return `<span class="rv-pips">${[0,1,2].map(i=>`<i class="${i<s?"on":""}"></i>`).join("")}</span>`}
 function rvRunDone(){
   const R=rv.runDone,T=R.T,hn=RVH.ids.filter(id=>RVH.left[id]>0).length;
@@ -1803,7 +1874,7 @@ function reviewTab(){
   const v=rv.cur;
   if(!v&&isHard()){const W=rvWords();
     $("#view").innerHTML=rvHead()+`<div class="card rv-done"><p class="tag">HARD WORDS CLEARED</p><div class="big eng">You beat every hard word.</div>
-      <p class="note" style="margin:8px auto">Prove it once more: write each one from its meaning. Any miss goes back into Hard words.</p>
+      <p class="note" style="margin:8px auto">Prove it once more: ${l3Verb()}. Any miss goes back into Hard words.</p>
       <div class="center"><button class="btn primary" id="rv-final">Final check · ${W.length} word${W.length===1?"":"s"}</button><button class="btn" id="rv-chg2">Drill another set</button></div></div>`;
     rvWire();rvWireSetup();
     $("#rv-final").onclick=()=>{rv.final={q:shuffle(W.map(v=>v.id)),ok:0,miss:[],n:W.length};rv.cur=null;window.SFX&&SFX.pop&&SFX.pop();reviewTab()};
@@ -1811,7 +1882,7 @@ function reviewTab(){
     return}
   if(!v){const W=rvWords(),dues=W.map(v=>rvRec(v).due),n=Math.min(...dues),d=Math.max(0,Math.ceil((n-Date.now())/DAY));
     $("#view").innerHTML=rvHead()+`<div class="card rv-done"><p class="tag">SET MASTERED</p><div class="big eng">Every word in this set is mastered.</div>
-      <p class="note" style="margin:8px auto">To be sure, take the final check: write every word once from its meaning, no multiple choice. Anything you miss goes straight back into the drill.</p>
+      <p class="note" style="margin:8px auto">To be sure, take the final check: ${l3Verb()}, once each. Anything you miss goes straight back into the drill.</p>
       <div class="center"><button class="btn primary" id="rv-final">Final check · ${W.length} word${W.length===1?"":"s"}</button><button class="btn" id="rv-chg2">Drill another set</button></div>
       ${RUN?`<p class="note" style="margin:10px auto 0">Your run is still going. <button class="linkbtn" id="run-fin2">Finish it now</button> to build your Hard words review.</p>`:""}
       <p class="note" style="margin:10px auto 0">Check-ins come back on their own: ${d?`next in ${d} day${d===1?"":"s"}`:"next one soon"}.</p></div>`;
@@ -1827,6 +1898,15 @@ function reviewTab(){
     body=`${g2e?`<div class="big">${gHTML(v.g)}</div>`:`<div class="big eng">${esc(main)}</div>`}
       <div class="opts">${rv.opts.map((o,i)=>`<button class="opt ${g2e?"":"gk"}" data-i="${i}"><span style="color:var(--muted);font-size:.8rem">${i+1}</span> ${g2e?esc(full(o.m)):esc(o.h)}</button>`).join("")}</div>
       <div class="fb" id="fb"></div><div class="center"><button class="btn" id="rv-nx">I don’t know</button></div>`;
+  } else if((k==="type"||k==="final")&&rvScope.l3==="pick"){
+    if(!rv.popts)rv.popts=rvPickOpts(v);
+    body=`<div class="big">${gHTML(v.g)}</div><p class="note" style="text-align:center;margin:4px auto 0">Tick every meaning that’s true. There can be more than one.</p>
+      <div class="opts multi">${rv.popts.map((o,i)=>`<button class="opt pick" data-i="${i}" aria-pressed="false"><span class="box"></span><span class="t">${esc(o.show)}</span></button>`).join("")}</div>
+      <div class="center"><button class="btn primary" id="rv-chk">Check</button><button class="btn" id="rv-idk">I don’t know</button></div><div class="fb" id="fb"></div>`;
+  } else if((k==="type"||k==="final")&&rvScope.l3==="eng"){
+    body=`<div class="big">${gHTML(v.g)}</div><p class="note" style="text-align:center;margin:4px auto 0">${rvScope.l3hard?"Type every meaning in English, separated by commas.":"Type a meaning in English."} Spelling doesn’t have to be perfect.</p>
+      <input class="rv-eng" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Meaning in English" placeholder="${rvScope.l3hard?"meaning, meaning, …":"meaning"}">
+      <div class="center"><button class="btn primary" id="rv-chk">Check</button><button class="btn" id="rv-idk">I don’t know</button></div><div class="fb" id="fb"></div>`;
   } else if(k==="type"||k==="final"){
     const hintFor=v.pos==="verb"?"the 1st principal part":v.pos==="noun"?"the nominative singular":v.pos==="adj"?"the masculine nominative singular":"the dictionary form";
     body=`<div class="big eng">${esc(main)}</div><p class="note" style="text-align:center;margin:4px auto 0">Write ${hintFor}. Accents don’t count.</p>
@@ -1836,8 +1916,8 @@ function reviewTab(){
     body=`<div class="big">${gHTML(v.g)}</div>${rv.flip?`<div class="rv-back"><div class="meaning">${esc(main)}</div></div><div class="center"><button class="btn" id="rv-miss">✗ Forgot it</button><button class="btn primary" id="rv-got">✓ Knew it</button></div>`:`<p class="note" style="text-align:center;margin:6px auto">Say the meaning to yourself, then flip.</p><div class="center"><button class="btn primary" id="rv-flip">Flip</button></div>`}<div class="fb" id="fb"></div>`;
   }
   const left=rv.final?rv.final.q.length:Math.max(1,20-rv.sess.n);
-  $("#view").innerHTML=rvHead()+`<div class="card rv-card"><div class="rv-top"><span class="tag">${RV_LABEL[k]}</span>${rvPips(v)}</div><div class="lemma">Lesson ${v.les} · ${POS[v.pos].replace(/s$/,"").toLowerCase()}</div>${body}</div>
-    <div class="kbdhint">${k==="type"||k==="final"?"Enter to check · Enter again for next":k==="check"?"Space to flip · J knew it · F forgot it":"Keys: 1–4 to answer · Enter for next"} · ${rv.final?`${left} left in the final check`:`${left} to the end of this round`}</div>`;
+  $("#view").innerHTML=rvHead()+`<div class="card rv-card"><div class="rv-top"><span class="tag">${rvLabel(k)}</span>${rvPips(v)}</div><div class="lemma">Lesson ${v.les} · ${POS[v.pos].replace(/s$/,"").toLowerCase()}</div>${body}</div>
+    <div class="kbdhint">${(k==="type"||k==="final")&&rvScope.l3==="pick"?"Keys: 1–8 to tick · Enter to check · Enter again for next":k==="type"||k==="final"?"Enter to check · Enter again for next":k==="check"?"Space to flip · J knew it · F forgot it":"Keys: 1–4 to answer · Enter for next"} · ${rv.final?`${left} left in the final check`:`${left} to the end of this round`}</div>`;
   rvWire();rvWireSetup();
   const reveal=(good)=>{rv.done=true;rvGrade(v,good);
     $("#fb").className="fb "+(good?"ok":"no");
@@ -1853,13 +1933,49 @@ function reviewTab(){
     document.querySelectorAll(".rv-card .opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
     $("#rv-nx").onclick=()=>{if(!rv.done){document.querySelectorAll(".rv-card .opt").forEach(b=>{if(rv.opts[+b.dataset.i]===v)b.classList.add("ok");b.disabled=true});reveal(false);$("#rv-nx").textContent="Next";$("#rv-nx").className="btn primary"}else next()};
     document.onkeydown=e=>{if($("#modal").innerHTML)return;if(/^[1-4]$/.test(e.key)&&!rv.done)answer(+e.key-1);else if(e.key==="Enter"&&rv.done)next()};
+  } else if((k==="type"||k==="final")&&rvScope.l3==="pick"){
+    const btns=[...document.querySelectorAll(".rv-card .opt.pick")];
+    const tog=b=>{if(rv.done)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");window.SFX&&SFX.tick&&SFX.tick()};
+    btns.forEach(b=>b.onclick=()=>tog(b));
+    const finish=(gave)=>{
+      let good=gave;btns.forEach(b=>{const o=rv.popts[+b.dataset.i],on=b.getAttribute("aria-pressed")==="true";
+        if(o.ok&&!on)good=false;if(!o.ok&&on)good=false;
+        if(o.ok)b.classList.add(on?"ok":"missed");else if(on)b.classList.add("no");
+        if(o.ok&&!on)b.querySelector(".t").insertAdjacentHTML("beforeend",`<small class="miss">true · you missed it</small>`);
+        if(!o.ok&&o.from)b.querySelector(".t").insertAdjacentHTML("beforeend",`<small>that’s <span class="gk">${esc(o.from.h)}</span></small>`);
+        b.disabled=true});
+      reveal(good);
+      const all=rvSenses(v);if(all.length>rv.popts.filter(o=>o.ok).length)$("#fb").insertAdjacentHTML("beforeend",`<div style="margin-top:4px;color:var(--muted)">All its meanings: ${esc(all.map(x=>x.show).join(" · "))}</div>`);
+      $("#rv-chk").textContent="Next";$("#rv-idk").hidden=true;$("#rv-chk").focus({preventScroll:true})};
+    $("#rv-chk").onclick=()=>{if(rv.done){next();return}if(!btns.some(b=>b.getAttribute("aria-pressed")==="true")){window.UIFX&&UIFX.toast&&UIFX.toast("Tick at least one, or tap I don’t know");return}finish(true)};
+    $("#rv-idk").onclick=()=>{if(!rv.done)finish(false)};
+    document.onkeydown=e=>{if($("#modal").innerHTML)return;if(/^[1-8]$/.test(e.key)&&!rv.done){const b=btns[+e.key-1];b&&tog(b)}else if(e.key==="Enter"){e.preventDefault();$("#rv-chk").click()}};
+  } else if((k==="type"||k==="final")&&rvScope.l3==="eng"){
+    const ti=$("#ti");if(!matchMedia("(pointer:coarse)").matches)ti.focus({preventScroll:true});
+    const S=rvSenses(v),hard=!!rvScope.l3hard;
+    const show=(hits)=>`<div class="rv-senses">${S.map((x,i)=>`<span class="${hits[i]?"hit":hard?"miss":""}">${esc(x.show)}</span>`).join("")}</div>`;
+    const done=()=>{ti.disabled=true;$("#rv-chk").textContent="Next";$("#rv-idk").hidden=true;$("#rv-chk").onclick=next;$("#rv-chk").focus({preventScroll:true})};
+    const check=()=>{if(rv.done){next();return}const raw=ti.value.trim();if(!raw)return;
+      const pieces=raw.split(/\s*(?:[,;\/]|\band\b|\bor\b)\s*/i).filter(Boolean);
+      const hits=S.map(x=>pieces.some(p=>senseHit(p,x.key)));const n=hits.filter(Boolean).length;
+      const good=hard?n===S.length:n>0;
+      if(good){reveal(true);$("#fb").insertAdjacentHTML("beforeend",show(hits)+(hard?"":`<div style="margin-top:4px;color:var(--muted)">you wrote “${esc(raw)}”</div>`));done();return}
+      // not matched: you may have meant it in other words, so you decide
+      ti.disabled=true;$("#rv-idk").hidden=true;$("#rv-chk").hidden=true;
+      $("#fb").className="fb";$("#fb").innerHTML=`<div class="rv-msg">${hard&&n?`You got ${n} of ${S.length}.`:"That doesn’t match its meanings."}</div><span class="gk" style="font-size:1.15rem">${gHTML(v.g)}</span>${show(hits)}
+        <div class="rv-self">you wrote “${esc(raw)}”. Did you mean the same thing?</div><div class="center"><button class="btn" id="rv-sno">✗ No, I missed it</button><button class="btn" id="rv-syes">✓ Yes, count it</button></div>`;
+      const pick=g=>{reveal(g);$("#fb").insertAdjacentHTML("beforeend",show(hits));$("#rv-chk").hidden=false;done()};
+      $("#rv-sno").onclick=()=>pick(false);$("#rv-syes").onclick=()=>pick(true);$("#rv-sno").focus({preventScroll:true})};
+    $("#rv-chk").onclick=check;ti.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check()}};
+    $("#rv-idk").onclick=()=>{if(rv.done)return;reveal(false);$("#fb").insertAdjacentHTML("beforeend",show(S.map(()=>false)));done()};
+    document.onkeydown=e=>{if(rv.done&&e.key==="Enter"&&e.target!==ti){e.preventDefault();next()}};
   } else if(k==="type"||k==="final"){
     const ti=$("#ti");wireKbd(ti,$("#pv"));
     const check=()=>{if(rv.done){next();return}const a=bare(toGreek(ti.value));if(!a)return;
       const good=v.lem.some(l=>bare(l)===a)||bare(v.h)===a;reveal(good);
       if(!good)$("#fb").insertAdjacentHTML("beforeend",`<div style="margin-top:4px;color:var(--muted)">you wrote <span class="gk">${esc(finalSigma(toGreek(ti.value)))}</span></div>`);
       ti.disabled=true;$("#rv-chk").textContent="Next";$("#rv-idk").hidden=true;$("#rv-chk").focus({preventScroll:true})};
-    $("#rv-chk").onclick=check;ti.onkeydown=e=>{if(e.key==="Enter")check()};
+    $("#rv-chk").onclick=check;ti.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check()}};
     $("#rv-idk").onclick=()=>{if(rv.done)return;reveal(false);ti.disabled=true;$("#rv-chk").textContent="Next";$("#rv-idk").hidden=true};
     document.onkeydown=e=>{if(rv.done&&e.key==="Enter"&&e.target!==ti){e.preventDefault();next()}};
   } else {
@@ -1873,8 +1989,8 @@ function rvWire(){document.querySelectorAll("[data-rvd]").forEach(b=>b.onclick=(
 function rvFinalDone(){
   const F=rv.final,all=F.miss.length===0;F.shown=true;
   $("#view").innerHTML=rvHead()+`<div class="card rv-sum"><p class="tag">FINAL CHECK DONE</p>
-    <div class="rv-sumgrid"><div><b>${F.ok}/${F.n}</b><span>written correctly</span></div><div><b>${F.miss.length}</b><span>back in the drill</span></div><div><b>${all?"✓":"…"}</b><span>${all?"set is sure":"keep going"}</span></div></div>
-    <p class="note" style="margin:10px auto 0;text-align:center">${all?"Every word in this set, written from memory. It’s yours.":`Missed: ${F.miss.map(id=>`<span class="gk">${esc(V[id].h)}</span>`).join(", ")}. ${isHard()?"They’re back in Hard words; clear them again, then retake the check.":"Drill them until they’re mastered, then take the final check again."}`}</p>
+    <div class="rv-sumgrid"><div><b>${F.ok}/${F.n}</b><span>${rvScope.l3==="greek"?"written correctly":"right"}</span></div><div><b>${F.miss.length}</b><span>back in the drill</span></div><div><b>${all?"✓":"…"}</b><span>${all?"set is sure":"keep going"}</span></div></div>
+    <p class="note" style="margin:10px auto 0;text-align:center">${all?rvScope.l3==="greek"?"Every word in this set, written from memory. It’s yours.":"Every word in this set, known cold. It’s yours.":`Missed: ${F.miss.map(id=>`<span class="gk">${esc(V[id].h)}</span>`).join(", ")}. ${isHard()?"They’re back in Hard words; clear them again, then retake the check.":"Drill them until they’re mastered, then take the final check again."}`}</p>
     <div class="center"><button class="btn primary" id="rv-go">${all?"Done":"Keep drilling"}</button></div></div>`;
   rvWire();rvWireSetup();
   if(all&&window.SFX){SFX.win&&SFX.win();window.UIFX&&UIFX.burst(document.querySelector(".rv-sum"))}
