@@ -1299,6 +1299,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 18, 2026</time><span>Review: the first time a word appears it’s now always “Pick every true meaning”, not plain multiple choice, so you can’t get a new word right by elimination. Getting it fully right skips only level 1; the word still has to pass levels 2 and 3 to be mastered.</span></li>
     <li><time>Dec 18, 2026</time><span>Verbs: a “More detail” button on every verb (in its entry and in the study panel after answers) explains how each principal part is built for that verb: augment, reduplication, tense sign and ending, sound changes like φ + σ → ψ, irregular roots, what tenses each part gives you, what to look for, and its imperfect.</span></li>
     <li><time>Dec 18, 2026</time><span>Keyboard shortcuts everywhere, shown as small key badges on the buttons (hidden on phones and tablets). Review check-ins and Flashcards: 1 = knew it, 2 = forgot (Space or Enter flips). 0 = I don’t know / Skip in Review, Quiz and Prepositions. Prepositions: 1–4 or 1–3 to answer. Declensions: 1–5 case, S/P number, M/F/N gender, Enter to check. Match and Memory: the letter on each tile. Daily matching: numbers pick the Greek, letters the meaning.</span></li>
     <li><time>Dec 15, 2026</time><span>Review, Pick all that apply: every true meaning of a word is now offered (up to six, with up to 10 boxes), so none can be left out, like “habit” for τρόπος.</span></li>
@@ -1752,8 +1753,8 @@ function typeIt(){
 
 /* ---------- Review: one adaptive, never-reset vocabulary run ----------
    Every word starts in the drill set. Each word climbs levels:
-     new → (multiple choice, Greek → English) → level 1 (English → Greek) → level 2 (type it) → mastered.
-   A new word you already know jumps straight to level 2. A miss drops it to the start and brings it back in a few questions.
+     new (pick every true meaning) → level 1 (Greek → English) → level 2 (English → Greek) → level 3 (pick / type / write) → mastered.
+   A new word you already know skips level 1 (and level 2 too when level 3 isn't "pick all"). A miss drops it to the start and brings it back in a few questions.
    Mastered words leave the drill set, then come back for a quick flashcard check after 2 days, then 5, 12, 30, 60…
    Progress is kept separately from everything else and has no reset button. */
 const RV_KEY=v=>v.les+":"+v.h;
@@ -1887,7 +1888,8 @@ function rvNext(){
   const v=rvPick();rv.cur=v;rv.done=false;rv.flip=false;if(!v)return;
   const r=rvRec(v);
   rv.kind=rv.final&&rv.final.q.length&&rv.final.q[0]===v.id?"final":isHard()?(RVH.left[v.id]>=3?"g2e":RVH.left[v.id]===2?"e2g":"type"):!r?"new":rvDue(r)?"check":r.s>=2?"type":r.s===1?"e2g":"g2e";
-  if(rv.kind==="new"||rv.kind==="g2e")rv.opts=rvOpts(v,"g2e");else if(rv.kind==="e2g")rv.opts=rvOpts(v,"e2g");else rv.opts=null;
+  // a word's first appearance is always "pick every true meaning": plain multiple choice can be won by elimination
+  if(rv.kind==="g2e")rv.opts=rvOpts(v,"g2e");else if(rv.kind==="e2g")rv.opts=rvOpts(v,"e2g");else rv.opts=null;
   rv.popts=null;rv.recent.push(v.id);if(rv.recent.length>6)rv.recent.shift();
 }
 function rvGrade(v,good){
@@ -1904,7 +1906,8 @@ function rvGrade(v,good){
     if(kind==="check"){r.iv=Math.min(Math.round((r.iv||2)*2.5),120);r.due=now+r.iv*DAY*(.85+Math.random()*.3);r.s=MASTER}
     else if(kind==="final"){r.s=MASTER;r.iv=Math.max(r.iv||2,2);if(!r.due||r.due<now)r.due=now+r.iv*DAY}
     else{
-      r.s=first&&rvScope.skip?2:r.s+1;
+      // a first-time word you already know skips level 1; it still has to pass levels 2 and 3
+      r.s=first&&rvScope.skip?(kind==="new"&&rvScope.l3==="pick"?1:2):r.s+1;
       if(r.s>=MASTER){r.s=MASTER;r.iv=r.iv?r.iv:2;r.due=now+r.iv*DAY*(.75+Math.random()*.5);rv.sess.grad++}
       else r.nq=RV.q+(r.s===1?4:7)+Math.floor(Math.random()*3);
     }
@@ -1938,7 +1941,7 @@ function rvSetup(){
     <div class="chiprow"><span class="lbl">LEVEL 3</span>${Object.entries(L3_NAME).map(([k,l])=>`<button class="chip" data-rv3="${k}" aria-pressed="${rvScope.l3===k}">${l}</button>`).join("")}</div>
     ${rvScope.l3==="eng"?`<div class="chiprow"><span class="lbl">STRICTNESS</span><button class="chip" data-rvh="0" aria-pressed="${!rvScope.l3hard}">Normal · one meaning</button><button class="chip" data-rvh="1" aria-pressed="${!!rvScope.l3hard}">Hard · every meaning</button></div>`:""}
     <p class="note">${rvScope.l3==="pick"?"Level 3 and the final check show the Greek with 8 English meanings: tick every one that’s true. Every true meaning is offered (up to six), so you’ll always be able to get them all.":rvScope.l3==="eng"?`Level 3 and the final check show the Greek; type ${rvScope.l3hard?"every meaning, separated by commas":"any one of its meanings"} in English. Spelling slips are forgiven, and if you meant the right thing in other words you can count it yourself.`:"Level 3 and the final check show the English; write the Greek dictionary form."}</p>
-    <label class="rv-tog"><input type="checkbox" id="rv-skip" ${rvScope.skip?"checked":""}> Let words I already know skip ahead <small>(off = every word climbs all three levels)</small></label>
+    <label class="rv-tog"><input type="checkbox" id="rv-skip" ${rvScope.skip?"checked":""}> Let words I already know skip ahead <small>(a new word you get fully right skips level 1; off = every word climbs all three levels)</small></label>
     ${rvScope.src==="hard"?`<p class="note"><b>Hard words</b> are built from your runs: when you finish a run, every word that took you more than one try goes here. Each needs ${HARD_N} right in a row to clear (recognize it, recall it, then level 3: ${L3_NAME[rvScope.l3].toLowerCase()}), and a miss sends it back to the start. Words you haven’t cleared stay when the next run adds more.${RVH.made?` Last built ${new Date(RVH.made).toLocaleDateString(undefined,{month:"short",day:"numeric"})} from “${esc(RVH.from)}”.`:""}</p>`:""}${rvScope.src==="core"?`<p class="note"><b>Quick review</b> covers every lesson but only its most important, most common words (${CORESET.size} of ${V.length}): the core verbs, nouns, pronouns, prepositions and little words you meet constantly in Attic prose.</p>`:""}<p class="note">Your progress on each word is shared by every set, so mastering a word here counts everywhere.</p>
    </div></details>`;
 }
@@ -1990,7 +1993,7 @@ function rvHead(){
     ${tough.length?`<details class="rv-tough"><summary>Toughest right now</summary><div>${tough.map(([v,r])=>`<button class="chip" data-rvd="${v.id}"><span class="gk">${esc(v.h)}</span> <small>×${r.m}</small></button>`).join("")}</div></details>`:""}
   </div>`;
 }
-const RV_LABEL={final:"Final check · Write it, no hints",new:"New word",g2e:"Level 1 · Greek → English",e2g:"Level 2 · English → Greek",type:"Level 3 · Write it",check:"Check-in · Do you still know it?"};
+const RV_LABEL={final:"Final check · Write it, no hints",new:"New word · Pick every true meaning",g2e:"Level 1 · Greek → English",e2g:"Level 2 · English → Greek",type:"Level 3 · Write it",check:"Check-in · Do you still know it?"};
 const rvLabel=k=>k!=="type"&&k!=="final"||rvScope.l3==="greek"?RV_LABEL[k]:(k==="final"?"Final check · ":"Level 3 · ")+(rvScope.l3==="pick"?"Pick every true meaning":rvScope.l3hard?"Type every meaning":"Type the meaning");
 function rvPips(v){const r=rvRec(v),s=!r?0:rv.kind==="check"?MASTER:r.s;return `<span class="rv-pips">${[0,1,2].map(i=>`<i class="${i<s?"on":""}"></i>`).join("")}</span>`}
 function rvRunDone(){
@@ -2035,12 +2038,13 @@ function reviewTab(){
     return}
   const k=rv.kind,{main}=splitCf(v.m);
   let body="";
-  if(k==="new"||k==="g2e"||k==="e2g"){
+  const isPick=k==="new"||((k==="type"||k==="final")&&rvScope.l3==="pick");
+  if(k==="g2e"||k==="e2g"){
     const g2e=k!=="e2g";
     body=`${g2e?`<div class="big">${gHTML(v.g)}</div>`:`<div class="big eng">${esc(main)}</div>`}
       <div class="opts">${rv.opts.map((o,i)=>`<button class="opt ${g2e?"":"gk"}" data-i="${i}"><span class="k">${i+1}</span> ${g2e?esc(full(o.m)):esc(o.h)}</button>`).join("")}</div>
       <div class="fb" id="fb"></div><div class="center"><button class="btn" id="rv-nx"><span class="k">0</span>I don’t know</button></div>`;
-  } else if((k==="type"||k==="final")&&rvScope.l3==="pick"){
+  } else if(isPick){
     if(!rv.popts)rv.popts=rvPickOpts(v);
     body=`<div class="big">${gHTML(v.g)}</div><p class="note" style="text-align:center;margin:4px auto 0">Tick every meaning that’s true. There can be more than one.${rvSenses(v).length>6?` It has ${rvSenses(v).length} meanings; 6 are shown.`:""}</p>
       <div class="opts multi">${rv.popts.map((o,i)=>`<button class="opt pick" data-i="${i}" aria-pressed="false"><span class="k">${(i+1)%10}</span><span class="box"></span><span class="t">${esc(o.show)}</span></button>`).join("")}</div>
@@ -2059,7 +2063,7 @@ function reviewTab(){
   }
   const left=rv.final?rv.final.q.length:Math.max(1,20-rv.sess.n);
   $("#view").innerHTML=rvHead()+`<div class="card rv-card"><div class="rv-top"><span class="tag">${rvLabel(k)}</span>${rvPips(v)}</div><div class="lemma">Lesson ${v.les} · ${POS[v.pos].replace(/s$/,"").toLowerCase()}</div>${body}</div>
-    <div class="kbdhint">${(k==="type"||k==="final")&&rvScope.l3==="pick"?"Keys: 1–9 and 0 to tick · Enter to check · Enter again for next":k==="type"||k==="final"?"Enter to check · Enter again for next":k==="check"?"1 = knew it · 2 = forgot it · Space to flip · Enter for next":"Keys: 1–4 to answer · 0 = I don’t know · Enter for next"} · ${rv.final?`${left} left in the final check`:`${left} to the end of this round`}</div>`;
+    <div class="kbdhint">${isPick?"Keys: 1–9 and 0 to tick · Enter to check · Enter again for next":k==="type"||k==="final"?"Enter to check · Enter again for next":k==="check"?"1 = knew it · 2 = forgot it · Space to flip · Enter for next":"Keys: 1–4 to answer · 0 = I don’t know · Enter for next"} · ${rv.final?`${left} left in the final check`:`${left} to the end of this round`}</div>`;
   rvWire();rvWireSetup();
   const reveal=(good)=>{rv.done=true;rvGrade(v,good);
     $("#fb").className="fb "+(good?"ok":"no");
@@ -2075,7 +2079,7 @@ function reviewTab(){
     document.querySelectorAll(".rv-card .opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
     $("#rv-nx").onclick=()=>{if(!rv.done){document.querySelectorAll(".rv-card .opt").forEach(b=>{if(rv.opts[+b.dataset.i]===v)b.classList.add("ok");b.disabled=true});reveal(false);$("#rv-nx").textContent="Next";$("#rv-nx").className="btn primary"}else next()};
     document.onkeydown=e=>{if($("#modal").innerHTML)return;if(/^[1-4]$/.test(e.key)&&!rv.done)answer(+e.key-1);else if(e.key==="0"&&!rv.done)$("#rv-nx").click();else if(e.key==="Enter"&&rv.done)next()};
-  } else if((k==="type"||k==="final")&&rvScope.l3==="pick"){
+  } else if(isPick){
     const btns=[...document.querySelectorAll(".rv-card .opt.pick")];
     const tog=b=>{if(rv.done)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");window.SFX&&SFX.tick&&SFX.tick()};
     btns.forEach(b=>b.onclick=()=>tog(b));
