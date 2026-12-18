@@ -1149,6 +1149,13 @@ header.top h1{display:flex;align-items:center;gap:10px}
 .tile,.mcard,.mt{position:relative}.k.tk{position:absolute;top:5px;left:5px;margin:0;color:var(--muted);opacity:.75}.mcard.down .k.tk{color:#9c93b3}
 @media (pointer:coarse){.k{display:none!important}}
 @media (pointer:fine){.mt:has(.tk){padding-left:30px;padding-right:30px}.labscope .tile:has(.tk),.labscope .mcard:has(.tk){padding-top:24px}}
+.labscope .vm{display:flex;flex-direction:column;gap:10px;margin-top:12px;text-align:left}
+.labscope .vm-part{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;background:var(--panel2)}
+.labscope .vm-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:6px}
+.labscope .vm-n{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.labscope .vm-f{font-size:1.25rem}
+.labscope .vm-build{font-size:1.02rem;padding:6px 10px;border-radius:8px;background:rgba(185,163,255,.08);display:inline-block;margin:2px 0 4px}
+.labscope .vm-why{margin:4px 0;font-size:.9rem}.labscope .vm-l{margin:4px 0;font-size:.84rem;color:var(--muted)}.labscope .vm-l b{color:var(--ink);font-weight:600}
+.labscope .vm-gen{border:1px dashed var(--rule);border-radius:10px;padding:10px 14px;font-size:.88rem}.labscope .vm-gen summary{cursor:pointer;color:var(--accent);font-weight:600}
 .labscope .rv-tog{display:flex;align-items:center;gap:8px;font-size:.85rem;flex-wrap:wrap}
 .labscope .rv-tog input{accent-color:var(--accent);width:16px;height:16px}
 .labscope .rv-tog small{color:var(--muted)}
@@ -1292,6 +1299,7 @@ header.top h1{display:flex;align-items:center;gap:10px}
   <h2 class="set-h2">Edit history</h2>
   <section class="set-group">
    <ol class="log">
+    <li><time>Dec 18, 2026</time><span>Verbs: a “More detail” button on every verb (in its entry and in the study panel after answers) explains how each principal part is built for that verb: augment, reduplication, tense sign and ending, sound changes like φ + σ → ψ, irregular roots, what tenses each part gives you, what to look for, and its imperfect.</span></li>
     <li><time>Dec 18, 2026</time><span>Keyboard shortcuts everywhere, shown as small key badges on the buttons (hidden on phones and tablets). Review check-ins and Flashcards: 1 = knew it, 2 = forgot (Space or Enter flips). 0 = I don’t know / Skip in Review, Quiz and Prepositions. Prepositions: 1–4 or 1–3 to answer. Declensions: 1–5 case, S/P number, M/F/N gender, Enter to check. Match and Memory: the letter on each tile. Daily matching: numbers pick the Greek, letters the meaning.</span></li>
     <li><time>Dec 15, 2026</time><span>Review, Pick all that apply: every true meaning of a word is now offered (up to six, with up to 10 boxes), so none can be left out, like “habit” for τρόπος.</span></li>
     <li><time>Dec 15, 2026</time><span>New Stats tab (Dictionary): every game now quietly records which words you get right and miss, in one central place. See your struggling, shaky and solid words, how each lesson and game is going, and “Stats since” the day they started. Quiz, Type It, Match and Memory now show struggling words more often (switch off in Stats), and every game and Review have a new “Struggling” word source. Reset clears the stats and restarts the date, with options to also empty the Missed pile and Review progress.</span></li>
@@ -1462,19 +1470,100 @@ function presAct(v){
 }
 function presTable(v){const F=presAct(v);if(!F)return "";
   return `<table class="dt"><tr><th colspan="2">PRESENT ACTIVE INDICATIVE</th></tr>${F.map((f,i)=>`<tr><th>${PERS6[i].toUpperCase()}</th><td class="gk">${esc(f)}</td></tr>`).join("")}</table>`}
+/* ---------- verbs: "More detail" — how each principal part is built and what it gives you ---------- */
+// per verb: [imperfect, 1st-part note, 2nd, 3rd, 4th]; "=" separates the build formula from a comment
+const VMORE={
+"γράφω":["ἔγραφον","stem γραφ-","γραφ + σ + ω → γράψω = φ + σ makes ψ","ἐ + γραφ + σα → ἔγραψα = 1st aorist; φ + σ makes ψ","γε + γραφ + α → γέγραφα = reduplication: first consonant γ + ε; ending -α with no κ (2nd perfect)"],
+"ἐθέλω":["ἤθελον","stem ἐθελ-","ἐθελ + η + σ + ω → ἐθελήσω = the stem adds η before the σ","ἠ + θελη + σα → ἠθέλησα = the verb starts with a vowel, so the augment lengthens it: ε → η","ἠθελη + κα → ἠθέληκα = vowel start: “reduplication” is just the same lengthening as the augment (ε → η)"],
+"θύω":["ἔθυον","stem θυ-","θυ + σ + ω → θύσω","ἐ + θυ + σα → ἔθυσα","τε + θυ + κα → τέθυκα = θ is aspirated, so it reduplicates with plain τ"],
+"κλέπτω":["ἔκλεπτον","stem κλεπ-; the -πτω present comes from a labial (π, β, φ) stem","κλεπ + σ + ω → κλέψω = π + σ makes ψ","ἐ + κλεπ + σα → ἔκλεψα","κε + κλοφ + α → κέκλοφα = κ + ε reduplication; stem vowel ε → ο and π → φ (aspirated perfect)"],
+"παιδεύω":["ἐπαίδευον","stem παιδευ-: the model regular verb","παιδευ + σ + ω → παιδεύσω","ἐ + παιδευ + σα → ἐπαίδευσα","πε + παιδευ + κα → πεπαίδευκα = π + ε reduplication, then -κα (1st perfect)"],
+"σπεύδω":["ἔσπευδον","stem σπευδ-","σπευδ + σ + ω → σπεύσω = a dental (τ, δ, θ) drops before σ","ἐ + σπευδ + σα → ἔσπευσα = δ drops before σ",""],
+"φυλάττω":["ἐφύλαττον","stem φυλακ-; Attic -ττω presents come from κ, γ or χ stems","φυλακ + σ + ω → φυλάξω = κ + σ makes ξ","ἐ + φυλακ + σα → ἐφύλαξα","πε + φυλακ + α → πεφύλαχα = φ reduplicates as π; κ → χ (aspirated perfect)"],
+"πέμπω":["ἔπεμπον","stem πεμπ-","πεμπ + σ + ω → πέμψω = π + σ makes ψ","ἐ + πεμπ + σα → ἔπεμψα","πε + πομπ + α → πέπομφα = stem vowel ε → ο and π → φ (aspirated perfect)"],
+"ἀκούω":["ἤκουον","stem ἀκου-","ἀκου + σ + ομαι → ἀκούσομαι = a deponent future: middle endings, active meaning (“I will hear”)","ἠ + κου + σα → ἤκουσα = vowel start: augment lengthens α → η","ἀκ + ηκο + α → ἀκήκοα = irregular “Attic reduplication”: the first syllable ἀκ- is repeated and the next vowel lengthened; no κ"],
+"βλάπτω":["ἔβλαπτον","stem βλαβ-; -πτω from a labial stem","βλαβ + σ + ω → βλάψω = β + σ makes ψ","ἐ + βλαβ + σα → ἔβλαψα","βε + βλαφ + α → βέβλαφα = β + ε reduplication; β → φ (aspirated perfect)"],
+"κελεύω":["ἐκέλευον","stem κελευ-, regular like παιδεύω","κελευ + σ + ω → κελεύσω","ἐ + κελευ + σα → ἐκέλευσα","κε + κελευ + κα → κεκέλευκα"],
+"ἀλλάττω":["ἤλλαττον","stem ἀλλαγ-; -ττω from a γ stem","ἀλλαγ + σ + ω → ἀλλάξω = γ + σ makes ξ","ἠ + λλαγ + σα → ἤλλαξα = augment lengthens α → η","ἠλλαχ + α → ἤλλαχα = vowel start: lengthened like the augment; γ → χ (aspirated perfect)"],
+"διώκω":["ἐδίωκον","stem διωκ-","διωκ + σ + ω → διώξω = κ + σ makes ξ","ἐ + διωκ + σα → ἐδίωξα","δε + διωκ + α → δεδίωχα = δ + ε reduplication; κ → χ"],
+"ἔχω":["εἶχον","stem ἐχ- (originally σεχ-, which is why the forms jump around)","ἕξω (“will have”) or σχήσω (“will get”) = ἐχ + σ → ἑξ-: the rough breathing reappears","ἐ + σχ + ον → ἔσχον = 2nd aorist: a short, different stem σχ- with -ον endings","ἐ + σχη + κα → ἔσχηκα = stems starting with two consonants like σχ- take only ἐ- instead of reduplication"],
+"μέλλω":["ἔμελλον or ἤμελλον","stem μελλ-","μελλ + η + σ + ω → μελλήσω = adds η","ἐ + μελλη + σα → ἐμέλλησα (also ἠμέλλησα)",""],
+"χαίρω":["ἔχαιρον","stem χαιρ-","χαιρ + η + σ + ω → χαιρήσω = adds η","no active aorist; Attic uses the aorist passive ἐχάρην (from the 6th part, later)","κε + χαρη + κα → κεχάρηκα = χ is aspirated, so it reduplicates with plain κ"],
+"εὑρίσκω":["ηὕρισκον or εὕρισκον","stem εὑρ- plus the present suffix -ισκ-","εὑρ + η + σ + ω → εὑρήσω = the -ισκ- drops; adds η","ηὗρον / εὗρον = 2nd aorist (-ον) on the bare stem εὑρ-; Attic often leaves ευ unaugmented","ηὕρηκα / εὕρηκα = lengthening instead of reduplication. εὕρηκα = “I have found (it)!”"],
+"λείπω":["ἔλειπον","stem λειπ- (it shifts λειπ- / λιπ- / λοιπ-)","λειπ + σ + ω → λείψω","ἐ + λιπ + ον → ἔλιπον = 2nd aorist: ει → ι and -ον endings. Compare the imperfect ἔλειπον: only ει vs ι tells them apart!","λε + λοιπ + α → λέλοιπα = ει → οι in the perfect; ending -α (2nd perfect)"],
+"ἀπολείπω":["ἀπέλειπον","ἀπο + λείπω","ἀπο + λειψω → ἀπολείψω","ἀπ + έ + λιπον → ἀπέλιπον = in a compound the augment goes after the prefix, and ἀπο- loses its ο before the ε","ἀπο + λέ + λοιπα → ἀπολέλοιπα = reduplication also goes after the prefix"],
+"δουλεύω":["ἐδούλευον","stem δουλευ-, regular like παιδεύω","δουλευ + σ + ω → δουλεύσω","ἐ + δουλευ + σα → ἐδούλευσα","δε + δουλευ + κα → δεδούλευκα"],
+"λέγω":["ἔλεγον","stem λεγ-; the other parts come from different roots","ἐρῶ (root ἐρ-, a contract future: ἐρῶ, ἐρεῖς, ἐρεῖ) or λεγ + σ + ω → λέξω","εἶπον = 2nd aorist from yet another root (εἰπ-); also ἔλεξα (1st aorist of λεγ-)","εἴρηκα = from the ἐρ- root: ει + ρη + κα"],
+"πράττω":["ἔπραττον","stem πραγ-; -ττω from a γ stem","πραγ + σ + ω → πράξω = γ + σ makes ξ","ἐ + πραγ + σα → ἔπραξα","πε + πραγ + α → πέπραχα (“have done”, aspirated) or πέπραγα (“have fared”)"],
+"φεύγω":["ἔφευγον","stem φευγ- (short form φυγ-)","φευγ + σ + ομαι → φεύξομαι = deponent future; γ + σ makes ξ","ἐ + φυγ + ον → ἔφυγον = 2nd aorist: ευ → υ, -ον endings","πε + φευγ + α → πέφευγα = φ reduplicates as π"],
+"πείθω":["ἔπειθον","stem πειθ-","πειθ + σ + ω → πείσω = θ drops before σ","ἐ + πειθ + σα → ἔπεισα","πε + πειθ + κα → πέπεικα = θ drops before κ"],
+"τρέπω":["ἔτρεπον","stem τρεπ-","τρεπ + σ + ω → τρέψω = π + σ makes ψ","ἐ + τρεπ + σα → ἔτρεψα","τε + τροφ + α → τέτροφα = ε → ο and π → φ (aspirated perfect)"],
+"εἰμί":["ἦ or ἦν","an irregular -μι verb: present εἰμί, εἶ, ἐστί(ν), ἐσμέν, ἐστέ, εἰσί(ν)","ἐσ + ομαι → ἔσομαι = middle endings (ἔσῃ, ἔσται…)","none: εἰμί has no aorist","none: εἰμί has no perfect"],
+"λύω":["ἔλυον","stem λυ-: the model verb in the textbook","λυ + σ + ω → λύσω","ἐ + λυ + σα → ἔλυσα","λε + λυ + κα → λέλυκα"],
+"βλέπω":["ἔβλεπον","stem βλεπ-","βλεπ + σ + ομαι → βλέψομαι = deponent future; π + σ makes ψ","ἐ + βλεπ + σα → ἔβλεψα",""],
+"πλήττω":["ἔπληττον","stem πληγ-; -ττω from a γ stem","πληγ + σ + ω → πλήξω","ἐ + πληγ + σα → ἔπληξα","πε + πληγ + α → πέπληγα = 2nd perfect, not aspirated"],
+"ἐπιπλήττω":["ἐπέπληττον","ἐπι + πλήττω","ἐπι + πληξω → ἐπιπλήξω","ἐπ + έ + πληξα → ἐπέπληξα = augment after the prefix; ἐπι- loses its ι before the ε","ἐπι + πέ + πληγα → ἐπιπέπληγα"],
+"φέρω":["ἔφερον","stem φερ-; φέρω uses three different roots","οἴσω = from the root οἰ-: nothing like φέρω, so memorize it","ἤνεγκα (1st aorist without σ) or ἤνεγκον (2nd aorist) = from the root ἐνεκ- / ἐνεγκ-; augment ε → η","ἐνήνοχα = Attic reduplication of ἐνεκ-: ἐν + ηνοχ + α"],
+"ἁρπάζω":["ἥρπαζον","stem ἁρπαδ- (most -ζω verbs have a dental stem)","ἁρπαδ + σ + ω → ἁρπάσω = δ drops before σ","ἡ + ρπαδ + σα → ἥρπασα = augment α → η; the rough breathing stays","ἡρπαδ + κα → ἥρπακα = lengthening instead of reduplication; δ drops before κ"],
+"βάλλω":["ἔβαλλον","stem βαλ-; the λλ is only in the present","βαλ + έω → βαλῶ = a liquid future (λ, μ, ν, ρ stems): no σ; it contracts like -έω (βαλῶ, βαλεῖς, βαλεῖ)","ἐ + βαλ + ον → ἔβαλον = 2nd aorist: one λ, -ον endings. Compare the imperfect ἔβαλλον!","βε + βλη + κα → βέβληκα = the stem switches to βλη-"],
+"γελάω":["ἐγέλων","stem γελα-, an α-contract","γελα + σ + ομαι → γελάσομαι = deponent future; the α stays short (no η)","ἐ + γελα + σα → ἐγέλασα",""],
+"δηλόω":["ἐδήλουν","stem δηλο-, an ο-contract","δηλο + σ + ω → δηλώσω = contract verbs lengthen their vowel before σ: ο → ω","ἐ + δηλω + σα → ἐδήλωσα","δε + δηλω + κα → δεδήλωκα"],
+"κομίζω":["ἐκόμιζον","stem κομιδ-","κομιῶ = the Attic future of -ίζω verbs: no σ, contracts like -έω (κομιῶ, κομιεῖς, κομιεῖ)","ἐ + κομιδ + σα → ἐκόμισα = δ drops before σ","κε + κομιδ + κα → κεκόμικα = δ drops before κ"],
+"τιμάω":["ἐτίμων","stem τιμα-, an α-contract","τιμα + σ + ω → τιμήσω = α lengthens to η before σ","ἐ + τιμη + σα → ἐτίμησα","τε + τιμη + κα → τετίμηκα"],
+"φιλέω":["ἐφίλουν","stem φιλε-, an ε-contract","φιλε + σ + ω → φιλήσω = ε lengthens to η before σ","ἐ + φιλη + σα → ἐφίλησα","πε + φιλη + κα → πεφίληκα = φ reduplicates as π"],
+"ὠφελέω":["ὠφέλουν","stem ὠφελε-, an ε-contract","ὠφελη + σ + ω → ὠφελήσω","ὠφελη + σα → ὠφέλησα = ω is already long, so the augment can’t be seen","ὠφελη + κα → ὠφέληκα = no visible reduplication either"],
+"ποιέω":["ἐποίουν","stem ποιε-, an ε-contract","ποιη + σ + ω → ποιήσω","ἐ + ποιη + σα → ἐποίησα","πε + ποιη + κα → πεποίηκα"],
+"προσβάλλω":["προσέβαλλον","πρός + βάλλω","προσ + βαλῶ → προσβαλῶ = liquid future","προσ + έ + βαλον → προσέβαλον = augment after the prefix (πρός keeps its σ)","προσ + βέ + βληκα → προσβέβληκα"],
+"προσποιέω":["προσεποίουν","πρός + ποιέω","προσ + ποιήσω → προσποιήσω","προσ + ε + ποίησα → προσεποίησα = augment after the prefix","προσ + πε + ποίηκα → προσπεποίηκα"],
+"ἀγγέλλω":["ἤγγελλον","stem ἀγγελ-; λλ only in the present","ἀγγελ + έω → ἀγγελῶ = liquid future: no σ, contracts like -έω","ἠ + γγειλ + α → ἤγγειλα = liquid aorist: no σ, so the stem vowel lengthens instead (ε → ει); augment α → η","ἠγγελ + κα → ἤγγελκα = vowel start: lengthened like the augment"],
+"ἐρωτάω":["ἠρώτων","stem ἐρωτα-, an α-contract","ἐρωτη + σ + ω → ἐρωτήσω = α → η before σ","ἠ + ρωτη + σα → ἠρώτησα = augment ε → η","ἠρωτη + κα → ἠρώτηκα = vowel start: lengthened like the augment"],
+"πωλέω":["ἐπώλουν","stem πωλε-, an ε-contract","πωλη + σ + ω → πωλήσω","ἐ + πωλη + σα → ἐπώλησα","πε + πωλη + κα → πεπώληκα"],
+"λαμβάνω":["ἐλάμβανον","stem λαβ-; the present adds μ and -αν-: λα‑μ‑β‑άν‑ω","ληβ + σ + ομαι → λήψομαι = deponent future; stem ληβ-, β + σ makes ψ","ἐ + λαβ + ον → ἔλαβον = 2nd aorist on the bare stem λαβ-","εἴληφα = irregular: εἰ- instead of reduplication, stem ληβ- with β → φ"],
+"συλλαμβάνω":["συνελάμβανον","σύν + λαμβάνω; συν- becomes συλ- before λ","συλ + λήψομαι → συλλήψομαι = deponent future","συν + έ + λαβον → συνέλαβον = augment after the prefix, and συλ- turns back into συν- before the vowel","συν + είληφα → συνείληφα"],
+"μένω":["ἔμενον","stem μεν-","μεν + έω → μενῶ = liquid future: no σ, contracts like -έω","ἐ + μειν + α → ἔμεινα = liquid aorist: no σ; ε lengthens to ει","με + μενη + κα → μεμένηκα = adds η, like ἐθελήσω"],
+"ζητέω":["ἐζήτουν","stem ζητε-, an ε-contract","ζητη + σ + ω → ζητήσω","ἐ + ζητη + σα → ἐζήτησα","ἐ + ζητη + κα → ἐζήτηκα = ζ counts as two consonants (σδ), so it takes ἐ- instead of reduplication"],
+"ῥίπτω":["ἔρριπτον","stem ῥιφ-; -πτω from a labial stem","ῥιφ + σ + ω → ῥίψω","ἐ + ρρ + ιφ + σα → ἔρριψα = initial ρ doubles after the augment","ἐ + ρρ + ιφ + α → ἔρριφα = ρ takes ἐ- with a doubled ρ instead of reduplication"],
+"ἀποθνῄσκω":["ἀπέθνῃσκον","ἀπό + θνῄσκω; stem θαν- / θνη-, with the -ισκ- present suffix","ἀπο + θαν + έομαι → ἀποθανοῦμαι = liquid deponent future: no σ, contracts (-οῦμαι)","ἀπ + έ + θαν + ον → ἀπέθανον = 2nd aorist; augment after the prefix","τε + θνη + κα → τέθνηκα = the perfect drops the prefix (“I am dead”); θ reduplicates as τ"],
+"ἀποκτείνω":["ἀπέκτεινον","ἀπό + κτείνω; stem κτεν-","ἀπο + κτεν + έω → ἀποκτενῶ = liquid future: no σ","ἀπ + έ + κτειν + α → ἀπέκτεινα = liquid aorist: no σ; ε → ει","ἀπ + έ + κτον + α → ἀπέκτονα = ἐ- instead of reduplication, ε → ο, ending -α (2nd perfect)"],
+"φοβέω":["ἐφόβουν","stem φοβε-, an ε-contract","φοβη + σ + ω → φοβήσω","ἐ + φοβη + σα → ἐφόβησα","πε + φοβη + κα → πεφόβηκα = φ reduplicates as π"],
+"ἄγω":["ἦγον","stem ἀγ-","ἀγ + σ + ω → ἄξω = γ + σ makes ξ","ἠ + γαγ + ον → ἤγαγον = 2nd aorist with a reduplicated stem ἀγαγ-; augment α → η","ἠγ + α → ἦχα = vowel start: lengthened like the augment; γ → χ (aspirated perfect)"],
+"ὁράω":["ἑώρων","stem ὁρα-; the imperfect has a double augment ἑ + ω","ὀπ + σ + ομαι → ὄψομαι = from another root (ὀπ-, as in “optic”); deponent future","εἶδον = 2nd aorist from a third root (ἰδ-, as in “idea”): augment ε + ι → ει","ἑορα + κα → ἑόρακα or ἑώρακα = ἑ- reduplication of the ὁρα- stem"]
+};
+const VPART=[
+ {n:"1st part · present",gives:"Present tense (active and middle/passive, every mood) and the imperfect: augment + present stem + -ον, -ες, -ε(ν)…",look:"No augment and no σ: just the stem + -ω (or -ομαι)."},
+ {n:"2nd part · future",gives:"Future active and future middle. (The future passive comes from the 6th part, later.)",look:"σ right before the ending, often hidden in ψ (π, β, φ + σ) or ξ (κ, γ, χ + σ). Liquid verbs (stems in λ, μ, ν, ρ) have no σ and a circumflex -ῶ. A future in -σομαι with an active meaning is a “deponent future”."},
+ {n:"3rd part · aorist",gives:"Aorist active and aorist middle, in every mood. Only the indicative keeps the augment: ἔλυσα, but λῦσαι, λύσας.",look:"Augment + σα (1st aorist), or augment + a different, shorter stem + -ον (2nd aorist, with imperfect-style endings). Liquid aorists have -α with no σ and a lengthened stem vowel."},
+ {n:"4th part · perfect active",gives:"Perfect active (a finished action with a lasting result: “I have written”) and the pluperfect active: augment + reduplicated stem + -η, -ης, -ει(ν)…",look:"Reduplication: the first consonant + ε (λέ-λυκα); φ, θ, χ repeat as π, τ, κ. A vowel start lengthens instead, like an augment; ζ, ξ, ψ, ρ and most two-consonant starts take only ἐ-. Then -κα (1st perfect) or -α (2nd perfect, often with φ or χ)."},
+ {n:"5th part · perfect middle/passive",gives:"Perfect and pluperfect middle/passive.",look:"Reduplication like the 4th part, with endings -μαι, -σαι, -ται… and no κ."}
+];
+const AUG=`<p><b>Augment</b> (past tenses, indicative only: imperfect, aorist, pluperfect). Before a consonant add <span class="gk">ἐ-</span> (syllabic augment: <span class="gk">λύω → ἔλυον</span>). Before a vowel, lengthen it (temporal augment): <span class="gk">α, ε → η · ο → ω · αι → ῃ · οι → ῳ · αυ, ευ → ηυ</span>; <span class="gk">η, ω</span> and long <span class="gk">ι, υ</span> can’t change. In a compound the augment goes after the prefix, and a final vowel of the prefix drops: <span class="gk">ἀπο + ἔλιπον → ἀπέλιπον</span>.</p>
+ <p><b>Reduplication</b> (perfect and pluperfect, every mood). Repeat the first consonant with <span class="gk">ε</span>: <span class="gk">λέλυκα</span>. Aspirates repeat as plain stops: <span class="gk">φ → πε-, θ → τε-, χ → κε-</span>. A vowel start lengthens like the augment (<span class="gk">ἠθέληκα</span>); <span class="gk">ζ, ξ, ψ, ρ</span> and most two-consonant starts take only <span class="gk">ἐ-</span> (<span class="gk">ἐζήτηκα, ἔρριφα</span>).</p>`;
+const gkWrap=t=>esc(t).replace(/[\u0370-\u03ff\u1f00-\u1fff][\u0370-\u03ff\u1f00-\u1fff\u0300-\u036f’ ‑\-]*/g,m=>{const tr=m.match(/[\s\-‑]+$/);const core=tr?m.slice(0,-tr[0].length):m;return `<span class="gk">${core}</span>${tr?tr[0]:""}`});
+function verbMoreHTML(v){
+  const M=VMORE[v.h];if(!M)return "";
+  const pp=gPlain(v.g).split(/,\s*/);
+  const rows=pp.map((p,i)=>{const P=VPART[i];if(!P)return "";const note=M[i+1]||"",none=p.trim()==="—"||/^(none|no )/.test(note);
+    const [build,why]=note.split(" = ");
+    return `<div class="vm-part"><div class="vm-head"><span class="vm-n">${P.n}</span><span class="gk vm-f">${esc(p)}</span></div>
+      ${none?`<p class="vm-why">${note?gkWrap(note):"This verb has no form for this part in common use."}</p>`:`
+      ${build?`<div class="vm-build">${gkWrap(build)}</div>`:""}${why?`<p class="vm-why">${gkWrap(why)}</p>`:""}
+      ${i===0?`<p class="vm-why">Imperfect: <span class="gk">${esc(M[0])}</span></p>`:""}
+      <p class="vm-l"><b>Gives you:</b> ${P.gives}</p><p class="vm-l"><b>Look for:</b> ${P.look}</p>`}</div>`}).join("");
+  return `<div class="vm">${rows}<details class="vm-gen"><summary>Augment, reduplication and finding the stem</summary>${AUG}<p>To find the stem, take a part apart: present → drop <span class="gk">-ω</span>; future → drop <span class="gk">-σω</span>; aorist → drop the augment and <span class="gk">-σα</span> or <span class="gk">-ον</span>; perfect → drop the reduplication and <span class="gk">-κα</span> or <span class="gk">-α</span>.</p></details></div>`;
+}
 const PPL=["1st (present)","2nd (future)","3rd (aorist)","4th (perfect active)","5th (perfect mid./pass.)"];
 function studyExtra(v){
   if(v.pos==="verb"){const pp=gPlain(v.g).split(/,\s*/);
-    return `<table class="dt">${pp.map((p,i)=>`<tr><th>${PPL[i]||""}</th><td class="gk">${esc(p)}</td></tr>`).join("")}</table>`+presTable(v)}
+    return `<table class="dt">${pp.map((p,i)=>`<tr><th>${PPL[i]||""}</th><td class="gk">${esc(p)}</td></tr>`).join("")}</table>`+presTable(v)+(VMORE[v.h]?`<div class="center"><button class="btn small vm-btn" data-vmore="${v.id}">More detail: how each part is formed</button></div>`:"")}
   if(v.dk) return declTable(v);
   if(v.pos==="prep") return prepCases(v);
   return "";
 }
-function detailHTML(v){
+function detailHTML(v,more){
   const {main,cf}=splitCf(v.m);
   let extra="";
   if(v.pos==="verb"){const pp=gPlain(v.g).split(/,\s*/);const labels=["1st (present)","2nd (future)","3rd (aorist)","4th (perfect active)","5th (perfect mid./pass.)"];
-    extra=`<table class="dt">${pp.map((p,i)=>`<tr><th>${labels[i]||""}</th><td class="gk">${esc(p)}</td></tr>`).join("")}</table>${presTable(v)}${v.g.includes("*")?`<p class="note">Italic parts are filled in here: futures and aorists from §110/§114, perfects (4th part) from the standard Attic forms. A dash means the verb has no such form in common use.</p>`:""}`}
+    extra=`<table class="dt">${pp.map((p,i)=>`<tr><th>${labels[i]||""}</th><td class="gk">${esc(p)}</td></tr>`).join("")}</table>${presTable(v)}${v.g.includes("*")?`<p class="note">Italic parts are filled in here: futures and aorists from §110/§114, perfects (4th part) from the standard Attic forms. A dash means the verb has no such form in common use.</p>`:""}`+(VMORE[v.h]?`<div class="center"><button class="btn small vm-btn" id="m-more" aria-expanded="${!!more}">${more?"Hide detail":"More detail: how each part is formed"}</button></div>${more?verbMoreHTML(v):""}`:"")}
   if(v.pos==="prep") extra=prepCases(v);
   if(v.dk) extra=declTable(v);
   return `<h2>${gHTML(v.g)}</h2><div class="sub">Lesson ${v.les} · ${POS[v.pos].replace(/s$/,"")}</div>
@@ -1482,8 +1571,9 @@ function detailHTML(v){
     <div class="tablewrap">${extra}</div>
     <div class="center"><button class="btn small" id="m-star">${picks.has(v.id)?"★ In my set":"☆ Add to my set"}</button>${missed.has(v.id)?`<button class="btn small" id="m-unmiss">Remove from missed pile</button>`:""}</div>`;
 }
-function openDetail(v){
-  $("#modal").innerHTML=`<div class="modal" id="mbg"><div class="box" role="dialog" aria-modal="true"><button class="btn small x" id="mx">Close</button>${detailHTML(v)}</div></div>`;
+function openDetail(v,more){
+  $("#modal").innerHTML=`<div class="modal" id="mbg"><div class="box" role="dialog" aria-modal="true"><button class="btn small x" id="mx">Close</button>${detailHTML(v,more)}</div></div>`;
+  const mo=$("#m-more");if(mo)mo.onclick=()=>{const sc=$("#mbg").scrollTop;openDetail(v,!more);if(!more){const d=document.querySelector("#mbg .vm");d&&d.scrollIntoView({behavior:"smooth",block:"start"})}else $("#mbg").scrollTop=sc};
   $("#mx").onclick=closeModal;$("#mbg").onclick=e=>{if(e.target.id==="mbg")closeModal()};
   $("#m-star").onclick=()=>{picks.has(v.id)?picks.delete(v.id):picks.add(v.id);savePicks();openDetail(v);if(tab==="list")list()};
   const u=$("#m-unmiss");if(u)u.onclick=()=>{missed.delete(v.id);saveMissed();openDetail(v);if(tab==="missed")missedTab()};
@@ -2337,6 +2427,8 @@ function missedTab(){
 }
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+// "More detail" under a verb anywhere (study panels after answers) opens its entry with the detail showing
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vmore]");if(b){e.preventDefault();openDetail(V[+b.dataset.vmore],true);const d=document.querySelector("#mbg .vm");d&&d.scrollIntoView({block:"start"})}});
 drawTabs();render();
 
 
